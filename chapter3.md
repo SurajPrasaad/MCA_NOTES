@@ -35,9 +35,6 @@ A Software Process Model is a **simplified description** of how software is deve
 
 > **Formal Definition:** Agile Software Development is a group of software development methodologies based on **iterative and incremental development**, where requirements and solutions evolve through collaboration between **self-organizing, cross-functional teams**.
 
-### The Agile Manifesto (2001)
-
-In **February 2001**, **17 software developers** met at a ski resort in Utah, USA. They were frustrated with traditional heavyweight methods. They created the **Agile Manifesto** — a set of **4 core values** and **12 principles**.
 
 ---
 
