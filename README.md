@@ -1,333 +1,81 @@
-# ⚡ QUICK EXAM REVISION — All 3 Chapters
+# MCA Semester 1 — Study Notes & Practical Journal
 
-> **Read this 30 minutes before exam. All key points in one place.**
+> **University:** Sarvajanik University — Sarvajanik College of Engineering and Technology (SCET)  
+> **Program:** Master of Computer Applications (MCA) — Semester 1 *(w.e.f. AY 2025–26)*
 
----
----
-
-# 📘 CHAPTER 1 — Introduction to Software Engineering
+This repository contains structured exam notes, syllabus weightage guides, 60-mark external model question papers, MCQ banks, and SQL/PL-SQL lab practical solutions for **MCA Semester 1**.
 
 ---
 
-### ✦ Software Engineering — Definition
-> "Systematic, disciplined, quantifiable approach to development, operation, and maintenance of software." — IEEE
+## Repository Structure
 
----
-
-### ✦ Software Characteristics (6 Points)
-
-| # | Characteristic | One Line |
-|---|---------------|----------|
-| 1 | **Not manufactured** | Developed through coding, not factory. Copying is trivial. |
-| 2 | **Doesn't wear out** | No physical degradation. Changes introduce new bugs (software decay). |
-| 3 | **Custom-built** | Mostly built from scratch (changing with reuse/libraries) |
-| 4 | **Complex** | Millions of states, non-linear complexity |
-| 5 | **Flexible** | Easy to change → but causes scope creep |
-| 6 | **Human-dependent** | Quality depends on developer skill |
-
-### ✦ Wear-Out Curves (Remember the Shape!)
-
-```
-HARDWARE (Bathtub):          SOFTWARE (Stepped):
- \        /                   \     ↗ ↗ ↗
-  \______/                     \___/ ↑ changes
- Early  Wear-out              Bugs go UP with each change
+```text
+.
+├── notes/
+│   ├── c/          # MTCA23101 — Data Structures Using C
+│   ├── c++/        # MTCA23105 — Object Oriented Programming with C++
+│   └── am/         # MTCA23107 — Agile Methodologies
+├── journal/
+│   └── sql/        # MTCA23104 — RDBMS Practical (Journal Docs & SQL Solutions)
+└── README.md
 ```
 
 ---
 
-### ✦ SDLC — 7 Phases
+## Subjects Overview
 
-```
-Planning → Requirements → Design → Coding → Testing → Deployment → Maintenance
-```
-
-| Phase | Output |
-|-------|--------|
-| Planning | Project Plan, Feasibility Report |
-| Requirements | **SRS Document** |
-| Design | SDD (Design Document) |
-| Coding | Source Code |
-| Testing | Test Reports, Bug Reports |
-| Deployment | Released Software |
-| Maintenance | Updated Software (60-70% of cost!) |
-
-**4 Types of Maintenance:** **C-A-P-P**
-- **C**orrective — fix bugs
-- **A**daptive — adapt to new environment
-- **P**erfective — add new features
-- **P**reventive — refactor to prevent future issues
+| Code | Subject Name | Type | Credits | Marks (Ext + Int) | Folder |
+|---|---|---|---|---|---|
+| `MTCA23101` | **Data Structures Using C** | Theory | 3 (`3-0-0`) | 60 TEE + 40 CAT = **100** | [`notes/c/`](./notes/c/) |
+| `MTCA23105` | **Object Oriented Programming with C++** | Theory | 3 (`3-0-0`) | 60 TEE + 40 CAT = **100** | [`notes/c++/`](./notes/c++/) |
+| `MTCA23107` | **Agile Methodologies** | Theory | 2 (`2-0-0`) | 60 TEE + 40 CAT = **100** | [`notes/am/`](./notes/am/) |
+| `MTCA23104` | **Relational Database Management Systems (Practical)** | Practical | 2 (`0-0-4`) | 30 TEP + 20 CAP = **50** | [`journal/sql/`](./journal/sql/) |
 
 ---
 
-### ✦ SRS — Software Requirements Specification
+## 1. Theory Notes (`notes/`)
 
-**What:** Complete document of what software should do
+### Data Structures Using C (`MTCA23101`)
+- **Guide:** [Syllabus & Weightage](./notes/c/00_Syllabus_and_Weightage.md) | [Official Syllabus PDF](./notes/c/MTCA23101.pdf)
+- **Units:**
+  1. [Unit 1: Introduction to Data Structures, Arrays & Structures](./notes/c/Unit_1_Arrays_and_Structures.md) *(7%)*
+  2. [Unit 2: Searching and Sorting](./notes/c/Unit_2_Searching_and_Sorting.md) *(15%)*
+  3. [Unit 3: Stacks, Recursion and Queues](./notes/c/Unit_3_Stacks_Recursion_and_Queues.md) *(27%)*
+  4. [Unit 4: Linked Lists](./notes/c/Unit_4_Linked_Lists.md) *(27%)*
+  5. [Unit 5: Graphs and Trees](./notes/c/Unit_5_Graphs_and_Trees.md) *(24%)*
+- **Exam Prep:** [60-Marks Model Question Paper](./notes/c/06_Model_Question_Paper_60_Marks.md) | [Complete MCQ Bank](./notes/c/07_Complete_MCQ_Bank.md)
 
-**Characteristics of Good SRS:** **C-C-U-C-V-M-T-R**
-- **C**orrect, **C**omplete, **U**nambiguous, **C**onsistent
-- **V**erifiable, **M**odifiable, **T**raceable, **R**anked
+### Object Oriented Programming with C++ (`MTCA23105`)
+- **Guide:** [Syllabus & Weightage](./notes/c++/00_Syllabus_and_Weightage.md)
+- **Units:**
+  1. [Unit 1: Principles of OOP](./notes/c++/Unit_1_Principles_of_OOP.md)
+  2. [Unit 2: Introduction to C++](./notes/c++/Unit_2_Introduction_to_Cpp.md)
+  3. [Unit 3: OOP in C++](./notes/c++/Unit_3_OOP_in_Cpp.md)
+  4. [Unit 4: Inheritance](./notes/c++/Unit_4_Inheritance.md)
+  5. [Unit 5: Pointers and Polymorphism](./notes/c++/Unit_5_Pointers_and_Polymorphism.md)
+  6. [Unit 6: Templates and Exception Handling](./notes/c++/Unit_6_Templates_and_Exception_Handling.md)
+- **Exam Prep:** [60-Marks Model Question Paper](./notes/c++/07_Model_Question_Paper_60_Marks.md) | [Complete MCQ Bank](./notes/c++/08_Complete_MCQ_Bank.md)
 
-**Two Requirement Types:**
-- **Functional** → WHAT system does (search books, login)
-- **Non-functional** → HOW WELL (speed < 2s, 99.9% uptime, encrypted)
-
----
-
-### ✦ SDLC Models — Quick Comparison
-
-| Model | Key Feature | Best For |
-|-------|------------|----------|
-| **Waterfall** | Linear, no going back | Small, clear requirements |
-| **Iterative** | Repeated cycles | Evolving requirements |
-| **Spiral** | Risk analysis + iterative | Large, high-risk (banking) |
-| **V-Model** | Each dev phase ↔ test phase | Safety-critical (medical) |
-| **Prototype** | Build demo first, get feedback | Unclear requirements |
-| **RAD** | Fast, parallel, components | Tight deadlines |
-| **Incremental** | Build in pieces, core first | Large projects, early delivery |
-
-```
-Waterfall: Requirements → Design → Code → Test → Deploy (one-way)
-Spiral:    4 quadrants × multiple spirals (Plan → Risk → Build → Review)
-V-Model:   Requirements ↔ Acceptance Test, Design ↔ System Test, Code ↔ Unit Test
-```
-
----
----
-
-# 📗 CHAPTER 2 — Software Testing
+### Agile Methodologies (`MTCA23107`)
+- **Guide:** [Syllabus & Weightage](./notes/am/00_Syllabus_and_Weightage.md) | [Official Syllabus PDF](./notes/am/MTCA23107.pdf)
+- **Units:**
+  1. [Unit 1: Introduction to Software Engineering](./notes/am/Unit_1_Introduction_to_Software_Engineering.md) *(10%)*
+  2. [Unit 2: Testing](./notes/am/Unit_2_Testing.md) *(17%)*
+  3. [Unit 3: Agile Development](./notes/am/Unit_3_Agile_Development.md) *(23%)*
+  4. [Unit 4: Scrum and Extreme Programming (XP)](./notes/am/Unit_4_Scrum_and_XP.md) *(17%)*
+  5. [Unit 5: Agile Project Management](./notes/am/Unit_5_Agile_Project_Management.md) *(23%)*
+  6. [Unit 6: Introduction to Git and GitHub](./notes/am/Unit_6_Git_and_GitHub.md) *(10%)*
+- **Exam Prep:** [60-Marks Model Question Paper](./notes/am/07_Model_Question_Paper_60_Marks.md) | [Complete MCQ Bank](./notes/am/08_Complete_MCQ_Bank.md)
+- **Reference Slides / PDFs:** [Unit 1 PDF](./notes/am/Unit-1%20Introduction%20to%20Software%20Engineering.pdf) | [Unit 2 PDF](./notes/am/Unit-2%20Testing.pdf) | [Unit 3 PDF](./notes/am/Unit_3%20Agile%20Development.pdf)
 
 ---
 
-### ✦ Error vs Fault/Bug vs Failure
+## 2. Practical Journal (`journal/`)
 
-```
-ERROR (Human Mistake) → FAULT/BUG (Flaw in Code) → FAILURE (Wrong Output to User)
-```
-
-| Term | Who/Where | Example |
-|------|-----------|---------|
-| **Error** | Human (developer) | Writing `>` instead of `>=` |
-| **Fault/Bug** | In the code | `if (age > 18)` instead of `>=` |
-| **Failure** | Seen by user | 18-year-old told "Not eligible" |
-
----
-
-### ✦ Verification vs Validation
-
-| | Verification | Validation |
-|---|---|---|
-| **Question** | Built **RIGHT**? | **RIGHT** product? |
-| **Type** | **Static** (no execution) | **Dynamic** (execute code) |
-| **Activities** | Reviews, Inspections | Testing (Unit, System, UAT) |
-| **Focus** | Process | Product |
-| **Done by** | Developers | Testers / Users |
-
----
-
-### ✦ Testing Types — One-Line Each
-
-| Type | What |
-|------|------|
-| **Unit** | Test single function/module (by developer) |
-| **Integration** | Test modules working together |
-| **System** | Test complete system end-to-end |
-| **Acceptance** | Customer says yes/no to release |
-| **Alpha** | Internal testing at **developer's site** |
-| **Beta** | Real users at **customer's site** |
-| **Regression** | Re-test after changes — did anything break? |
-| **Smoke** | Quick basic check — is build stable enough to test? |
-| **Stress** | Push beyond limits — when does it crash? |
-| **Performance** | How fast? How responsive? (Load, Spike, Endurance) |
-| **OO Testing** | Test classes, inheritance, polymorphism |
-
-```
-Testing Levels:  Unit → Integration → System → Acceptance (Alpha → Beta)
-```
-
----
-
-### ✦ White Box vs Black Box
-
-| | ⬜ White Box | ⬛ Black Box |
-|---|---|---|
-| **Code** | Known | Hidden |
-| **Focus** | Structure/Logic | Functionality |
-| **By** | Developers | Testers |
-| **Level** | Unit testing | System/Acceptance |
-| **Techniques** | Statement, Branch, Path Coverage | EP, BVA, Decision Table |
-
-### ✦ White Box Techniques
-
-| Technique | Tests |
-|-----------|-------|
-| **Statement Coverage** | Every LINE executed at least once |
-| **Branch Coverage** | Every TRUE/FALSE path taken |
-| **Path Coverage** | ALL possible paths (most thorough) |
-| **Condition Coverage** | Each boolean sub-expression → TRUE + FALSE |
-| **Loop Testing** | 0, 1, 2, typical, max, max+1 iterations |
-
-### ✦ Black Box Techniques
-
-**Equivalence Partitioning (EP):** Divide inputs into groups → test 1 from each
-```
-Age 18-60:  [Invalid < 18] | [Valid 18-60] | [Invalid > 60]
-Test:           10          |      35       |      75
-```
-
-**Boundary Value Analysis (BVA):** Test at boundaries (where bugs hide)
-```
-Age 18-60 → Test: 17, 18, 19, 59, 60, 61
-```
-
-**Decision Table:** All condition combinations → actions
-**State Transition:** Test state changes (Idle → Card Inserted → Authenticated)
-**Error Guessing:** Use experience — empty input? null? special chars?
-
----
----
-
-# 📙 CHAPTER 3 — Agile Development
-
----
-
-### ✦ Agile Manifesto — 4 Values (MUST MEMORIZE!)
-
-```
-1. Individuals & interactions    OVER  Processes & tools
-2. Working software              OVER  Comprehensive documentation
-3. Customer collaboration        OVER  Contract negotiation
-4. Responding to change          OVER  Following a plan
-```
-
----
-
-### ✦ 12 Principles (Key Ones)
-
-1. **Satisfy customer** → early & continuous delivery
-2. **Welcome change** → even late in development
-3. **Deliver frequently** → weeks, not months
-4. **Business + Dev together** → daily collaboration
-5. **Motivated individuals** → trust the team
-6. **Face-to-face** → best communication
-7. **Working software** → primary measure of progress
-8. **Sustainable pace** → no death march
-9. **Technical excellence** → good design matters
-10. **Simplicity** → maximize work NOT done
-11. **Self-organizing teams** → best architectures emerge
-12. **Reflect & adjust** → improve regularly
-
----
-
-### ✦ What is Agility?
-
-> Ability to **respond to change quickly and effectively**
-
-```
-Agility = Speed + Flexibility + Collaboration + Adaptability
-```
-
----
-
-### ✦ Benefits of Agile (10 Points)
-
-```
-1. Faster delivery          6. Improved team morale
-2. Customer satisfaction    7. Transparency
-3. Flexibility              8. Lower cost of change
-4. Better quality           9. Better communication
-5. Reduced risk            10. Continuous improvement
-```
-
----
-
-### ✦ ASD — Adaptive Software Development
-
-**By:** Jim Highsmith (2000)
-
-**Core Cycle:**
-```
-🔮 SPECULATE → 🤝 COLLABORATE → 📖 LEARN → (repeat)
-```
-
-> "Speculate" NOT "Plan" — because outcomes are **uncertain**
-
----
-
-### ✦ 7 Characteristics of ASD: **M-F-I-T-R-T-L**
-
-| # | Characteristic | Meaning |
-|---|---------------|---------|
-| 1 | **M**ission-driven | Guided by project mission |
-| 2 | **F**eature-based | Deliver user-facing features |
-| 3 | **I**terative | Repeated Speculate-Collaborate-Learn cycles |
-| 4 | **T**ime-boxed | Fixed duration per cycle |
-| 5 | **R**isk-driven | Tackle risky features first |
-| 6 | **T**olerant of change | Change is welcome and natural |
-| 7 | **L**earning-oriented | Improve after every cycle |
-
----
-
-### ✦ 3 Phases of ASD (Detail)
-
-```mermaid
-graph LR
-    A["🔮 SPECULATION<br/>Mission, Features<br/>Adaptive Plan, Risks"] --> B["🤝 COLLABORATION<br/>Teamwork, JAD<br/>Joint Creative Work"]
-    B --> C["📖 LEARNING<br/>Focus Groups<br/>Tech Reviews<br/>Post-mortems"]
-    C --> A
-```
-
-| Phase | Key Activities |
-|-------|---------------|
-| **Speculation** | Define mission, set time-boxed cycles, list features per cycle, identify risks |
-| **Collaboration** | Cross-functional teamwork, JAD sessions, shared decisions, trust |
-| **Learning** | 3 mechanisms ↓ |
-
-**3 Learning Mechanisms:**
-1. **Focus Groups** → Customer feedback on features
-2. **Technical Reviews** → Code/design quality check
-3. **Post-mortems** → Team process improvement (what went well/wrong)
-
----
-
-### ✦ ASD vs Traditional
-
-| | Traditional | ASD |
-|---|---|---|
-| **Plan** | Fixed | Speculative (adaptive) |
-| **Change** | Resisted | Embraced |
-| **Focus** | Process & docs | People & collaboration |
-| **Learning** | After project | Every cycle |
-| **Management** | Command & control | Leadership & collaboration |
-| **Success** | "Followed the plan" | "Delivered working software" |
-
----
----
-
-# 🎯 LAST-MINUTE FORMULAS & FACTS
-
-```
-Statement Coverage = (Executed Statements / Total Statements) × 100%
-Branch Coverage    = (Executed Branches / Total Branches) × 100%
-```
-
-**Maintenance = 60-70% of total software cost**
-
-**Testing Principle: Pesticide Paradox** → Same tests won't find new bugs — update regularly
-
-**Testing Principle: Defect Clustering** → 80% bugs in 20% modules
-
-**SRS Characteristics:** C-C-U-C-V-M-T-R (Correct, Complete, Unambiguous, Consistent, Verifiable, Modifiable, Traceable, Ranked)
-
-**ASD Characteristics:** M-F-I-T-R-T-L (Mission, Feature, Iterative, Time-boxed, Risk, Tolerant, Learning)
-
-**Agile Manifesto:** 4 values, 12 principles — by 17 developers in 2001 (Utah, USA)
-
-**ASD:** By Jim Highsmith, 2000 — Speculate → Collaborate → Learn
-
----
-
-> [!IMPORTANT]
-> 🍀 **ALL THE BEST FOR YOUR EXAM!**
-> Read this page once before entering the exam hall.
-> Focus on: **definitions, comparison tables, diagrams, and mnemonics!**
+### Relational Database Management Systems — Practical (`MTCA23104`)
+- **Syllabus & Problem Sets:** [Official Syllabus PDF (`MTCA23104.pdf`)](./journal/sql/MTCA23104.pdf) | [RDBMS Extra SET 3 & 4](./journal/sql/RDBMS%20Extra%20SET%203%20and%204.pdf) | [Extra Set 5](./journal/sql/Extra%20set%205.png)
+- **Compiled Journal PDFs:** [RDMS_FINAL.pdf](./journal/sql/RDMS_FINAL.pdf) | [RDMS_FINAL_113.pdf](./journal/sql/RDMS_FINAL_113.pdf)
+- **SQL & PL/SQL Solutions ([`journal/sql/solutions/`](./journal/sql/solutions/)):**
+  - **Main Sets:** [Set 01](./journal/sql/solutions/Set_01.sql) · [Set 02](./journal/sql/solutions/Set_02.sql) · [Set 03](./journal/sql/solutions/Set_03.sql) · [Set 04](./journal/sql/solutions/Set_04.sql) · [Set 05](./journal/sql/solutions/Set_05.sql) · [Set 06](./journal/sql/solutions/Set_06.sql) · [Set 07](./journal/sql/solutions/Set_07.sql) · [Set 08](./journal/sql/solutions/Set_08.sql) · [Set 09](./journal/sql/solutions/Set_09.sql) · [Set 10](./journal/sql/solutions/Set_10.sql) · [Set 11](./journal/sql/solutions/Set_11.sql) · [Set 12](./journal/sql/solutions/Set_12.sql) · [Set 13](./journal/sql/solutions/Set_13.sql) · [Set 14](./journal/sql/solutions/Set_14.sql) · [Set 15](./journal/sql/solutions/Set_15.sql) · [Set 16](./journal/sql/solutions/Set_16.sql) · [Set 17](./journal/sql/solutions/Set_17.sql) · [Set 18](./journal/sql/solutions/Set_18.sql) · [Set 19](./journal/sql/solutions/Set_19.sql) · [Set 20](./journal/sql/solutions/Set_20.sql)
+  - **Extra Sets:** [Extra Set 03](./journal/sql/solutions/Extra_Set_03.sql) · [Extra Set 04](./journal/sql/solutions/Extra_Set_04.sql) · [Extra Set 05](./journal/sql/solutions/Extra_Set_05.sql) · [Extra Trigger Set 2 & 3](./journal/sql/solutions/Extra_Trigger_Set_2_and_3.sql)
+- **Editable Journal Documents (`.docx`):** Located in [`journal/sql/`](./journal/sql/) (`rdbms_journal_ready.docx`, `rdbms_journal_final_v3.docx`, etc.)
