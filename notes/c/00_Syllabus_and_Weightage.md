@@ -33,6 +33,7 @@
 | **4** | **Linked Lists** | 12 | **27%** | ~16 Marks | `CO-4` | [Unit_4_Linked_Lists.md](file:///c:/Users/Lenovo/Desktop/notes/notes/c/Unit_4_Linked_Lists.md) |
 | **5** | **Graphs and Trees** | 11 | **24%** | ~14–15 Marks | `CO-5` | [Unit_5_Graphs_and_Trees.md](file:///c:/Users/Lenovo/Desktop/notes/notes/c/Unit_5_Graphs_and_Trees.md) |
 | **Paper** | **60-Marks External Model Question Paper** | — | **100%** | **60 Marks** | All | [06_Model_Question_Paper_60_Marks.md](file:///c:/Users/Lenovo/Desktop/notes/notes/c/06_Model_Question_Paper_60_Marks.md) |
+| **MCQs** | **Complete Exam MCQ Bank (60 Questions)** | — | **100%** | — | All | [07_Complete_MCQ_Bank.md](file:///c:/Users/Lenovo/Desktop/notes/notes/c/07_Complete_MCQ_Bank.md) |
 
 ---
 

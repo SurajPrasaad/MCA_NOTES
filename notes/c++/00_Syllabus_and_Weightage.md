@@ -32,6 +32,8 @@
 | **4** | **Inheritance** | 6 | **13%** | `CO-4` | [Inheritance PDF](file:///c:/Users/Lenovo/Desktop/notes/notes/c++/Inheritance.pdf) | [Unit_4_Inheritance.md](file:///c:/Users/Lenovo/Desktop/notes/notes/c++/Unit_4_Inheritance.md) |
 | **5** | **Pointers and Polymorphism** | 8 | **18%** | `CO-5` | [Pointers & Virtual Functions PDF](file:///c:/Users/Lenovo/Desktop/notes/notes/c++/PointersAndVirtualFunctions.pdf) | [Unit_5_Pointers_and_Polymorphism.md](file:///c:/Users/Lenovo/Desktop/notes/notes/c++/Unit_5_Pointers_and_Polymorphism.md) |
 | **6** | **Templates and Exception Handling** | 5 | **11%** | `CO-6` | *Not in folder (Syllabus-based)* | [Unit_6_Templates_and_Exception_Handling.md](file:///c:/Users/Lenovo/Desktop/notes/notes/c++/Unit_6_Templates_and_Exception_Handling.md) |
+| **Paper** | **60-Marks External Model Question Paper** | — | **100%** | All | — | [07_Model_Question_Paper_60_Marks.md](file:///c:/Users/Lenovo/Desktop/notes/notes/c++/07_Model_Question_Paper_60_Marks.md) |
+| **MCQs** | **Complete Exam MCQ Bank (60 Questions)** | — | **100%** | All | — | [08_Complete_MCQ_Bank.md](file:///c:/Users/Lenovo/Desktop/notes/notes/c++/08_Complete_MCQ_Bank.md) |
 | — | **Total** | **45 Hrs** | **100%** | — | [MTCA23105.pdf](file:///c:/Users/Lenovo/Desktop/notes/notes/c++/MTCA23105.pdf) | — |
 
 ---
