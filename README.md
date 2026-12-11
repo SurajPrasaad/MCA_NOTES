@@ -57,7 +57,7 @@ This repository contains structured exam notes, syllabus weightage guides, 60-ma
 - **Exam Prep:** [60-Marks Model Question Paper](./notes/c++/07_Model_Question_Paper_60_Marks.md) | [Complete MCQ Bank](./notes/c++/08_Complete_MCQ_Bank.md)
 
 ### Agile Methodologies (`MTCA23107`)
-- **Guide:** [Syllabus & Weightage](./notes/am/00_Syllabus_and_Weightage.md) | [Official Syllabus PDF](./notes/am/MTCA23107.pdf)
+- **Guide:** [Syllabus & Weightage](./notes/am/00_Syllabus_and_Weightage.md)
 - **Units:**
   1. [Unit 1: Introduction to Software Engineering](./notes/am/Unit_1_Introduction_to_Software_Engineering.md) *(10%)*
   2. [Unit 2: Testing](./notes/am/Unit_2_Testing.md) *(17%)*
@@ -66,7 +66,6 @@ This repository contains structured exam notes, syllabus weightage guides, 60-ma
   5. [Unit 5: Agile Project Management](./notes/am/Unit_5_Agile_Project_Management.md) *(23%)*
   6. [Unit 6: Introduction to Git and GitHub](./notes/am/Unit_6_Git_and_GitHub.md) *(10%)*
 - **Exam Prep:** [60-Marks Model Question Paper](./notes/am/07_Model_Question_Paper_60_Marks.md) | [Complete MCQ Bank](./notes/am/08_Complete_MCQ_Bank.md)
-- **Reference Slides / PDFs:** [Unit 1 PDF](./notes/am/Unit-1%20Introduction%20to%20Software%20Engineering.pdf) | [Unit 2 PDF](./notes/am/Unit-2%20Testing.pdf) | [Unit 3 PDF](./notes/am/Unit_3%20Agile%20Development.pdf)
 
 ---
 
