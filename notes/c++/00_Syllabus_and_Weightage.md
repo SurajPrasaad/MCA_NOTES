@@ -48,6 +48,12 @@
 3. **Tier 3 — Quick Scoring (7%):**
    - **Unit 1 (7%):** POP vs OOP comparison, 7 OOP principles, advantages & applications.
 
+### External Exam (60 Marks) Target Strategy
+| Target Score | Units to Cover | Total Weightage | Approx. Marks (Out of 60) |
+|---|---|---|---|
+| **Safe 40+ Marks** | **Unit 3** (~20) + **Unit 2** (~11) + **Unit 5** (~11) | **69%** | **~41–42 Marks** |
+| **Guaranteed 50+ Marks** | **Unit 3 + Unit 2 + Unit 5 + Unit 4** (~8) + **Unit 6** (~7) *(+ Unit 1 quick revision ~4)* | **93%–100%** | **~55–60 Marks** |
+
 ---
 
 ## 4. Official Reference Books (`MTCA23105.pdf`)

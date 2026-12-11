@@ -6,29 +6,25 @@
 
 ---
 
-## 1. Basics of Inheritance
+## 1. Basics of Inheritance & Visibility Modes
 
-- **Definition:** Deriving a new class from an existing class (already created, debugged, and tested) to achieve **code reusability** ("is-a" relationship).
-- **Terminology:**
-  - **Base Class (Parent / Superclass):** The existing class whose properties are inherited.
-  - **Derived Class (Child / Subclass):** The new class created from the base class, which can also add its own data members and functions.
+### Detailed Notes
+- **Inheritance:** The mechanism of deriving a new class from an existing class (already created, debugged, and tested) to achieve **code reusability** and model an **"is-a"** relationship.
+- **Base Class (Parent / Superclass):** The existing class whose properties and methods are inherited.
+- **Derived Class (Child / Subclass):** The new class created from the base class; it inherits base members and can also add its own data members and functions.
+- **`protected` Access Specifier:** Members declared `protected` behave like `private` members to outside code, **except they are directly accessible inside derived classes**.
+- **Visibility Modes:**
+  - **`private` (Default):** Public and protected members of the base class become `private` in the derived class.
+  - **`public`:** Public members remain `public`, and protected members remain `protected` in the derived class.
+  - **`protected`:** Both public and protected members become `protected` in the derived class.
 
 ### Syntax
 ```cpp
-class derived_class : visibility_mode base_class {
+class DerivedClass : visibility_mode BaseClass {
     // derived class members
 };
+// visibility_mode can be: public, private (default), or protected
 ```
-- `visibility_mode` is optional: `public`, `private`, or `protected` (**default is `private`**).
-
----
-
-## 2. Visibility Modes & `protected` Access Specifier
-
-- **`protected` Access Specifier:** Members declared `protected` behave like `private` members to outside code, **except they are accessible by derived classes**.
-- **Private Derivation (Default):** Public and protected members of the base class become `private` in the derived class.
-- **Public Derivation:** Public members remain `public`, and protected members remain `protected` in the derived class.
-- **Protected Derivation:** Both public and protected members become `protected` in the derived class.
 
 ### Member Visibility Table
 | Base Class Visibility | `public` Derivation | `private` Derivation | `protected` Derivation |
@@ -37,12 +33,17 @@ class derived_class : visibility_mode base_class {
 | **`protected`** | `protected` | `private` | `protected` |
 | **`public`** | `public` | `private` | `protected` |
 
+### Important Points
+- `private` members of a base class are **never inherited** directly in any visibility mode (they can only be accessed via inherited `public`/`protected` base functions).
+- If no visibility mode is specified (`class D : B`), C++ defaults to **`private`** inheritance.
+
 ---
 
-## 3. Types of Inheritance (with Complete Examples)
+## 2. Types of Inheritance (with Syntax, Examples & Important Points)
 
 ### 1. Single Inheritance (`A -> B`)
-One derived class inherits from one base class.
+- **Notes:** One derived class inherits from a single base class.
+- **Syntax:** `class B : public A { ... };`
 ```cpp
 #include <iostream>
 using namespace std;
@@ -71,7 +72,8 @@ int main() {
 ```
 
 ### 2. Multilevel Inheritance (`A -> B -> C`)
-A class is derived from another derived class.
+- **Notes:** A class is derived from another derived class, forming a chain of inheritance.
+- **Syntax:** `class B : public A { ... }; class C : public B { ... };`
 ```cpp
 #include <iostream>
 using namespace std;
@@ -107,7 +109,8 @@ int main() {
 ```
 
 ### 3. Multiple Inheritance (`B1, B2 -> D`) & Ambiguity Resolution
-One derived class inherits from two or more base classes. If both base classes have a function with the same name, ambiguity is resolved using `BaseClass::func()`.
+- **Notes:** One derived class inherits from two or more base classes.
+- **Syntax:** `class D : public B1, public B2 { ... };`
 ```cpp
 #include <iostream>
 using namespace std;
@@ -125,7 +128,7 @@ public:
 class Child : public Father, public Mother {
 public:
     void display() {
-        Father::show(); // Resolves ambiguity
+        Father::show(); // Scope resolution resolves ambiguity
         Mother::show();
     }
 };
@@ -143,7 +146,8 @@ Mother's trait
 ```
 
 ### 4. Hierarchical Inheritance (`A -> B, C`)
-Multiple derived classes inherit from a single base class.
+- **Notes:** Multiple derived classes inherit common features from a single base class.
+- **Syntax:** `class D1 : public B { ... }; class D2 : public B { ... };`
 ```cpp
 #include <iostream>
 using namespace std;
@@ -172,13 +176,17 @@ int main() {
 ```
 
 ### 5. Hybrid Inheritance
-Combines two or more types of inheritance (e.g., Hierarchical + Multiple, forming a diamond hierarchy).
+- **Notes:** Combines two or more types of inheritance together (e.g., Hierarchical + Multiple, forming a diamond hierarchy).
+
+### Important Points
+- In Multiple Inheritance, if two base classes have a member with the **same name**, calling it directly on the derived object causes an **ambiguity error**. Resolve it using `BaseClassName::memberName()`.
 
 ---
 
-## 4. Virtual Base Classes (Solving Diamond Ambiguity)
+## 3. Virtual Base Classes (Solving Diamond Ambiguity)
 
-### The Problem
+### Detailed Notes
+In Hybrid Inheritance (diamond structure):
 ```
       [ Grandparent (Student) ]
          /               \
@@ -186,9 +194,15 @@ Combines two or more types of inheritance (e.g., Hierarchical + Multiple, formin
          \               /
         [ Child (Result) ]
 ```
-If `Test` and `Sports` both inherit from `Student`, `Result` receives **two duplicate copies** of `Student`'s members, causing ambiguity.
+If `Test` and `Sports` both inherit normally from `Student`, `Result` inherits **two duplicate copies** of `Student`'s members, causing ambiguity. Declaring `Student` as a **`virtual` base class** ensures `Result` receives only **one shared copy**.
 
-### Solution: Complete `VirtualBaseClass` Example
+### Syntax
+```cpp
+class Test : virtual public Student { ... };
+class Sports : public virtual Student { ... };
+```
+
+### Example
 ```cpp
 #include <iostream>
 using namespace std;
@@ -217,7 +231,6 @@ public:
 class Result : public Test, public Sports {
 public:
     void display() {
-        // Only ONE copy of rollNo exists (no ambiguity)
         cout << "Roll No: " << rollNo << endl;
         cout << "Total: " << marks + score << endl;
     }
@@ -238,13 +251,26 @@ Roll No: 105
 Total: 95
 ```
 
+### Important Points
+- `virtual public` and `public virtual` are identical in meaning.
+- The `virtual` keyword must be used in the intermediate classes (`Test` and `Sports`), not in `Result`.
+
 ---
 
-## 5. Abstract Classes
+## 4. Abstract Classes
 
-- Acts **only as a base class**; **objects of an abstract class cannot be created**.
-- Contains **at least one pure virtual function** (`= 0`).
+### Detailed Notes
+An **Abstract Class** is designed **only to act as a base class** for other derived classes to define a common interface. A class becomes abstract if it contains **at least one pure virtual function (`= 0`)**.
 
+### Syntax
+```cpp
+class AbstractClass {
+public:
+    virtual void funcName() = 0; // Pure virtual function
+};
+```
+
+### Example
 ```cpp
 #include <iostream>
 using namespace std;
@@ -270,26 +296,34 @@ int main() {
 }
 ```
 
+### Important Points
+- **Objects of an abstract class cannot be created**, though **pointers and references** to an abstract class are allowed.
+- If a derived class fails to override the pure virtual function, the derived class **also becomes abstract**.
+
 ---
 
-## 6. Constructors in Derived Classes & Initialization Lists
+## 5. Constructors in Derived Classes & Initialization Lists
 
-### Rules
-1. If the base class has only a default constructor, defining a constructor in the derived class is **not mandatory**.
-2. If the base class constructor takes arguments, it is **mandatory** for the derived class to define a constructor and pass arguments via an **initialization list**.
-3. **Order of Execution:**
-   - Base class constructor executes **first**, then derived class constructor.
-   - **Multiple Inheritance:** Base constructors execute in the **order listed** in the class header.
-   - **Virtual Base Class Precedence:** Constructors for **virtual base classes** are invoked **before** non-virtual base class constructors.
+### Detailed Notes
+- If the base class has only a default constructor, defining a constructor in the derived class is **not mandatory**.
+- If the base class constructor takes arguments, it is **mandatory** for the derived class to define a constructor and pass arguments to the base constructor using an **initialization list**.
+- **Execution Order:**
+  - Base class constructor executes **first**, then the derived class constructor.
+  - **Multiple Inheritance:** Base constructors execute in the **order listed** in the class declaration (`class A : public B, public C` $\rightarrow$ `B()` then `C()` then `A()`).
+  - **Virtual Base Class Precedence:** Constructors for **virtual base classes** are always invoked **before** non-virtual base class constructors.
 
-### Constructor Execution Order Table
-| Declaration | Order of Constructor Execution |
-|---|---|
-| `class B : public A { };` | `A()` $\rightarrow$ `B()` |
-| `class A : public B, public C { };` | `B()` $\rightarrow$ `C()` $\rightarrow$ `A()` |
-| `class A : public B, virtual public C { };` | `C()` *(virtual)* $\rightarrow$ `B()` *(ordinary)* $\rightarrow$ `A()` |
+### Syntax
+```cpp
+class Derived : public Base1, virtual public Base2 {
+    int d;
+public:
+    Derived(int x, int y, int z) : Base1(x), Base2(y), d(z) {
+        // assignment section
+    }
+};
+```
 
-### Example: Derived Class Constructors & Initialization List
+### Example
 ```cpp
 #include <iostream>
 using namespace std;
@@ -326,14 +360,28 @@ B constructor: 10
 A constructor: 30
 ```
 
+### Important Points
+- Destructors execute in the **exact reverse order** of constructors (`~A()` $\rightarrow$ `~B()` $\rightarrow$ `~C()`).
+- Initialization lists are also required for initializing `const` and reference data members.
+
 ---
 
-## 7. Nesting of Classes (Containership / "Has-a" Relationship)
+## 6. Nesting of Classes (Containership / "Has-a" Relationship)
 
 *(Included from `MTCA23105.pdf` syllabus; not covered in `Inheritance.pdf`)*
 
-When a class contains an object of another class as its **data member**, it is called **nesting of classes** (representing a **"has-a"** relationship).
+### Detailed Notes
+When a class contains an object of another class as its **data member**, it is called **nesting of classes** (or **containership / composition**). It models a **"has-a"** relationship (e.g., a `Car` *has an* `Engine`), whereas inheritance models an **"is-a"** relationship.
 
+### Syntax
+```cpp
+class Inner { ... };
+class Outer {
+    Inner obj; // Nested object
+};
+```
+
+### Example
 ```cpp
 #include <iostream>
 using namespace std;
@@ -363,6 +411,10 @@ int main() {
 Engine started
 Car is moving
 ```
+
+### Important Points
+- The inner object's constructor (`Engine()`) runs **before** the outer class constructor (`Car()`).
+- The outer class can only access `public` members of the nested object.
 
 ---
 
@@ -433,7 +485,7 @@ Car is moving
 > ```
 
 **Q2. What is Ambiguity in Multiple Inheritance and how is it resolved? Give an example.**
-> **Ans:** When a derived class inherits from two base classes that both define a function with the same name (`show()`), calling `obj.show()` causes a compiler ambiguity error. It is resolved using the scope resolution operator (`Father::show();` and `Mother::show();`) as shown in Section 3 (Example 3).
+> **Ans:** When a derived class inherits from two base classes that both define a function with the same name (`show()`), calling `obj.show()` causes a compiler ambiguity error. It is resolved using the scope resolution operator (`Father::show();` and `Mother::show();`) as shown in Section 2 (Example 3).
 
 ---
 
@@ -446,7 +498,7 @@ Car is moving
 > 3. **Multiple** (`B1, B2 -> D`)
 > 4. **Hierarchical** (`A -> B, C, D`)
 > 5. **Hybrid** (Combination, e.g., diamond)
-> Include the complete Multilevel Inheritance C++ program (`Student -> Marks -> Result`) from Section 3 demonstrating `setRoll()`, `setMarks()`, and `display()`.
+> Include the complete Multilevel Inheritance C++ program (`Student -> Marks -> Result`) from Section 2 demonstrating `setRoll()`, `setMarks()`, and `display()`.
 
 **Q2. What is the Diamond Problem? Write a complete C++ program demonstrating a Virtual Base Class (`Student`, `Test`, `Sports`, `Result`).**
-> **Ans:** Explain how `Result` inheriting from `Test` and `Sports` (both inheriting `Student`) receives duplicate copies of `Student`'s members. Marking `Student` as `virtual public` in `Test` and `Sports` ensures only one shared copy exists. Include the complete `Student -> Test, Sports -> Result` C++ program and output from Section 4.
+> **Ans:** Explain how `Result` inheriting from `Test` and `Sports` (both inheriting `Student`) receives duplicate copies of `Student`'s members. Marking `Student` as `virtual public` in `Test` and `Sports` ensures only one shared copy exists. Include the complete `Student -> Test, Sports -> Result` C++ program and output from Section 3.
