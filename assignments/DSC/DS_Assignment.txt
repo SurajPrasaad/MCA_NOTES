@@ -1,0 +1,11 @@
+Discuss the role of stacks in recursion and function calls with suitable examples. (Source: Let us c by Yashwant Kanetkar Minimum 4 pages (Front and back count as 1))
+Write a detailed note on Applications of Stack.
+Describe Types of queue with all opereations possible on all type.
+Write a detailed note on Applications of Queue.
+Explain the applications of linked list in detail (Minimum 7 applications and minimum pages 6 (Front and back count as 1))
+Discuss 2-3 tree in detail.
+Explain graph representation using all 4 types.
+Discuss the real-world applications of graph data structures in social networks, navigation systems and computer networks.
+
+
+

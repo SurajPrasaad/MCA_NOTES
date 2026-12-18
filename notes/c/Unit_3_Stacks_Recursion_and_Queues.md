@@ -7,55 +7,56 @@
 
 ## 1. Stacks
 
-### Definition & Array Representation
-A **Stack** is a linear data structure that follows the **LIFO (Last In, First Out)** principle—insertions (`PUSH`) and deletions (`POP`) occur only at one end called **`TOP`**.
-- Using an array `STACK[MAX]`: `TOP = -1` indicates an **empty** stack (`Underflow`), and `TOP == MAX - 1` indicates a **full** stack (`Overflow`).
+### Definition
+A **Stack** is a linear data structure that follows the **LIFO (Last In, First Out)** principle—both insertions (`PUSH`) and deletions (`POP`) take place at only one end called **`TOP`**.
 
-### Stack Operations (Complete Pseudocode: `PUSH`, `POP`, `PEEP`, `UPDATE`, `DISPLAY`)
+### Syntax
+```c
+#define MAX 5
+int stack[MAX], top = -1; // top = -1 (Empty), top == MAX - 1 (Full)
+```
 
-#### 1. `PUSH` (Insert element at `TOP`)
+### Algorithms (`PUSH`, `POP`, `PEEP`, `UPDATE`, `DISPLAY`)
 ```text
 Algorithm PUSH(STACK, MAX, TOP, ITEM)
 1. If TOP == MAX - 1, then Print "STACK OVERFLOW" and Exit
 2. Set TOP = TOP + 1
 3. Set STACK[TOP] = ITEM
 4. Exit
-```
 
-#### 2. `POP` (Remove & return element from `TOP`)
-```text
 Algorithm POP(STACK, TOP, ITEM)
 1. If TOP == -1, then Print "STACK UNDERFLOW" and Exit
 2. Set ITEM = STACK[TOP]
 3. Set TOP = TOP - 1
 4. Return ITEM
-```
 
-#### 3. `PEEP` (Read the $I$-th element from `TOP`, without removing; $I=1$ gives `TOP`)
-```text
-Algorithm PEEP(STACK, TOP, I)
+Algorithm PEEP(STACK, TOP, I)      // I = 1 gives TOP element
 1. If TOP - I + 1 < 0 or I <= 0, then Print "INVALID POSITION / UNDERFLOW" and Exit
 2. Return STACK[TOP - I + 1]
-```
 
-#### 4. `UPDATE` / `CHANGE` (Modify the $I$-th element from `TOP`)
-```text
 Algorithm UPDATE(STACK, TOP, I, NEW_ITEM)
 1. If TOP - I + 1 < 0 or I <= 0, then Print "INVALID POSITION / UNDERFLOW" and Exit
 2. Set STACK[TOP - I + 1] = NEW_ITEM
 3. Exit
-```
 
-#### 5. `DISPLAY` (Print all elements from `TOP` to `0`)
-```text
 Algorithm DISPLAY_STACK(STACK, TOP)
 1. If TOP == -1, then Print "STACK IS EMPTY" and Exit
-2. For K = TOP down to 0:
-       Print STACK[K]
+2. For K = TOP down to 0: Print STACK[K]
 3. Exit
 ```
 
-### Complete C Example (Stack: `push`, `pop`, `peep`, `update`, `display`)
+### Diagram
+```text
+  PUSH(30)  |  |  POP() -> 30
+      v     |  |    ^
+    +----+  |  |
+    | 30 | <-- TOP = 2
+    | 20 |
+    | 10 |
+    +----+
+```
+
+### Code
 ```c
 #include <stdio.h>
 #define MAX 5
@@ -72,7 +73,7 @@ int pop() {
     return stack[top--];
 }
 
-int peep(int pos) { // pos = 1 means top element
+int peep(int pos) {
     int idx = top - pos + 1;
     if (idx < 0 || pos <= 0) { printf("Invalid position\n"); return -1; }
     return stack[idx];
@@ -93,25 +94,35 @@ void display() {
 
 int main() {
     push(10); push(20); push(30);
-    display();                        // Stack (top->bottom): 30 20 10
-    printf("Peep(2): %d\n", peep(2)); // Peep(2): 20
+    display();                        // 30 20 10
+    printf("Peep(2): %d\n", peep(2)); // 20
     update(2, 99);
-    display();                        // Stack (top->bottom): 30 99 10
-    printf("Popped: %d\n", pop());    // Popped: 30
+    display();                        // 30 99 10
+    printf("Popped: %d\n", pop());    // 30
     return 0;
 }
 ```
+
+### Important Points
+- `PUSH` and `POP` both run in **$O(1)$** time.
+- `TOP == -1` denotes **Underflow**; `TOP == MAX - 1` denotes **Overflow**.
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| $O(1)$ insertion and deletion; ideal for function calls/undo | No random access; fixed size in array implementation |
 
 ---
 
 ## 2. Applications of Stacks: Polish Notation & Expressions
 
-### Arithmetic Expression Notations
+### Definition
+Arithmetic expressions can be written in three notations:
 1. **Infix:** Operator between operands (`A + B`).
 2. **Prefix (Polish Notation):** Operator before operands (`+ A B`).
 3. **Postfix (Reverse Polish Notation):** Operator after operands (`A B +`).
 
-### A. Conversion of Infix to Postfix Expression
+### Algorithms (`INFIX_TO_POSTFIX` & `EVAL_POSTFIX`)
 ```text
 Algorithm INFIX_TO_POSTFIX(Q, P)
 1. Push '(' onto STACK and append ')' to the end of Infix expression Q.
@@ -119,17 +130,22 @@ Algorithm INFIX_TO_POSTFIX(Q, P)
    a) If X is an operand, add X to Postfix P.
    b) If X is '(', push '(' onto STACK.
    c) If X is an operator:
-      - Repeatedly pop from STACK and add to P each operator with
-        precedence >= precedence(X).
+      - Repeatedly pop from STACK and add to P each operator with precedence >= precedence(X).
       - Push X onto STACK.
    d) If X is ')':
-      - Repeatedly pop from STACK and add to P until '(' is encountered.
-      - Pop and discard '('.
+      - Repeatedly pop from STACK and add to P until '(' is encountered; discard '('.
 3. Exit.
-```
-**Precedence:** `^` (highest, R$\rightarrow$L) $>$ `*`, `/` $>$ `+`, `-` (lowest, L$\rightarrow$R).
 
-#### Example Trace: `A + B * C`
+Algorithm EVAL_POSTFIX(P)
+1. Scan Postfix expression P from left to right:
+   a) If X is an operand, push X onto STACK.
+   b) If X is an operator:
+      - Pop top two: OP2 = POP(), OP1 = POP()
+      - Compute RESULT = OP1 <op> OP2 and push RESULT onto STACK.
+2. Return POP() as final answer.
+```
+
+### Diagram (Trace: `A + B * C`)
 | Symbol | Stack | Postfix `P` |
 |---|---|---|
 | `A` | `(` | `A` |
@@ -139,155 +155,114 @@ Algorithm INFIX_TO_POSTFIX(Q, P)
 | `C` | `( + *` | `A B C` |
 | `)` | empty | `A B C * +` |
 
-### B. Evaluation of Postfix Expression
-```text
-Algorithm EVAL_POSTFIX(P)
-1. Scan Postfix expression P from left to right:
-   a) If symbol X is an operand, push X onto STACK.
-   b) If symbol X is an operator:
-      - Pop top two elements: OP2 = POP(), OP1 = POP()
-      - Compute RESULT = OP1 <operator> OP2
-      - Push RESULT onto STACK.
-2. Return POP() as final answer.
-```
-**Example Trace (`5 6 2 + *`):**
-`5` (push) $\rightarrow$ `6` (push) $\rightarrow$ `2` (push) $\rightarrow$ `+` (pop `2`, `6`, push `6+2=8`) $\rightarrow$ `*` (pop `8`, `5`, push `5*8=40`) $\rightarrow$ **Result = `40`**.
+- **Postfix Evaluation Trace (`5 6 2 + *`):** `5` $\rightarrow$ `6` $\rightarrow$ `2` $\rightarrow$ `+` (`6+2=8`) $\rightarrow$ `*` (`5*8=40`) $\rightarrow$ **Result = `40`**.
 
-### Important Notes
-- Postfix expressions require **no parentheses** and are evaluated in a single left-to-right scan.
+### Important Points
+- Precedence: `^` (highest, R$\rightarrow$L) $>$ `*`, `/` $>$ `+`, `-` (lowest, L$\rightarrow$R).
+- Postfix expressions need **no parentheses** and evaluate in a single left-to-right scan.
 - `OP1` is always the **second popped** element and `OP2` is the **first popped** element (`OP1 - OP2`, `OP1 / OP2`).
 
 ---
 
 ## 3. Recursion
 
-### Definition & Runtime Stack
-**Recursion** is a programming technique where a function calls itself directly or indirectly until a **base condition** is met. Each recursive call pushes a **stack frame** (parameters, local variables, return address) onto the **Runtime Stack** and pops it upon return.
+### Definition
+**Recursion** is a programming technique where a function calls itself directly or indirectly until a **base condition** is met. Each call pushes a **stack frame** (parameters, local variables, return address) onto the **Runtime Stack** and pops it on return.
 
-### Applications of Recursion (Pseudocode & C)
-
-#### 1. Factorial of a Number ($N!$)
+### Algorithms (Factorial, GCD, Fibonacci, Towers of Hanoi)
 ```text
 Algorithm FACT(N)
 1. If N == 0 or N == 1, Return 1
 2. Return N * FACT(N - 1)
+
+Algorithm GCD(A, B)
+1. If B == 0, Return A
+2. Return GCD(B, A mod B)
+
+Algorithm FIB(N)
+1. If N == 0, Return 0
+2. If N == 1, Return 1
+3. Return FIB(N - 1) + FIB(N - 2)
+
+Algorithm TOH(N, SRC, AUX, DEST)
+1. If N == 1: Print "Move disk 1 from SRC to DEST" and Return
+2. Call TOH(N - 1, SRC, DEST, AUX)
+3. Print "Move disk N from SRC to DEST"
+4. Call TOH(N - 1, AUX, SRC, DEST)
 ```
+
+### Diagram (Runtime Stack for `fact(3)`)
+```text
+Push Phase:  main() -> fact(3) -> fact(2) -> fact(1) [returns 1]
+Pop Phase:   fact(1)=1 -> fact(2)=2*1=2 -> fact(3)=3*2=6 -> main() gets 6
+```
+
+### Code
 ```c
 int fact(int n) {
     if (n <= 1) return 1;
     return n * fact(n - 1);
 }
-```
 
-#### 2. GCD (Euclidean Algorithm)
-```text
-Algorithm GCD(A, B)
-1. If B == 0, Return A
-2. Return GCD(B, A mod B)
-```
-```c
 int gcd(int a, int b) {
     if (b == 0) return a;
     return gcd(b, a % b);
 }
 ```
 
-#### 3. Fibonacci Series
-```text
-Algorithm FIB(N)
-1. If N == 0, Return 0
-2. If N == 1, Return 1
-3. Return FIB(N - 1) + FIB(N - 2)
-```
-
-#### 4. Towers of Hanoi ($N$ Disks from `SRC` to `DEST` using `AUX`)
-```text
-Algorithm TOH(N, SRC, AUX, DEST)
-1. If N == 1:
-       Print "Move disk 1 from SRC to DEST"
-       Return
-2. Call TOH(N - 1, SRC, DEST, AUX)
-3. Print "Move disk N from SRC to DEST"
-4. Call TOH(N - 1, AUX, SRC, DEST)
-```
-- **Moves required for $N$ disks:** $2^N - 1$ (e.g., for $N=3$, $2^3 - 1 = 7$ moves).
-
-### Important Notes
+### Important Points
+- Towers of Hanoi moves for $N$ disks = $2^N - 1$ (for $N=3$, $7$ moves).
 - Missing a base case causes **infinite recursion** and **Stack Overflow**.
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Clean, concise code for Trees, TOH, Divide & Conquer | Extra stack memory and function-call overhead |
 
 ---
 
 ## 4. Queues
 
-### Definition & Types of Queues
+### Definition
 A **Queue** is a linear data structure following **FIFO (First In, First Out)**—insertions happen at **`REAR`** (`Enqueue`) and deletions happen at **`FRONT`** (`Dequeue`).
+1. **Simple (Linear) Queue:** Basic FIFO queue.
+2. **Circular Queue:** Wraps `REAR` back to `0` using `(REAR + 1) % MAX` to reuse freed front slots.
+3. **Double-Ended Queue (Deque):** Insertions and deletions allowed at **both** `FRONT` and `REAR`.
+4. **Priority Queue:** Elements are served based on priority rather than arrival order.
 
-1. **Simple (Linear) Queue:** Basic FIFO queue (`FRONT` moves forward on delete, causing unused space at the front).
-2. **Circular Queue:** Connects the last position back to the first (`(REAR + 1) % MAX`) to reuse freed space.
-3. **Double-Ended Queue (Deque):** Insertions and deletions are allowed at **both** `FRONT` and `REAR`.
-4. **Priority Queue:** Each element has a priority; highest-priority element is dequeued first regardless of arrival order.
+### Syntax
+```c
+#define MAX 5
+int cq[MAX], front = -1, rear = -1;
+```
 
-### A. Simple (Linear) Queue Operations (Array)
+### Algorithms (Simple, Circular & Deque)
 ```text
 Algorithm ENQUEUE(Q, MAX, FRONT, REAR, ITEM)
 1. If REAR == MAX - 1, then Print "QUEUE OVERFLOW" and Exit
 2. If FRONT == -1, then Set FRONT = 0
-3. Set REAR = REAR + 1
-4. Set Q[REAR] = ITEM
-5. Exit
+3. Set REAR = REAR + 1, Q[REAR] = ITEM
 
 Algorithm DEQUEUE(Q, FRONT, REAR, ITEM)
 1. If FRONT == -1 or FRONT > REAR, then Print "QUEUE UNDERFLOW" and Exit
 2. Set ITEM = Q[FRONT]
-3. If FRONT == REAR:          // Reset when last element is removed
-       Set FRONT = -1, REAR = -1
-   Else:
-       Set FRONT = FRONT + 1
+3. If FRONT == REAR: Set FRONT = -1, REAR = -1
+   Else: Set FRONT = FRONT + 1
 4. Return ITEM
 
-Algorithm PEEK_QUEUE(Q, FRONT, REAR)
-1. If FRONT == -1 or FRONT > REAR, then Print "QUEUE IS EMPTY" and Exit
-2. Return Q[FRONT]
-
-Algorithm DISPLAY_QUEUE(Q, FRONT, REAR)
-1. If FRONT == -1 or FRONT > REAR, then Print "QUEUE IS EMPTY" and Exit
-2. For I = FRONT to REAR:
-       Print Q[I]
-3. Exit
-```
-
-### B. Circular Queue Operations (Array)
-```text
 Algorithm C_ENQUEUE(CQ, MAX, FRONT, REAR, ITEM)
 1. If (REAR + 1) % MAX == FRONT, then Print "CIRCULAR QUEUE OVERFLOW" and Exit
-2. If FRONT == -1:
-       Set FRONT = 0, REAR = 0
-   Else:
-       Set REAR = (REAR + 1) % MAX
+2. If FRONT == -1: Set FRONT = 0, REAR = 0
+   Else: Set REAR = (REAR + 1) % MAX
 3. Set CQ[REAR] = ITEM
-4. Exit
 
 Algorithm C_DEQUEUE(CQ, MAX, FRONT, REAR, ITEM)
 1. If FRONT == -1, then Print "CIRCULAR QUEUE UNDERFLOW" and Exit
 2. Set ITEM = CQ[FRONT]
-3. If FRONT == REAR:          // Only 1 element was present
-       Set FRONT = -1, REAR = -1
-   Else:
-       Set FRONT = (FRONT + 1) % MAX
+3. If FRONT == REAR: Set FRONT = -1, REAR = -1
+   Else: Set FRONT = (FRONT + 1) % MAX
 4. Return ITEM
 
-Algorithm C_DISPLAY(CQ, MAX, FRONT, REAR)
-1. If FRONT == -1, then Print "CIRCULAR QUEUE IS EMPTY" and Exit
-2. Set I = FRONT
-3. Repeat:
-       Print CQ[I]
-       If I == REAR, Break
-       Set I = (I + 1) % MAX
-4. Exit
-```
-
-### C. Double-Ended Queue (Deque) Operations (Pseudocode)
-```text
 Algorithm INSERT_FRONT(DQ, MAX, FRONT, REAR, ITEM)
 1. If (FRONT == 0 and REAR == MAX - 1) or (FRONT == REAR + 1), Print "OVERFLOW" and Exit
 2. If FRONT == -1: Set FRONT = 0, REAR = 0
@@ -304,7 +279,13 @@ Algorithm DELETE_REAR(DQ, MAX, FRONT, REAR, ITEM)
 4. Return ITEM
 ```
 
-### Complete C Example (Simple Queue & Circular Queue)
+### Diagram
+```text
+DEQUEUE <--- [ 10 | 20 | 30 | __ | __ ] <--- ENQUEUE
+            FRONT=0     REAR=2
+```
+
+### Code (Circular Queue)
 ```c
 #include <stdio.h>
 #define MAX 5
@@ -340,19 +321,23 @@ void cDisplay() {
 
 int main() {
     cEnqueue(10); cEnqueue(20); cEnqueue(30);
-    cDisplay();                              // Circular Queue: 10 20 30
-    printf("Dequeued: %d\n", cDequeue());    // Dequeued: 10
+    cDisplay();                              // 10 20 30
+    printf("Dequeued: %d\n", cDequeue());    // 10
     cEnqueue(40); cEnqueue(50); cEnqueue(60);
-    cDisplay();                              // Circular Queue: 20 30 40 50 60
+    cDisplay();                              // 20 30 40 50 60
     return 0;
 }
 ```
 
-### Applications of Queues
-- CPU scheduling (Round Robin uses Circular Queue), Disk scheduling, Printer spooling, BFS graph traversal, Call center systems.
+### Important Points
+- **Applications:** CPU scheduling (Round Robin), Disk scheduling, Printer spooling, BFS traversal, Call center queues.
+- Circular Queue solves the **false overflow** problem of Simple Queue.
 
-### Important Notes
-- Circular Queue solves the **false overflow** problem of Simple Queue (where `REAR == MAX - 1` even when front slots are empty).
+### Advantages & Disadvantages
+| Queue Type | Advantages | Disadvantages |
+|---|---|---|
+| **Linear Queue** | Simple logic | False overflow when `REAR == MAX - 1` |
+| **Circular Queue** | Reuses empty front slots; no false overflow | Fixed capacity in array form |
 
 ---
 
@@ -390,10 +375,10 @@ int main() {
 
 ### 4 Marks Questions
 - **Q1. Write the algorithm for Circular Queue Insertion (`C_ENQUEUE`) and Deletion (`C_DEQUEUE`).**
-  > **Ans:** *(Write `Algorithm C_ENQUEUE` and `Algorithm C_DEQUEUE` from Section 4B.)*
+  > **Ans:** *(Write `Algorithm C_ENQUEUE` and `Algorithm C_DEQUEUE` from Section 4.)*
 
 ### 5 Marks Questions
 - **Q1. Write the algorithm to convert an Infix expression to Postfix and trace it for `(A + B) * C - D / E`.**
-  > **Ans:** Write `Algorithm INFIX_TO_POSTFIX` from Section 2A and show the step-by-step table producing `A B + C * D E / -`.
+  > **Ans:** Write `Algorithm INFIX_TO_POSTFIX` from Section 2 and show the step-by-step table producing `A B + C * D E / -`.
 - **Q2. Explain Towers of Hanoi with recursive pseudocode and trace it for $N = 3$ disks.**
   > **Ans:** Write `Algorithm TOH(N, SRC, AUX, DEST)` and list all $2^3 - 1 = 7$ moves from `A` to `C` via `B`.

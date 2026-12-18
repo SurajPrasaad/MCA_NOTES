@@ -2,17 +2,14 @@
 
 > **Subject:** Object Oriented Programming with C++ (`MTCA23105`) — MCA I Semester 1
 > **Teaching Hours:** 5 Hrs | **Module Weightage:** **11%** | **Course Outcome:** `CO-6` *(Apply the usage of templates, STL and exception handling mechanisms)*
-> **Source Material:** `MTCA23105.pdf` *(Note: No separate professor PDF was present in the `c++` folder for Unit 6, so these notes are prepared directly from the official `MTCA23105.pdf` syllabus topics.)*
+> **Source Material:** `MTCA23105.pdf` *(Prepared directly from the official syllabus topics.)*
 
 ---
 
 ## 1. Templates (Generic Programming)
 
-### Detailed Notes
-**Templates** enable **generic programming**—writing type-independent functions and classes that work with any data type (`int`, `float`, `double`, `string`, etc.) without duplicating code.
-- **Function Templates:** A single generic function blueprint; the compiler generates type-specific versions at compile time.
-- **Class Templates:** A generic class whose data members and methods use placeholder type(s) `T`.
-- **Templates for Member Functions:** When a member function of a class template is defined **outside** the class, it must repeat `template <class T>` and qualify the class as `ClassName<T>::`.
+### Definition
+**Templates** enable **generic programming**—writing type-independent functions (**Function Templates**) and classes (**Class Templates**) that operate on any data type (`int`, `float`, `double`, `string`) without duplicating code.
 
 ### Syntax
 ```cpp
@@ -32,7 +29,7 @@ template <class T>
 void ClassName<T>::show() { ... }
 ```
 
-### Example 1: Function Template
+### Code
 ```cpp
 #include <iostream>
 using namespace std;
@@ -42,63 +39,52 @@ T findMax(T a, T b) {
     return (a > b) ? a : b;
 }
 
-int main() {
-    cout << findMax(10, 20) << endl;       // T = int -> 20
-    cout << findMax(3.5, 2.1) << endl;     // T = double -> 3.5
-    cout << findMax('A', 'Z') << endl;     // T = char -> Z
-    return 0;
-}
-```
-
-### Example 2: Class Template & External Member Function
-```cpp
-#include <iostream>
-using namespace std;
-
 template <class T>
 class Box {
     T value;
 public:
     Box(T v) : value(v) {}
-    void show(); // Declared inside
+    void show();
 };
 
 template <class T>
-void Box<T>::show() { // Defined outside
+void Box<T>::show() {
     cout << "Value: " << value << endl;
 }
 
 int main() {
+    cout << findMax(10, 20) << endl;   // 20
+    cout << findMax(3.5, 2.1) << endl; // 3.5
+    cout << findMax('A', 'Z') << endl; // Z
+
     Box<int> b1(100);
     Box<string> b2("C++");
-    b1.show(); // Output: Value: 100
-    b2.show(); // Output: Value: C++
+    b1.show(); // Value: 100
+    b2.show(); // Value: C++
     return 0;
 }
 ```
 
 ### Important Points
 - `template <class T>` and `template <typename T>` are interchangeable.
-- Multiple generic types can be used: `template <class T1, class T2>`.
-- Template code must be visible at the point of instantiation (usually placed in header files).
+- Multiple generic types can be declared: `template <class T1, class T2>`.
+- Template definitions must be visible at the point of instantiation.
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Eliminates code duplication; type-safe at compile time | Increases compile time and binary size (code bloat) |
+| Powers the entire C++ STL | Compiler error messages for templates can be verbose |
 
 ---
 
 ## 2. Introduction to Standard Template Library (STL)
 
-### Detailed Notes
-The **STL (Standard Template Library)** is a collection of ready-to-use C++ template classes and functions for common data structures and algorithms. It has **three core components**:
-1. **Containers:** Objects that store data collections:
-   - **Sequence Containers:** Linear storage (`vector`, `list`, `deque`).
-   - **Associative Containers:** Sorted key-based storage for fast lookup (`set`, `multiset`, `map`, `multimap`).
-   - **Container Adapters:** Restricted interfaces built over sequence containers (`stack`, `queue`, `priority_queue`).
+### Definition
+The **STL (Standard Template Library)** is a collection of generic C++ template classes and functions built around three core components:
+1. **Containers:** Store data collections — **Sequence** (`vector`, `list`, `deque`), **Associative** (`set`, `multiset`, `map`, `multimap`), and **Adapters** (`stack`, `queue`, `priority_queue`).
 2. **Algorithms:** Generic functions (`sort()`, `find()`, `binary_search()`, `reverse()`, `count()`) in `<algorithm>`.
-3. **Iterators:** Pointer-like objects (`begin()`, `end()`) that traverse containers and connect **algorithms** to **containers**.
-
-```
-[ Containers ] <--- [ Iterators ] ---> [ Algorithms ]
-(vector, map)       (begin(), end())   (sort(), find())
-```
+3. **Iterators:** Pointer-like objects (`begin()`, `end()`) that traverse containers and connect algorithms to containers.
 
 ### Syntax
 ```cpp
@@ -108,7 +94,13 @@ vector<int> v = {30, 10, 20};
 sort(v.begin(), v.end());
 ```
 
-### Example
+### Diagram
+```text
+[ Containers ] <--- [ Iterators ] ---> [ Algorithms ]
+(vector, map)       (begin(), end())   (sort(), find())
+```
+
+### Code
 ```cpp
 #include <iostream>
 #include <vector>
@@ -120,28 +112,27 @@ int main() {
     sort(v.begin(), v.end());
 
     for (vector<int>::iterator it = v.begin(); it != v.end(); ++it) {
-        cout << *it << " ";
+        cout << *it << " "; // Output: 10 20 30
     }
     return 0;
 }
 ```
-**Output:** `10 20 30`
 
 ### Important Points
-- Iterators decouple algorithms from containers—one `sort()` works on `vector`, `deque`, or raw arrays.
-- `vector` grows dynamically in memory, unlike fixed-size C++ arrays.
+- Iterators decouple algorithms from containers—the same `sort()` works on `vector`, `deque`, or raw arrays.
+- `vector` grows dynamically in memory, unlike fixed-size arrays.
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Tested, fast, reusable data structures & algorithms | Learning curve for iterator invalidation rules |
 
 ---
 
 ## 3. Exception Handling (`try`, `throw`, `catch`)
 
-### Detailed Notes
-An **exception** is an unexpected runtime error (e.g., division by zero, out-of-bounds index, memory allocation failure). **Exception Handling** lets a program detect and recover from runtime errors cleanly without crashing:
-1. **`try`:** Block of code monitored for exceptions.
-2. **`throw`:** Raises/signals an exception when an error condition occurs.
-3. **`catch`:** Handler block that catches and processes an exception of a matching type.
-4. **Catch-All (`catch(...)`):** Catches any exception type; must be placed **last** after all specific `catch` blocks.
-5. **Rethrowing (`throw;`):** Inside a `catch` block, `throw;` forwards the current exception to an outer handler.
+### Definition
+**Exception Handling** is a structured runtime error-handling mechanism using **`try`** (monitored block), **`throw`** (raises an exception), and **`catch`** (handles the exception cleanly without crashing).
 
 ### Syntax
 ```cpp
@@ -156,7 +147,21 @@ catch (...) {
 }
 ```
 
-### Example
+### Algorithm / Control Flow
+1. Execution enters the `try` block.
+2. When an error occurs, `throw` raises an exception object and jumps out of `try`.
+3. Runtime searches matching `catch` blocks in order; `catch(...)` matches any remaining type.
+4. Inside `catch`, `throw;` rethrows the exception to an outer handler.
+
+### Diagram
+```text
+[ try { ... throw err; } ] ---> (Error Raised) ---> [ catch(type) ] ---> [ Recover & Continue ]
+                                                          | (No Match)
+                                                          v
+                                                   std::terminate()
+```
+
+### Code
 ```cpp
 #include <iostream>
 using namespace std;
@@ -164,8 +169,7 @@ using namespace std;
 int main() {
     int a = 10, b = 0;
     try {
-        if (b == 0)
-            throw "Division by zero error!";
+        if (b == 0) throw "Division by zero error!";
         cout << a / b << endl;
     }
     catch (const char *msg) {
@@ -177,24 +181,26 @@ int main() {
     return 0;
 }
 ```
-**Output:**
-```text
-Caught Exception: Division by zero error!
-```
+**Output:** `Caught Exception: Division by zero error!`
 
 ### Important Points
-- If a thrown exception is **not caught** by any `catch` block, `std::terminate()` is called and the program aborts.
-- Specific `catch` blocks must appear **before** `catch(...)`, otherwise `catch(...)` will intercept everything.
+- If a thrown exception is **not caught**, `std::terminate()` aborts the program.
+- Specific `catch` blocks must appear **before** `catch(...)`.
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Separates normal logic from error-handling code | Slight runtime overhead when exceptions are thrown |
 
 ---
 
 ## 4. Exceptions in Constructors and Destructors
 
-### Detailed Notes
-- **Exceptions in Constructors:** Since constructors have **no return type**, throwing an exception is the standard way to signal object construction failure (e.g., invalid arguments).
-- **Exceptions in Destructors:** Destructors should **never throw uncaught exceptions**. During **stack unwinding** (when an earlier exception is active and local objects are being destroyed), if a destructor throws another exception, C++ immediately calls `std::terminate()` and **aborts the program**.
+### Definition
+- **Exceptions in Constructors:** Since constructors have **no return type**, throwing an exception is the standard way to signal construction failure.
+- **Exceptions in Destructors:** Destructors must **never throw uncaught exceptions**, especially during stack unwinding.
 
-### Example: Exception in Constructor
+### Code
 ```cpp
 #include <iostream>
 using namespace std;
@@ -203,8 +209,7 @@ class Account {
     double balance;
 public:
     Account(double b) {
-        if (b < 0)
-            throw "Negative initial balance!";
+        if (b < 0) throw "Negative initial balance!";
         balance = b;
     }
     ~Account() { cout << "Account destroyed\n"; }
@@ -215,27 +220,22 @@ int main() {
         Account acc(-500);
     }
     catch (const char *msg) {
-        cout << "Error: " << msg << endl;
+        cout << "Error: " << msg << endl; // Output: Error: Negative initial balance!
     }
     return 0;
 }
 ```
-**Output:**
-```text
-Error: Negative initial balance!
-```
-*(Notice `Account destroyed` is NOT printed!)*
 
 ### Important Points
-- **Critical Constructor Rule:** If a constructor throws an exception, the object is **not fully constructed**, so its **destructor will NOT be called**. Any resources allocated before `throw` must be freed manually before throwing.
-- **Destructor Rule:** Always wrap risky cleanup inside a `try-catch` block within the destructor itself.
+- **Constructor Rule:** If a constructor throws, the object is incomplete and its **destructor is NOT called**—free any allocated memory before throwing.
+- **Destructor Rule:** If a destructor throws during stack unwinding, C++ immediately calls `std::terminate()`. Always wrap cleanup in `try-catch` inside destructors.
 
 ---
 
 ## 5. Exceptions in Operator Overloaded Functions
 
-### Detailed Notes
-Overloaded operators (`[]`, `/`, `+`, `()`) can throw exceptions just like regular functions whenever invalid operations occur (such as out-of-bounds indexing or division by zero).
+### Definition
+Overloaded operators (`[]`, `/`, `+`, `()`) can throw exceptions just like normal functions whenever invalid operations occur (e.g., array index out of bounds).
 
 ### Syntax
 ```cpp
@@ -245,7 +245,7 @@ ReturnType operator[](int index) {
 }
 ```
 
-### Example
+### Code
 ```cpp
 #include <iostream>
 using namespace std;
@@ -264,19 +264,14 @@ int main() {
     SafeArray sa;
     try {
         sa[2] = 40;
-        cout << "sa[2] = " << sa[2] << endl;
-        sa[10] = 50; // Triggers exception
+        cout << "sa[2] = " << sa[2] << endl; // sa[2] = 40
+        sa[10] = 50;                         // Triggers exception
     }
     catch (const char *err) {
-        cout << "Error: " << err << endl;
+        cout << "Error: " << err << endl;    // Error: Index out of bounds!
     }
     return 0;
 }
-```
-**Output:**
-```text
-sa[2] = 40
-Error: Index out of bounds!
 ```
 
 ### Important Points

@@ -8,36 +8,43 @@
 
 ## 1. Software Evolution & Programming Paradigms
 
-Software programming evolved in layers from hardware-level instructions to modern object-oriented design:
+### Definition
+**Software Evolution** refers to the progression of programming languages from hardware-level binary instructions to human-friendly, modular **Object-Oriented Programming (OOP)** languages. A **Programming Paradigm** is a fundamental style or approach to structuring and writing computer programs.
 
-```
+### Working / Evolution Steps
+1. **Machine Language:** Lowest-level language using binary `0`s and `1`s; directly executed by hardware, extremely hard to write and debug.
+2. **Assembly Language:** Uses symbolic mnemonics (`MOV`, `ADD`) instead of raw binary; requires an assembler.
+3. **Procedure-Oriented Programming (POP):** Organizes code around functions/procedures operating on global data (C, Pascal, FORTRAN).
+4. **Object-Oriented Programming (OOP):** Organizes software around **objects** that bind data and functions together (C++, Java, Python, C#).
+
+### Diagram
+```text
 [ Object-Oriented Language ]       (Outermost — Modern, data-centric)
   [ Procedure-Oriented Language ]  (C, Pascal, FORTRAN — function-centric)
     [ Assembly Language ]          (Symbolic mnemonics)
       [ Machine Language ]         (Binary 0s and 1s — hardware-native)
 ```
 
-1. **Machine Language:** Lowest-level language; directly understood by the computer; consists purely of binary numbers, making it extremely difficult for humans to write or debug.
-2. **Assembly Language:** Uses symbolic names (mnemonics) instead of raw numbers for instructions and variables, making it slightly easier than machine language.
-3. **Programming:** The process of giving instructions to a computer to perform tasks and solve problems.
-4. **Two Major Paradigms:**
-   - **Procedural Programming (POP)**
-   - **Object-Oriented Programming (OOP)**
+### Important Points
+- Choosing the right paradigm depends on program size, complexity, and data security requirements.
+- The two major high-level paradigms in this course are **Procedural Programming (POP)** and **Object-Oriented Programming (OOP)**.
 
 ---
 
 ## 2. Procedural Programming (POP)
 
-**Definition:** A programming paradigm that focuses on **procedures or functions** (algorithms) that operate on data, following a **top-down approach**.
+### Definition
+**Procedural Programming (POP)** is a programming paradigm that focuses on **procedures or functions** (algorithms) that operate on shared data, following a **top-down design approach**.
 
-### Key Characteristics
-- Emphasis is on **doing things** (algorithms and step-by-step instructions).
-- Large programs are divided into smaller subprograms called **functions**.
-- Most functions share **global data**; data moves openly around the system from function to function.
-- Functions transform data from one form to another.
-- Employs a **top-down** program design approach.
+### Working / Characteristics
+1. Emphasis is on **doing things** (step-by-step algorithms).
+2. Large programs are broken down into smaller subprograms called **functions**.
+3. Most functions share **global data**, which moves openly from function to function.
+4. Functions transform data from one form to another.
+5. Follows a **top-down** decomposition from `main()` down to helper functions.
 
-```
+### Diagram
+```text
          [ Main Program ]
         /       |        \
   [Func-1]  [Func-2]  [Func-3]
@@ -47,16 +54,7 @@ Software programming evolved in layers from hardware-level instructions to moder
 [Global Data] <---> [Func-1 (Local)] , [Func-2 (Local)] , [Func-3 (Local)]
 ```
 
-### Advantages & Disadvantages of POP
-| Advantages | Disadvantages |
-|---|---|
-| Simple and easy to understand | Difficult to manage large, complex programs |
-| Suitable for small programs and projects | Data is not well protected (exposed globally) |
-| Faster execution for simple tasks | Limited code reusability |
-
-**Examples:** C, Pascal, BASIC, FORTRAN.
-
-### Sample POP Program (C)
+### Code
 ```c
 #include <stdio.h>
 
@@ -66,44 +64,56 @@ int add(int a, int b) {
 
 int main() {
     int result = add(5, 3);
-    printf("Sum = %d", result);
+    printf("Sum = %d", result); // Output: Sum = 8
     return 0;
 }
 ```
+
+### Important Points
+- **Examples:** C, Pascal, BASIC, FORTRAN.
+- Global data is vulnerable to accidental modification by any function.
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Simple and easy to understand | Difficult to manage large, complex programs |
+| Suitable for small programs and scripts | Data is not protected (exposed globally) |
+| Fast execution with minimal overhead | Limited code reusability; poor real-world modeling |
 
 ---
 
 ## 3. Object-Oriented Programming (OOP)
 
-**Definition:** A programming paradigm based on **objects**, which bundle **data (attributes)** and **methods (functions)** together into a single unit, following a **bottom-up approach**.
+### Definition
+**Object-Oriented Programming (OOP)** is a programming paradigm based on **objects**, which bundle **data (attributes)** and **methods (functions)** together into a single unit (`class`), following a **bottom-up design approach**.
 
-### Key Characteristics
-- Emphasis is on **data** rather than procedure.
-- Programs are divided into **objects**.
-- Data structures are designed to characterize objects; functions operating on an object's data are tied together inside the same structure.
-- **Data is hidden** and cannot be accessed directly by external functions.
-- Objects communicate with each other through functions (**message passing**).
-- New data and functions can be easily added whenever required.
-- Follows a **bottom-up** design approach.
-
-```
-+-------------------+       Communication       +-------------------+
-|     Object A      | <-----------------------> |     Object B      |
-|  [Data] -> [Func] |                           |  [Data] -> [Func] |
-+-------------------+                           +-------------------+
+### Syntax
+```cpp
+class ClassName {
+private:
+    // Hidden data members
+public:
+    // Public member functions (interface)
+};
 ```
 
-### Advantages & Disadvantages of OOP
-| Advantages | Disadvantages |
-|---|---|
-| Better code organization and modularity | More complex to design than POP |
-| High data security (data hiding) | Requires more memory |
-| High code reusability (via inheritance) | Slightly slower for very small programs |
-| Easy to maintain and upgrade large systems | Steeper learning curve initially |
+### Working / Characteristics
+1. Emphasis is on **data** rather than procedure.
+2. Programs are divided into **objects** (run-time entities).
+3. Data and the functions that operate on it are tied together inside a `class`.
+4. **Data is hidden** (`private`) and cannot be accessed directly by external functions.
+5. Objects communicate with each other via **message passing** (calling member functions).
+6. Follows a **bottom-up** design approach.
 
-**Examples:** C++, Java, Python, C#, .NET.
+### Diagram
+```text
++-------------------+       Message Passing       +-------------------+
+|     Object A      | <-------------------------> |     Object B      |
+|  [Data] -> [Func] |                             |  [Data] -> [Func] |
++-------------------+                             +-------------------+
+```
 
-### Sample OOP Program (C++)
+### Code
 ```cpp
 #include <iostream>
 using namespace std;
@@ -113,22 +123,29 @@ private:
     int rollNo; // Data hiding
 
 public:
-    void setData(int r) {
-        rollNo = r;
-    }
-
-    void showData() {
-        cout << "Roll Number: " << rollNo << endl;
-    }
+    void setData(int r) { rollNo = r; }
+    void showData() { cout << "Roll Number: " << rollNo << endl; }
 };
 
 int main() {
     Student s1;       // Object creation
-    s1.setData(101);  // Calling member function
-    s1.showData();
+    s1.setData(101);  // Message passing
+    s1.showData();    // Output: Roll Number: 101
     return 0;
 }
 ```
+
+### Important Points
+- **Examples:** C++, Java, Python, C#, .NET.
+- New data and functions can be easily added without rewriting existing modules.
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| High data security via data hiding | More complex to design than POP for trivial tasks |
+| High code reusability (Inheritance & Templates) | Requires slightly more memory |
+| Easy to maintain, debug, and scale large systems | Slightly slower for very small programs |
+| Easy to partition work among teams | Steeper initial learning curve |
 
 ---
 
@@ -153,42 +170,41 @@ int main() {
 
 ## 5. Principles (Basic Concepts) of OOP
 
-1. **Class:** A user-defined blueprint or prototype from which objects are created. It defines data members and member functions.
-2. **Object:** An **instance of a class** and the basic run-time entity in an OOP system. Represents real-world entities (e.g., `Student`, `BankAccount`) or user-defined types (e.g., `Vector`, `Time`).
-   ```
-   Object: STUDENT
-   +-------------------------+
-   | DATA: Name, DOB, Marks  |
-   | FUNCTIONS: Total, Avg   |
-   +-------------------------+
-   ```
-3. **Encapsulation:** Wrapping up data and the functions that operate on it into a single unit (a `class`). The data is insulated from direct external access — known as **data hiding** or **information hiding**.
-4. **Abstraction:** Representing essential features without including background implementation details. Classes use abstraction to expose only relevant interfaces.
-5. **Inheritance:** The mechanism by which one class (derived/child) acquires the properties and behaviors of another class (base/parent), enabling **code reusability**.
-6. **Polymorphism:** Derived from Greek meaning *"ability to take more than one form."* The same function or operator behaves differently in different contexts (e.g., `Shape::Draw()` behaving differently for `Circle`, `Box`, and `Triangle`).
-7. **Dynamic Binding (Late Binding):** Linking a procedure call to the code to be executed is deferred until **run-time**, based on the actual object type.
-8. **Message Passing:** Objects communicate with one another by sending and receiving information through member function calls.
-   - **Syntax:** `employee.salary(name);`
-     - `employee` $\rightarrow$ Object
-     - `salary` $\rightarrow$ Message (method)
-     - `name` $\rightarrow$ Information (argument)
+### 5.1 Class & Object
+- **Definition:** A **Class** is a user-defined blueprint/prototype defining data members and member functions (no memory allocated). An **Object** is a physical, run-time **instance of a class** that occupies memory.
+- **Syntax:** `ClassName obj;`
+- **Diagram:**
+  ```text
+  Object: STUDENT
+  +-------------------------+
+  | DATA: Name, DOB, Marks  |
+  | FUNCTIONS: Total, Avg   |
+  +-------------------------+
+  ```
+
+### 5.2 Encapsulation & Data Hiding
+- **Definition:** **Encapsulation** is wrapping data and the functions that operate on it into a single unit (`class`). Insulating data from direct external access is called **Data Hiding**.
+- **Important Point:** Achieved in C++ using `private` and `protected` access specifiers.
+
+### 5.3 Data Abstraction
+- **Definition:** Representing essential features of an entity without exposing background implementation details (e.g., calling `s1.showData()` without knowing internal storage).
+
+### 5.4 Inheritance
+- **Definition:** The mechanism by which one class (derived/child) acquires the properties and behaviors of another class (base/parent), enabling **code reusability**.
+
+### 5.5 Polymorphism
+- **Definition:** Derived from Greek meaning *"ability to take more than one form."* The same function or operator behaves differently in different contexts (e.g., `Shape::Draw()` behaving differently for `Circle`, `Box`, and `Triangle`).
+
+### 5.6 Dynamic Binding (Late Binding)
+- **Definition:** Deferring the linking of a procedure call to the exact code to be executed until **run-time**, based on the actual object type (implemented via `virtual` functions).
+
+### 5.7 Message Passing
+- **Definition:** Objects communicate with one another by sending and receiving information through member function calls.
+- **Syntax:** `employee.salary(name);` (`employee` = Object, `salary` = Message/Method, `name` = Information/Argument).
 
 ---
 
-## 6. Advantages of Object-Oriented Programming
-
-- Eliminates redundant code through inheritance.
-- Saves development time and increases programmer productivity.
-- Produces secure programs using data hiding.
-- Allows multiple instances of an object to co-exist without interference.
-- Easy to partition work among teams based on objects.
-- Software can be easily upgraded from small to large systems.
-- Message passing makes interface descriptions with external systems simple.
-- Software complexity can be easily managed.
-
----
-
-## 7. Applications of Object-Oriented Programming
+## 6. Applications of Object-Oriented Programming
 
 - Real-time systems
 - Simulation and modeling

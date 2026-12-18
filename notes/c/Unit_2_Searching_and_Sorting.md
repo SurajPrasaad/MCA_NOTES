@@ -7,89 +7,88 @@
 
 ## 1. Searching Algorithms
 
-### A. Linear Search (Sequential Search)
+### 1.1 Linear Search (Sequential Search)
 - **Definition:** Checks every element of the array sequentially from index `0` to `N-1` until the target `KEY` is found or the array ends.
-
-#### Pseudocode (Algorithm)
-```text
-Algorithm LINEAR_SEARCH(A, N, KEY)
-1. Set I = 0
-2. Repeat while I < N:
-       If A[I] == KEY, then Return I   // Element found at index I
-       Set I = I + 1
-3. Return -1                           // Element not found
-```
-
-#### C Example
-```c
-#include <stdio.h>
-
-int linearSearch(int a[], int n, int key) {
-    for (int i = 0; i < n; i++) {
-        if (a[i] == key) return i;
-    }
-    return -1;
-}
-
-int main() {
-    int a[] = {25, 10, 40, 15, 30};
-    int pos = linearSearch(a, 5, 15);
-    printf("Found at index: %d\n", pos); // Output: Found at index: 3
-    return 0;
-}
-```
+- **Algorithm:**
+  ```text
+  Algorithm LINEAR_SEARCH(A, N, KEY)
+  1. Set I = 0
+  2. Repeat while I < N:
+         If A[I] == KEY, then Return I
+         Set I = I + 1
+  3. Return -1
+  ```
+- **Diagram:**
+  ```text
+  A: [25] -> [10] -> [40] -> [15*] -> [30]   (KEY = 15 found at index 3)
+  ```
+- **Code:**
+  ```c
+  #include <stdio.h>
+  int linearSearch(int a[], int n, int key) {
+      int i = 0;
+      while (i < n) {
+          if (a[i] == key) return i;
+          i++;
+      }
+      return -1;
+  }
+  int main() {
+      int a[] = {25, 10, 40, 15, 30};
+      printf("Found at index: %d\n", linearSearch(a, 5, 15)); // Output: 3
+      return 0;
+  }
+  ```
+- **Important Points:** Works on both sorted and unsorted arrays; Best case $O(1)$, Worst/Average case $O(n)$.
+- **Advantages & Disadvantages:** Simple and works on linked lists, but slow ($O(n)$) for large datasets.
 
 ---
 
-### B. Binary Search
-- **Definition:** An efficient **divide-and-conquer** search algorithm for **sorted** arrays that repeatedly compares `KEY` with the middle element `MID` and halves the search space.
-
-#### Pseudocode (Algorithm)
-```text
-Algorithm BINARY_SEARCH(A, N, KEY)
-1. Set LOW = 0, HIGH = N - 1
-2. Repeat while LOW <= HIGH:
-       Set MID = (LOW + HIGH) / 2
-       If A[MID] == KEY, then Return MID
-       Else if KEY < A[MID], then Set HIGH = MID - 1
-       Else Set LOW = MID + 1
-3. Return -1
-```
-
-#### C Example
-```c
-#include <stdio.h>
-
-int binarySearch(int a[], int n, int key) {
-    int low = 0, high = n - 1, mid;
-    while (low <= high) {
-        mid = (low + high) / 2;
-        if (a[mid] == key) return mid;
-        else if (key < a[mid]) high = mid - 1;
-        else low = mid + 1;
-    }
-    return -1;
-}
-
-int main() {
-    int a[] = {10, 15, 25, 30, 40}; // Must be sorted
-    int pos = binarySearch(a, 5, 30);
-    printf("Found at index: %d\n", pos); // Output: Found at index: 3
-    return 0;
-}
-```
-
-### Comparison: Linear Search vs. Binary Search
-| Feature | Linear Search | Binary Search |
-|---|---|---|
-| **Prerequisite** | Works on **sorted or unsorted** arrays | Works **only on sorted** arrays |
-| **Approach** | Sequential comparison | Divide and Conquer |
-| **Best Case** | $O(1)$ | $O(1)$ |
-| **Worst / Average Case** | $O(n)$ | $O(\log n)$ |
-| **Suitable For** | Small lists or Linked Lists | Large sorted arrays |
-
-### Important Notes
-- Binary search cannot be directly applied efficiently to a Singly Linked List because finding `MID` takes $O(n)$ without random access.
+### 1.2 Binary Search
+- **Definition:** A **divide-and-conquer** search algorithm for **sorted** arrays that repeatedly compares `KEY` with the middle element `MID` and halves the search space.
+- **Algorithm:**
+  ```text
+  Algorithm BINARY_SEARCH(A, N, KEY)
+  1. Set LOW = 0, HIGH = N - 1
+  2. Repeat while LOW <= HIGH:
+         Set MID = (LOW + HIGH) / 2
+         If A[MID] == KEY, then Return MID
+         Else if KEY < A[MID], then Set HIGH = MID - 1
+         Else Set LOW = MID + 1
+  3. Return -1
+  ```
+- **Diagram:**
+  ```text
+  A: [10, 15, 25, 30, 40]   KEY = 30
+      LOW    MID     HIGH  -> 30 > 25 -> search right [30, 40] -> MID=3 -> FOUND!
+  ```
+- **Code:**
+  ```c
+  #include <stdio.h>
+  int binarySearch(int a[], int n, int key) {
+      int low = 0, high = n - 1, mid;
+      while (low <= high) {
+          mid = (low + high) / 2;
+          if (a[mid] == key) return mid;
+          else if (key < a[mid]) high = mid - 1;
+          else low = mid + 1;
+      }
+      return -1;
+  }
+  int main() {
+      int a[] = {10, 15, 25, 30, 40};
+      printf("Found at index: %d\n", binarySearch(a, 5, 30)); // Output: 3
+      return 0;
+  }
+  ```
+- **Important Points:**
+  - Cannot be applied efficiently to Singly Linked Lists because finding `MID` takes $O(n)$.
+  - **Comparison (Linear vs. Binary):**
+    | Feature | Linear Search | Binary Search |
+    |---|---|---|
+    | **Prerequisite** | Sorted or unsorted | **Sorted only** |
+    | **Worst Case** | $O(n)$ | $O(\log n)$ |
+- **Advantages & Disadvantages:** Extremely fast ($O(\log n)$) on large sorted arrays, but requires sorting first.
 
 ---
 
@@ -107,207 +106,212 @@ int main() {
 
 ---
 
-### A. Bubble Sort
-- **Definition:** Repeatedly compares adjacent elements and swaps them if they are in the wrong order, causing larger elements to "bubble" to the end in each pass.
-
-#### Pseudocode
-```text
-Algorithm BUBBLE_SORT(A, N)
-1. For I = 0 to N - 2:
-       For J = 0 to N - I - 2:
-           If A[J] > A[J + 1]:
-               Swap A[J] and A[J + 1]
-2. Exit
-```
-
-#### C Example
-```c
-void bubbleSort(int a[], int n) {
-    for (int i = 0; i < n - 1; i++) {
-        int swapped = 0;
-        for (int j = 0; j < n - i - 1; j++) {
-            if (a[j] > a[j + 1]) {
-                int temp = a[j]; a[j] = a[j + 1]; a[j + 1] = temp;
-                swapped = 1;
-            }
-        }
-        if (!swapped) break; // Early exit if already sorted
-    }
-}
-```
-- **Important Note:** Adding a `swapped` flag optimizes best-case complexity to $O(n)$.
+### 2.1 Bubble Sort
+- **Definition:** Repeatedly compares adjacent elements and swaps them if out of order, bubbling the largest element to the end in each pass.
+- **Algorithm:**
+  ```text
+  Algorithm BUBBLE_SORT(A, N)
+  1. For I = 0 to N - 2:
+         For J = 0 to N - I - 2:
+             If A[J] > A[J + 1]: Swap A[J] and A[J + 1]
+  2. Exit
+  ```
+- **Code:**
+  ```c
+  void bubbleSort(int a[], int n) {
+      for (int i = 0; i < n - 1; i++) {
+          int swapped = 0;
+          for (int j = 0; j < n - i - 1; j++) {
+              if (a[j] > a[j + 1]) {
+                  int temp = a[j]; a[j] = a[j + 1]; a[j + 1] = temp;
+                  swapped = 1;
+              }
+          }
+          if (!swapped) break; // Early exit if already sorted
+      }
+  }
+  ```
+- **Important Points:** Adding a `swapped` flag optimizes best-case complexity to $O(n)$.
+- **Advantages & Disadvantages:** Easy to implement and stable, but $O(n^2)$ makes it slow for large datasets.
 
 ---
 
-### B. Selection Sort
+### 2.2 Selection Sort
 - **Definition:** Divides the array into sorted and unsorted parts; in each pass, finds the **minimum** element from the unsorted part and swaps it with the first unsorted element.
-
-#### Pseudocode
-```text
-Algorithm SELECTION_SORT(A, N)
-1. For I = 0 to N - 2:
-       Set MIN = I
-       For J = I + 1 to N - 1:
-           If A[J] < A[MIN], then Set MIN = J
-       Swap A[I] and A[MIN]
-2. Exit
-```
-
-#### C Example
-```c
-void selectionSort(int a[], int n) {
-    for (int i = 0; i < n - 1; i++) {
-        int min = i;
-        for (int j = i + 1; j < n; j++) {
-            if (a[j] < a[min]) min = j;
-        }
-        int temp = a[i]; a[i] = a[min]; a[min] = temp;
-    }
-}
-```
-- **Important Note:** Performs at most $n - 1$ swaps (best when write/swap operations are costly).
+- **Algorithm:**
+  ```text
+  Algorithm SELECTION_SORT(A, N)
+  1. For I = 0 to N - 2:
+         Set MIN = I
+         For J = I + 1 to N - 1:
+             If A[J] < A[MIN], then Set MIN = J
+         Swap A[I] and A[MIN]
+  2. Exit
+  ```
+- **Code:**
+  ```c
+  void selectionSort(int a[], int n) {
+      for (int i = 0; i < n - 1; i++) {
+          int min = i;
+          for (int j = i + 1; j < n; j++) {
+              if (a[j] < a[min]) min = j;
+          }
+          int temp = a[i]; a[i] = a[min]; a[min] = temp;
+      }
+  }
+  ```
+- **Important Points:** Performs at most $n - 1$ swaps (best when memory writes are costly). Not stable.
 
 ---
 
-### C. Insertion Sort
-- **Definition:** Builds the sorted array one element at a time by picking the next element (`KEY`) and inserting it into its correct position among already sorted elements.
-
-#### Pseudocode
-```text
-Algorithm INSERTION_SORT(A, N)
-1. For I = 1 to N - 1:
-       Set KEY = A[I], J = I - 1
-       While J >= 0 and A[J] > KEY:
-           Set A[J + 1] = A[J]
-           Set J = J - 1
-       Set A[J + 1] = KEY
-2. Exit
-```
-
-#### C Example
-```c
-void insertionSort(int a[], int n) {
-    for (int i = 1; i < n; i++) {
-        int key = a[i], j = i - 1;
-        while (j >= 0 && a[j] > key) {
-            a[j + 1] = a[j];
-            j--;
-        }
-        a[j + 1] = key;
-    }
-}
-```
-- **Important Note:** Very fast ($O(n)$) for **nearly sorted** or small arrays.
+### 2.3 Insertion Sort
+- **Definition:** Builds the sorted array one element at a time by picking `KEY` and inserting it into its correct position among already sorted elements.
+- **Algorithm:**
+  ```text
+  Algorithm INSERTION_SORT(A, N)
+  1. For I = 1 to N - 1:
+         Set KEY = A[I], J = I - 1
+         While J >= 0 and A[J] > KEY:
+             Set A[J + 1] = A[J]
+             Set J = J - 1
+         Set A[J + 1] = KEY
+  2. Exit
+  ```
+- **Code:**
+  ```c
+  void insertionSort(int a[], int n) {
+      for (int i = 1; i < n; i++) {
+          int key = a[i], j = i - 1;
+          while (j >= 0 && a[j] > key) {
+              a[j + 1] = a[j];
+              j--;
+          }
+          a[j + 1] = key;
+      }
+  }
+  ```
+- **Important Points:** Runs in $O(n)$ for **nearly sorted** or small arrays; stable and in-place.
 
 ---
 
-### D. Quick Sort
-- **Definition:** A **divide-and-conquer** algorithm that selects a **pivot** element, **partitions** the array so elements $\le$ pivot are on the left and $>$ pivot are on the right, and recursively sorts both halves.
+### 2.4 Quick Sort
+- **Definition:** A **divide-and-conquer** algorithm that chooses a **pivot**, **partitions** elements $\le$ pivot to the left and $>$ pivot to the right, and recursively sorts both halves.
+- **Algorithm:**
+  ```text
+  Algorithm QUICK_SORT(A, LOW, HIGH)
+  1. If LOW < HIGH:
+         P = PARTITION(A, LOW, HIGH)
+         Call QUICK_SORT(A, LOW, P - 1)
+         Call QUICK_SORT(A, P + 1, HIGH)
 
-#### Pseudocode
-```text
-Algorithm QUICK_SORT(A, LOW, HIGH)
-1. If LOW < HIGH:
-       P = PARTITION(A, LOW, HIGH)
-       Call QUICK_SORT(A, LOW, P - 1)
-       Call QUICK_SORT(A, P + 1, HIGH)
+  Algorithm PARTITION(A, LOW, HIGH)
+  1. Set PIVOT = A[HIGH], I = LOW - 1
+  2. For J = LOW to HIGH - 1:
+         If A[J] <= PIVOT:
+             I = I + 1
+             Swap A[I] and A[J]
+  3. Swap A[I + 1] and A[HIGH]
+  4. Return I + 1
+  ```
+- **Diagram:**
+  ```text
+  [ <= Pivot ]  [ Pivot ]  [ > Pivot ]
+   (Left Part)  (Fixed)   (Right Part)
+  ```
+- **Code:**
+  ```c
+  int partition(int a[], int low, int high) {
+      int pivot = a[high], i = low - 1, temp;
+      for (int j = low; j < high; j++) {
+          if (a[j] <= pivot) {
+              i++;
+              temp = a[i]; a[i] = a[j]; a[j] = temp;
+          }
+      }
+      temp = a[i + 1]; a[i + 1] = a[high]; a[high] = temp;
+      return i + 1;
+  }
 
-Algorithm PARTITION(A, LOW, HIGH)
-1. Set PIVOT = A[HIGH], I = LOW - 1
-2. For J = LOW to HIGH - 1:
-       If A[J] <= PIVOT:
-           I = I + 1
-           Swap A[I] and A[J]
-3. Swap A[I + 1] and A[HIGH]
-4. Return I + 1
-```
-
-#### C Example
-```c
-int partition(int a[], int low, int high) {
-    int pivot = a[high], i = low - 1, temp;
-    for (int j = low; j < high; j++) {
-        if (a[j] <= pivot) {
-            i++;
-            temp = a[i]; a[i] = a[j]; a[j] = temp;
-        }
-    }
-    temp = a[i + 1]; a[i + 1] = a[high]; a[high] = temp;
-    return i + 1;
-}
-
-void quickSort(int a[], int low, int high) {
-    if (low < high) {
-        int p = partition(a, low, high);
-        quickSort(a, low, p - 1);
-        quickSort(a, p + 1, high);
-    }
-}
-```
-- **Important Note:** Worst case $O(n^2)$ occurs when the array is already sorted and the first/last element is chosen as pivot. Average case is $O(n \log n)$ and in-place.
-
----
-
-### E. Merge Sort
-- **Definition:** A **divide-and-conquer** algorithm that splits the array into two halves, recursively sorts each half, and **merges** the two sorted halves.
-
-#### Pseudocode
-```text
-Algorithm MERGE_SORT(A, LOW, HIGH)
-1. If LOW < HIGH:
-       MID = (LOW + HIGH) / 2
-       Call MERGE_SORT(A, LOW, MID)
-       Call MERGE_SORT(A, MID + 1, HIGH)
-       Call MERGE(A, LOW, MID, HIGH)
-```
-
-#### C Example
-```c
-void merge(int a[], int low, int mid, int high) {
-    int temp[100], i = low, j = mid + 1, k = 0;
-    while (i <= mid && j <= high) {
-        if (a[i] <= a[j]) temp[k++] = a[i++];
-        else temp[k++] = a[j++];
-    }
-    while (i <= mid) temp[k++] = a[i++];
-    while (j <= high) temp[k++] = a[j++];
-    for (i = low, k = 0; i <= high; i++, k++) a[i] = temp[k];
-}
-
-void mergeSort(int a[], int low, int high) {
-    if (low < high) {
-        int mid = (low + high) / 2;
-        mergeSort(a, low, mid);
-        mergeSort(a, mid + 1, high);
-        merge(a, low, mid, high);
-    }
-}
-```
-- **Important Note:** Guaranteed **$O(n \log n)$** even in the worst case, **stable**, but requires **$O(n)$ extra space**.
+  void quickSort(int a[], int low, int high) {
+      if (low < high) {
+          int p = partition(a, low, high);
+          quickSort(a, low, p - 1);
+          quickSort(a, p + 1, high);
+      }
+  }
+  ```
+- **Important Points:** Average case $O(n \log n)$ and in-place; worst case $O(n^2)$ occurs on already sorted arrays when picking first/last element as pivot.
+- **Advantages & Disadvantages:** Fastest in-place general sort in practice, but not stable and has $O(n^2)$ worst case.
 
 ---
 
-### F. Radix Sort
-- **Definition:** A **non-comparative** integer sorting algorithm that sorts numbers **digit by digit** starting from the Least Significant Digit (LSD) to the Most Significant Digit (MSD) using a stable sub-sort (Counting Sort / Buckets `0–9`).
+### 2.5 Merge Sort
+- **Definition:** A **divide-and-conquer** algorithm that splits the array into two halves, recursively sorts each half, and **merges** them into a single sorted array.
+- **Algorithm:**
+  ```text
+  Algorithm MERGE_SORT(A, LOW, HIGH)
+  1. If LOW < HIGH:
+         MID = (LOW + HIGH) / 2
+         Call MERGE_SORT(A, LOW, MID)
+         Call MERGE_SORT(A, MID + 1, HIGH)
+         Call MERGE(A, LOW, MID, HIGH)
+  ```
+- **Diagram:**
+  ```text
+          [38, 27, 43, 3]
+           /           \
+      [38, 27]       [43, 3]      (Divide)
+       /    \         /   \
+     [38]  [27]     [43]  [3]
+       \    /         \   /
+      [27, 38]       [3, 43]      (Merge)
+           \           /
+          [3, 27, 38, 43]
+  ```
+- **Code:**
+  ```c
+  void merge(int a[], int low, int mid, int high) {
+      int temp[100], i = low, j = mid + 1, k = 0;
+      while (i <= mid && j <= high) {
+          if (a[i] <= a[j]) temp[k++] = a[i++];
+          else temp[k++] = a[j++];
+      }
+      while (i <= mid) temp[k++] = a[i++];
+      while (j <= high) temp[k++] = a[j++];
+      for (i = low, k = 0; i <= high; i++, k++) a[i] = temp[k];
+  }
 
-#### Pseudocode
-```text
-Algorithm RADIX_SORT(A, N)
-1. Find MAX element in A
-2. For EXP = 1, 10, 100... while MAX / EXP > 0:
-       Call COUNTING_SORT_BY_DIGIT(A, N, EXP)
-3. Exit
-```
+  void mergeSort(int a[], int low, int high) {
+      if (low < high) {
+          int mid = (low + high) / 2;
+          mergeSort(a, low, mid);
+          mergeSort(a, mid + 1, high);
+          merge(a, low, mid, high);
+      }
+  }
+  ```
+- **Important Points:** Guaranteed $O(n \log n)$ in all cases and **stable**.
+- **Advantages & Disadvantages:** Predictable $O(n \log n)$ and great for linked lists, but requires $O(n)$ extra auxiliary space.
 
-#### Trace Example
-Sort `[170, 45, 75, 90, 802, 24, 2, 66]`:
-- **Pass 1 (1s digit):** `170, 90, 802, 2, 24, 45, 75, 66`
-- **Pass 2 (10s digit):** `802, 2, 24, 45, 66, 170, 75, 90`
-- **Pass 3 (100s digit):** `2, 24, 45, 66, 75, 90, 170, 802`
+---
 
-#### Important Notes
-- Time complexity is $O(d(n + k))$ where $d$ = number of digits, $k = 10$ (base 10).
-- Does **not** compare elements directly.
+### 2.6 Radix Sort
+- **Definition:** A **non-comparative** integer sorting algorithm that sorts numbers **digit by digit** from Least Significant Digit (LSD) to Most Significant Digit (MSD) using buckets `0–9`.
+- **Algorithm:**
+  ```text
+  Algorithm RADIX_SORT(A, N)
+  1. Find MAX element in A
+  2. For EXP = 1, 10, 100... while MAX / EXP > 0:
+         Call COUNTING_SORT_BY_DIGIT(A, N, EXP)
+  3. Exit
+  ```
+- **Diagram (Trace on `[170, 45, 75, 90, 802, 24, 2, 66]`):**
+  ```text
+  Pass 1 (1s digit):   170, 90, 802, 2, 24, 45, 75, 66
+  Pass 2 (10s digit):  802, 2, 24, 45, 66, 170, 75, 90
+  Pass 3 (100s digit): 2, 24, 45, 66, 75, 90, 170, 802
+  ```
+- **Important Points:** Time complexity is $O(d(n + k))$ where $d$ = digits and $k = 10$; does not compare elements directly.
 
 ---
 
@@ -350,7 +354,7 @@ Sort `[170, 45, 75, 90, 802, 24, 2, 66]`:
 
 ### 4 Marks Questions
 - **Q1. Write the Binary Search algorithm (pseudocode) and C function.**
-  > **Ans:** *(Provide `Algorithm BINARY_SEARCH(A, N, KEY)` and `binarySearch()` C function from Section 1B.)*
+  > **Ans:** *(Provide `Algorithm BINARY_SEARCH(A, N, KEY)` and `binarySearch()` C function from Section 1.2.)*
 
 ### 5 Marks Questions
 - **Q1. Explain Quick Sort with pseudocode, C implementation, and complexity analysis.**

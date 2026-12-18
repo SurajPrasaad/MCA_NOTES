@@ -10,79 +10,75 @@
 ### Definition
 A **Data Structure** is a systematic way of organizing, storing, and managing data in memory so that it can be accessed and modified efficiently.
 
-### Types of Data Structures
-1. **Primitive Data Structures:** Basic built-in types (`int`, `float`, `char`, `double`, pointers).
-2. **Non-Primitive Data Structures:**
-   - **Linear:** Elements arranged sequentially (`Array`, `Stack`, `Queue`, `Linked List`).
-   - **Non-Linear:** Elements arranged hierarchically or in networks (`Tree`, `Graph`).
-   - **Static vs. Dynamic:** Fixed size at compile time (`Array`) vs. variable size at runtime (`Linked List`).
+### Types & Diagram
+```text
+                        Data Structures
+               ________________|________________
+              |                                 |
+          Primitive                       Non-Primitive
+   (int, float, char, ptr)             _________|_________
+                                      |                   |
+                                    Linear            Non-Linear
+                             (Array, Stack, Queue,    (Tree, Graph)
+                                 Linked List)
+```
+- **Static vs. Dynamic:** Fixed size at compile time (`Array`) vs. variable size at runtime (`Linked List`).
 
-### Standard Operations on Data Structures
-- **Traversing:** Visiting each element exactly once.
-- **Searching:** Finding the location of a given element.
-- **Inserting:** Adding a new element at a given position.
-- **Deleting:** Removing an existing element.
-- **Sorting:** Arranging elements in ascending/descending order.
-- **Merging:** Combining two sorted structures into a single sorted structure.
+### Standard Operations (Working)
+1. **Traversing:** Visiting each element exactly once.
+2. **Searching:** Finding the location of a given element.
+3. **Inserting:** Adding a new element at a given position.
+4. **Deleting:** Removing an existing element.
+5. **Sorting:** Arranging elements in ascending/descending order.
+6. **Merging:** Combining two sorted structures into one sorted structure.
 
-### Important Notes
+### Important Points
 - Choosing the right data structure directly affects **time complexity** and **space complexity**.
 
 ---
 
 ## 2. Arrays & Memory Storage Structure
 
-### Definition & Types
+### Definition
 An **Array** is a fixed-size, homogeneous (same data type) collection of elements stored in **contiguous memory locations**.
-- **1D Array:** `int a[5];` (linear list)
-- **2D Array:** `int b[3][4];` (matrix/table)
-- **Multi-Dimensional Array:** 3D or higher.
 
-### Storage Structure in Memory (Address Calculation)
-- **1D Array:** `Address(A[i]) = Base_Address + W * (i - LB)`
-  - `W` = size of each element in bytes (`sizeof(int)`), `LB` = lower bound (0 in C).
-- **2D Array (`M x N`):**
-  - **Row-Major Order:** `Address(A[i][j]) = Base + W * (i * N + j)`
-  - **Column-Major Order:** `Address(A[i][j]) = Base + W * (j * M + i)`
+### Syntax
+```c
+int a[5];          // 1D Array
+int b[3][4];       // 2D Array (3 rows, 4 columns)
+```
+- **Address Formulas:**
+  - **1D Array:** `Address(A[i]) = Base_Address + W * (i - LB)` (`W` = `sizeof(type)`, `LB = 0` in C)
+  - **2D Array (`M x N`) Row-Major Order (used by C):** `Address(A[i][j]) = Base + W * (i * N + j)`
+  - **2D Array (`M x N`) Column-Major Order:** `Address(A[i][j]) = Base + W * (j * M + i)`
 
-### Operations on Linear Arrays (Pseudocode & C Example)
-
-#### A. Traversing
+### Algorithms
 ```text
 Algorithm TRAVERSE(A, N)
 1. Set I = 0
-2. Repeat steps 3 and 4 while I < N
-3.     Process / Print A[I]
-4.     Set I = I + 1
-5. Exit
-```
+2. Repeat while I < N:
+       Process / Print A[I]
+       Set I = I + 1
+3. Exit
 
-#### B. Inserting an Element at Position `POS` (0-indexed)
-```text
 Algorithm INSERT(A, N, POS, ITEM)
 1. Set I = N - 1
-2. Repeat steps 3 and 4 while I >= POS
-3.     Set A[I + 1] = A[I]
-4.     Set I = I - 1
-5. Set A[POS] = ITEM
-6. Set N = N + 1
-7. Exit
-```
+2. Repeat while I >= POS:
+       Set A[I + 1] = A[I]
+       Set I = I - 1
+3. Set A[POS] = ITEM
+4. Set N = N + 1
+5. Exit
 
-#### C. Deleting an Element from Position `POS`
-```text
 Algorithm DELETE(A, N, POS, ITEM)
 1. Set ITEM = A[POS]
 2. Set I = POS
-3. Repeat steps 4 and 5 while I < N - 1
-4.     Set A[I] = A[I + 1]
-5.     Set I = I + 1
-6. Set N = N - 1
-7. Exit
-```
+3. Repeat while I < N - 1:
+       Set A[I] = A[I + 1]
+       Set I = I + 1
+4. Set N = N - 1
+5. Exit
 
-#### D. Merging Two Sorted Arrays `A` (size `M`) and `B` (size `N`) into `C`
-```text
 Algorithm MERGE(A, M, B, N, C)
 1. Set I = 0, J = 0, K = 0
 2. While I < M and J < N:
@@ -93,7 +89,14 @@ Algorithm MERGE(A, M, B, N, C)
 5. Exit
 ```
 
-### Complete C Example (Insert, Delete & Traverse)
+### Diagram
+```text
+Index:     0      1      2      3      4
+Array A: [ 10  |  20  |  30  |  40  |  __ ]
+Addr:     1000   1004   1008   1012   1016  (Contiguous memory, W = 4 bytes)
+```
+
+### Code
 ```c
 #include <stdio.h>
 
@@ -121,19 +124,25 @@ int main() {
 }
 ```
 
-### Important Notes
+### Important Points
 - Array indexing in C starts at `0`, and random access `A[i]` takes **$O(1)$** time.
 - Insertion and deletion in the middle require shifting elements, taking **$O(n)$** time.
 - C stores 2D arrays in **Row-Major Order**.
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Constant-time $O(1)$ random access via index | Fixed size at compile time (cannot grow/shrink) |
+| Cache-friendly contiguous memory | $O(n)$ shifting cost for middle insert/delete |
 
 ---
 
 ## 3. Structures in C
 
-### Definition & Usage
-A **Structure (`struct`)** is a user-defined data type in C that groups **heterogeneous** (different data types) variables under a single name.
+### Definition
+A **Structure (`struct`)** is a user-defined data type in C that groups **heterogeneous** (different data types) variables under a single name. A **Self-Referential Structure** contains a pointer to its own structure type, forming the building block of Linked Lists and Trees.
 
-### Syntax & `typedef`
+### Syntax
 ```c
 typedef struct {
     int id;
@@ -141,13 +150,14 @@ typedef struct {
 } Student; // Using typedef creates an alias 'Student'
 ```
 
-### Nested Structures, Array of Structures, Structures & Functions, Self-Referential Structures
-1. **Nested Structure:** A structure variable declared inside another structure (e.g., `struct Date dob;` inside `struct Student`).
-2. **Array of Structures:** `Student s[50];` stores records of 50 students.
-3. **Structures & Functions:** Structures can be passed by value (`func(s1)`), by pointer/reference (`func(&s1)` using `->`), or returned from a function.
-4. **Self-Referential Structure:** A structure containing a **pointer to the same structure type**. Essential for building **Linked Lists** and **Trees**.
+### Diagram (Self-Referential Structure)
+```text
++--------+--------+      +--------+--------+
+|  10    |  next -+----> |  20    |  NULL  |
++--------+--------+      +--------+--------+
+```
 
-### Complete C Example (Self-Referential Structure & `typedef`)
+### Code
 ```c
 #include <stdio.h>
 
@@ -162,16 +172,23 @@ void printNode(Node *ptr) {
 
 int main() {
     Node n1 = {10, NULL}, n2 = {20, NULL};
-    n1.next = &n2; // Linking n1 to n2
-    printNode(&n1);          // Output: Data = 10
-    printNode(n1.next);      // Output: Data = 20
+    n1.next = &n2;      // Linking n1 to n2
+    printNode(&n1);     // Output: Data = 10
+    printNode(n1.next); // Output: Data = 20
     return 0;
 }
 ```
 
-### Important Notes
+### Important Points
+- **Nested Structure:** A `struct` variable inside another `struct` (e.g., `struct Date dob;` inside `Student`).
+- **Array of Structures:** `Student s[50];` stores 50 student records.
 - A structure **cannot contain an instance of itself** directly, only a **pointer** to itself (`struct Node *next;`).
 - Use `.` (dot) for normal structure variables and `->` (arrow) for structure pointers.
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Groups related heterogeneous data cleanly | No data hiding (`public` only) or member functions in C |
 
 ---
 

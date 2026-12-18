@@ -8,12 +8,9 @@
 ## 1. Linked Lists: Definition & Comparison with Arrays
 
 ### Definition
-A **Linked List** is a dynamic, linear data structure consisting of a sequence of **nodes**, where each node contains:
-1. **Data field(s):** Stores the actual value.
-2. **Pointer field(s) (`next`):** Stores the memory address of the next node.
+A **Linked List** is a dynamic, linear data structure consisting of a sequence of **nodes**, where each node contains **data field(s)** and **pointer field(s)** (`next` / `prev`) storing the memory address of adjacent nodes. The entry point is **`HEAD`**, and the last node points to **`NULL`** (in linear variants).
 
-The entry point is a pointer called **`HEAD`** (or `START`), and the last node points to **`NULL`**.
-
+### Diagram
 ```text
 HEAD -> [ 10 | * ] -> [ 20 | * ] -> [ 30 | NULL ]
 ```
@@ -24,29 +21,43 @@ HEAD -> [ 10 | * ] -> [ 20 | * ] -> [ 30 | NULL ]
 | **Memory Allocation** | Static (contiguous, fixed size) | **Dynamic** (non-contiguous via `malloc`) |
 | **Access Time** | $O(1)$ random access (`A[i]`) | $O(n)$ sequential access |
 | **Insertion / Deletion** | Slow $O(n)$ (requires shifting) | Fast $O(1)$ once position pointer is known |
-| **Memory Overhead** | None | Extra memory for `next` pointer(s) |
+| **Memory Overhead** | None | Extra memory for `next` / `prev` pointer(s) |
 | **Binary Search** | Efficient $O(\log n)$ | Not efficient |
+
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Dynamic size; no wasted pre-allocated memory | Extra memory required per node for pointers |
+| $O(1)$ insertion/deletion without shifting elements | No $O(1)$ random access (must traverse from `HEAD`) |
 
 ---
 
 ## 2. Types & Node Representation in C
 
-1. **Singly Linked List (SLL):** Each node has `data` and one `next` pointer (1-way traversal; last node's `next` = `NULL`).
+1. **Singly Linked List (SLL):** 1-way traversal; each node has `data` and `next` (`LAST->next = NULL`).
    ```c
    struct Node { int data; struct Node *next; };
    ```
-2. **Doubly Linked List (DLL):** Each node has `prev`, `data`, and `next` pointers (2-way traversal; `HEAD->prev = NULL`, `LAST->next = NULL`).
+2. **Doubly Linked List (DLL):** 2-way traversal; each node has `prev`, `data`, and `next` (`HEAD->prev = NULL`, `LAST->next = NULL`).
    ```c
    struct DNode { int data; struct DNode *prev, *next; };
    ```
-3. **Circular Linked List (CLL):** Like SLL, except the last node's `next` points back to **`HEAD`** instead of `NULL`.
-4. **Circular Doubly Linked List (CDLL):** Combines DLL and CLL—`LAST->next = HEAD` and `HEAD->prev = LAST` (no `NULL` pointers).
+3. **Circular Linked List (CLL):** Like SLL, except `LAST->next = HEAD`.
+4. **Circular Doubly Linked List (CDLL):** Combines DLL and CLL (`LAST->next = HEAD`, `HEAD->prev = LAST`, no `NULL` pointers).
 
 ---
 
-## 3. Singly Linked List (SLL) — Complete Algorithms & C Example
+## 3. Singly Linked List (SLL)
 
-### Pseudocode (All 8 Operations)
+### Definition
+A **Singly Linked List** is a one-way linked list where each node points only to the next node and the last node points to `NULL`.
+
+### Syntax
+```c
+struct Node { int data; struct Node *next; };
+```
+
+### Algorithms (All 8 Operations)
 ```text
 1. INSERT_BEG(HEAD, ITEM)
    a) Allocate NN; Set NN->data = ITEM, NN->next = HEAD
@@ -95,7 +106,12 @@ HEAD -> [ 10 | * ] -> [ 20 | * ] -> [ 30 | NULL ]
    c) Return -1
 ```
 
-### Complete C Example (SLL)
+### Diagram
+```text
+HEAD -> [10 | *] -> [20 | *] -> [30 | NULL]
+```
+
+### Code
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -180,11 +196,22 @@ int main() {
 }
 ```
 
+### Important Points
+- `insertBeg()` and `deleteBeg()` take **$O(1)$** time; `insertEnd()` and `deleteEnd()` take **$O(n)$** without a tail pointer.
+
 ---
 
-## 4. Doubly Linked List (DLL) — Complete Algorithms & C Example
+## 4. Doubly Linked List (DLL)
 
-### Pseudocode (All 8 Operations)
+### Definition
+A **Doubly Linked List** is a two-way linked list where each node stores `prev` (address of previous node), `data`, and `next` (address of next node).
+
+### Syntax
+```c
+struct DNode { int data; struct DNode *prev, *next; };
+```
+
+### Algorithms (All 8 Operations)
 ```text
 1. DLL_INSERT_BEG(HEAD, ITEM)
    a) Allocate NN; Set NN->data = ITEM, NN->prev = NULL, NN->next = HEAD
@@ -236,7 +263,12 @@ int main() {
    c) Return -1
 ```
 
-### Complete C Example (DLL)
+### Diagram
+```text
+NULL <- [prev | 10 | next] <==> [prev | 20 | next] <==> [prev | 30 | next] -> NULL
+```
+
+### Code
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -293,11 +325,24 @@ int main() {
 }
 ```
 
+### Advantages & Disadvantages
+| Advantages | Disadvantages |
+|---|---|
+| Bidirectional traversal; $O(1)$ deletion given node pointer | Extra `prev` pointer per node increases memory usage |
+
 ---
 
-## 5. Circular Linked List (CLL) — Complete Algorithms & C Example
+## 5. Circular Linked List (CLL)
 
-### Pseudocode (All 8 Operations)
+### Definition
+A **Circular Linked List** is a linked list in which the `next` pointer of the last node points back to **`HEAD`** instead of `NULL`, forming a closed loop.
+
+### Syntax
+```c
+struct Node { int data; struct Node *next; }; // LAST->next == HEAD
+```
+
+### Algorithms (All 8 Operations)
 ```text
 1. CLL_INSERT_BEG(HEAD, ITEM)
    a) Allocate NN; Set NN->data = ITEM
@@ -347,7 +392,14 @@ int main() {
    d) Return -1
 ```
 
-### Complete C Example (CLL)
+### Diagram
+```text
+HEAD -> [10 | *] -> [20 | *] -> [30 | *] --+
+  ^                                        |
+  +----------------------------------------+
+```
+
+### Code
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -384,19 +436,24 @@ void cllTraverse(struct Node *head) {
 int main() {
     struct Node *head = NULL;
     head = cllInsertEnd(head, 10); head = cllInsertEnd(head, 20); head = cllInsertEnd(head, 30);
-    cllTraverse(head);       // 10 -> 20 -> 30 -> (HEAD)
+    cllTraverse(head);         // 10 -> 20 -> 30 -> (HEAD)
     head = cllDeleteBeg(head);
-    cllTraverse(head);       // 20 -> 30 -> (HEAD)
+    cllTraverse(head);         // 20 -> 30 -> (HEAD)
     return 0;
 }
 ```
 
+### Important Points
+- Ideal for **Round-Robin CPU scheduling** and circular buffers because traversal never hits `NULL`.
+
 ---
 
-## 6. Circular Doubly Linked List (CDLL) — Complete Algorithms & C Example
+## 6. Circular Doubly Linked List (CDLL)
 
-### Pseudocode (All 8 Operations)
-*(Here `LAST = HEAD->prev` is always accessible in $O(1)$ without looping!)*
+### Definition
+A **Circular Doubly Linked List** combines DLL and CLL: `LAST->next = HEAD` and `HEAD->prev = LAST`, allowing $O(1)$ access to both ends without `NULL` pointers.
+
+### Algorithms (All 8 Operations)
 ```text
 1. CDLL_INSERT_BEG(HEAD, ITEM)
    a) Allocate NN; Set NN->data = ITEM
@@ -447,7 +504,7 @@ int main() {
    d) Return -1
 ```
 
-### Complete C Example (CDLL)
+### Code
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -484,31 +541,30 @@ void cdllTraverse(struct DNode *head) {
 int main() {
     struct DNode *head = NULL;
     head = cdllInsertEnd(head, 10); head = cdllInsertEnd(head, 20); head = cdllInsertEnd(head, 30);
-    cdllTraverse(head);       // 10 <-> 20 <-> 30 <-> (HEAD)
+    cdllTraverse(head);         // 10 <-> 20 <-> 30 <-> (HEAD)
     head = cdllDeleteEnd(head);
-    cdllTraverse(head);       // 10 <-> 20 <-> (HEAD)
+    cdllTraverse(head);         // 10 <-> 20 <-> (HEAD)
     return 0;
 }
 ```
 
-### Important Notes
-- Always check `malloc() == NULL` before using a new node and call `free()` after unlinking a node.
+### Important Points
 - In **CDLL**, inserting/deleting at **both** beginning and end takes **$O(1)$** time because `HEAD->prev` gives `LAST` directly.
+- Always check `malloc() == NULL` before using a new node and call `free()` after unlinking.
 
 ---
 
 ## 7. Application: Addition of Polynomials Using Linked Lists
 
-### Definition & Node Structure
-A polynomial like $5x^3 + 4x^2 + 2x^0$ can be stored as a linked list where each node holds `coeff` (coefficient), `exp` (exponent), and `next`:
+### Definition
+A sparse polynomial like $5x^3 + 4x^2 + 2x^0$ can be stored as a linked list where each node holds `coeff`, `exp`, and `next`.
+
+### Syntax
 ```c
-struct Poly {
-    int coeff, exp;
-    struct Poly *next;
-};
+struct Poly { int coeff, exp; struct Poly *next; };
 ```
 
-### Pseudocode (Adding Two Polynomials `P1` and `P2` in Descending Order of `exp`)
+### Algorithm (`ADD_POLY`)
 ```text
 Algorithm ADD_POLY(P1, P2)
 1. Create empty result list RES = NULL
@@ -518,19 +574,19 @@ Algorithm ADD_POLY(P1, P2)
           If SUM != 0, append (SUM, P1->exp) to RES
           Move P1 = P1->next, P2 = P2->next
    b) Else if P1->exp > P2->exp:
-          Append (P1->coeff, P1->exp) to RES
-          Move P1 = P1->next
+          Append (P1->coeff, P1->exp) to RES; Move P1 = P1->next
    c) Else:
-          Append (P2->coeff, P2->exp) to RES
-          Move P2 = P2->next
+          Append (P2->coeff, P2->exp) to RES; Move P2 = P2->next
 3. Append remaining terms of P1 (if any) and P2 (if any) to RES
 4. Return RES
 ```
 
-### Example
-- $P_1 = 5x^3 + 4x^2 + 2$
-- $P_2 = 3x^3 + 2x + 1$
-- $P_1 + P_2 = (5+3)x^3 + 4x^2 + 2x + (2+1) = \mathbf{8x^3 + 4x^2 + 2x + 3}$
+### Diagram & Example
+```text
+P1 = 5x^3 + 4x^2 + 2:  [5|3|*] -> [4|2|*] -> [2|0|NULL]
+P2 = 3x^3 + 2x + 1:    [3|3|*] -> [2|1|*] -> [1|0|NULL]
+Sum = 8x^3 + 4x^2 + 2x + 3
+```
 
 ---
 
@@ -589,77 +645,8 @@ Algorithm ADD_POLY(P1, P2)
 
 ### 5 Marks Questions
 - **Q1. Write a C program to implement Singly Linked List insertion at beginning, deletion of a given key, and traversal.**
-  > **Ans:**
-  > ```c
-  > #include <stdio.h>
-  > #include <stdlib.h>
-  >
-  > struct Node {
-  >     int data;
-  >     struct Node *next;
-  > };
-  >
-  > struct Node* insertBeg(struct Node *head, int val) {
-  >     struct Node *nn = (struct Node*)malloc(sizeof(struct Node));
-  >     nn->data = val;
-  >     nn->next = head;
-  >     return nn;
-  > }
-  >
-  > struct Node* deleteKey(struct Node *head, int key) {
-  >     if (head == NULL) return NULL;
-  >     if (head->data == key) {
-  >         struct Node *temp = head;
-  >         head = head->next;
-  >         free(temp);
-  >         return head;
-  >     }
-  >     struct Node *ptr = head;
-  >     while (ptr->next != NULL && ptr->next->data != key)
-  >         ptr = ptr->next;
-  >     if (ptr->next != NULL) {
-  >         struct Node *temp = ptr->next;
-  >         ptr->next = temp->next;
-  >         free(temp);
-  >     }
-  >     return head;
-  > }
-  >
-  > void display(struct Node *head) {
-  >     while (head != NULL) {
-  >         printf("%d -> ", head->data);
-  >         head = head->next;
-  >     }
-  >     printf("NULL\n");
-  > }
-  >
-  > int main() {
-  >     struct Node *head = NULL;
-  >     head = insertBeg(head, 30);
-  >     head = insertBeg(head, 20);
-  >     head = insertBeg(head, 10);
-  >     display(head);            // 10 -> 20 -> 30 -> NULL
-  >     head = deleteKey(head, 20);
-  >     display(head);            // 10 -> 30 -> NULL
-  >     return 0;
-  > }
-  > ```
+  > **Ans:** *(Use `insertBeg`, `deleteVal`/`deleteKey`, `traverse`/`display`, and `main()` from Section 3.)*
 - **Q2. Explain how Polynomial Addition is performed using Linked Lists with node structure, algorithm, and an example.**
   > **Ans:**
   > **Node Structure:** `struct Poly { int coeff, exp; struct Poly *next; };`
-  > ```text
-  > Algorithm ADD_POLY(P1, P2)
-  > 1. Create empty result list RES = NULL
-  > 2. While P1 != NULL and P2 != NULL:
-  >    a) If P1->exp == P2->exp:
-  >           SUM = P1->coeff + P2->coeff
-  >           If SUM != 0, append (SUM, P1->exp) to RES
-  >           P1 = P1->next; P2 = P2->next
-  >    b) Else if P1->exp > P2->exp:
-  >           Append (P1->coeff, P1->exp) to RES; P1 = P1->next
-  >    c) Else:
-  >           Append (P2->coeff, P2->exp) to RES; P2 = P2->next
-  > 3. Append remaining terms of P1 and P2 to RES
-  > 4. Return RES
-  > ```
-  > **Example:** $(5x^3 + 4x^2 + 2) + (3x^3 + 2x + 1) = \mathbf{8x^3 + 4x^2 + 2x + 3}$.
+  > *(Provide `Algorithm ADD_POLY(P1, P2)` and the example $(5x^3 + 4x^2 + 2) + (3x^3 + 2x + 1) = \mathbf{8x^3 + 4x^2 + 2x + 3}$ from Section 7.)*
