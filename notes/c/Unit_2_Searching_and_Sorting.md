@@ -354,10 +354,87 @@
 
 ### 4 Marks Questions
 - **Q1. Write the Binary Search algorithm (pseudocode) and C function.**
-  > **Ans:** *(Provide `Algorithm BINARY_SEARCH(A, N, KEY)` and `binarySearch()` C function from Section 1.2.)*
+  > **Ans:**
+  > ```text
+  > Algorithm BINARY_SEARCH(A, N, KEY)
+  > 1. Set LOW = 0, HIGH = N - 1
+  > 2. Repeat while LOW <= HIGH:
+  >        Set MID = (LOW + HIGH) / 2
+  >        If A[MID] == KEY, then Return MID
+  >        Else if KEY < A[MID], then Set HIGH = MID - 1
+  >        Else Set LOW = MID + 1
+  > 3. Return -1
+  > ```
+  > ```c
+  > int binarySearch(int a[], int n, int key) {
+  >     int low = 0, high = n - 1, mid;
+  >     while (low <= high) {
+  >         mid = (low + high) / 2;
+  >         if (a[mid] == key) return mid;
+  >         else if (key < a[mid]) high = mid - 1;
+  >         else low = mid + 1;
+  >     }
+  >     return -1;
+  > }
+  > ```
 
 ### 5 Marks Questions
 - **Q1. Explain Quick Sort with pseudocode, C implementation, and complexity analysis.**
-  > **Ans:** Explain Divide-and-Conquer + Pivot partitioning, write `QUICK_SORT` and `PARTITION` pseudocode, provide the complete C functions (`partition` and `quickSort`), and state Best/Avg $O(n \log n)$ and Worst $O(n^2)$.
+  > **Ans:** Quick Sort is a divide-and-conquer algorithm that selects a `PIVOT`, partitions elements $\le$ pivot to the left and $>$ pivot to the right, and recursively sorts both halves.
+  > - **Complexity:** Best & Average $O(n \log n)$, Worst $O(n^2)$ (already sorted with end pivot), Space $O(\log n)$.
+  > ```text
+  > Algorithm QUICK_SORT(A, LOW, HIGH)
+  > 1. If LOW < HIGH:
+  >        P = PARTITION(A, LOW, HIGH)
+  >        Call QUICK_SORT(A, LOW, P - 1)
+  >        Call QUICK_SORT(A, P + 1, HIGH)
+  > ```
+  > ```c
+  > int partition(int a[], int low, int high) {
+  >     int pivot = a[high], i = low - 1, temp;
+  >     for (int j = low; j < high; j++) {
+  >         if (a[j] <= pivot) {
+  >             i++; temp = a[i]; a[i] = a[j]; a[j] = temp;
+  >         }
+  >     }
+  >     temp = a[i + 1]; a[i + 1] = a[high]; a[high] = temp;
+  >     return i + 1;
+  > }
+  > void quickSort(int a[], int low, int high) {
+  >     if (low < high) {
+  >         int p = partition(a, low, high);
+  >         quickSort(a, low, p - 1);
+  >         quickSort(a, p + 1, high);
+  >     }
+  > }
+  > ```
 - **Q2. Explain Merge Sort with pseudocode and C implementation.**
-  > **Ans:** Explain splitting + merging, write `MERGE_SORT` pseudocode, provide `merge()` and `mergeSort()` C code, and state $O(n \log n)$ time and $O(n)$ space.
+  > **Ans:** Merge Sort splits the array into two halves, recursively sorts each half, and merges them. Time complexity is **$O(n \log n)$** in all cases; Space complexity is **$O(n)$**.
+  > ```text
+  > Algorithm MERGE_SORT(A, LOW, HIGH)
+  > 1. If LOW < HIGH:
+  >        MID = (LOW + HIGH) / 2
+  >        Call MERGE_SORT(A, LOW, MID)
+  >        Call MERGE_SORT(A, MID + 1, HIGH)
+  >        Call MERGE(A, LOW, MID, HIGH)
+  > ```
+  > ```c
+  > void merge(int a[], int low, int mid, int high) {
+  >     int temp[100], i = low, j = mid + 1, k = 0;
+  >     while (i <= mid && j <= high) {
+  >         if (a[i] <= a[j]) temp[k++] = a[i++];
+  >         else temp[k++] = a[j++];
+  >     }
+  >     while (i <= mid) temp[k++] = a[i++];
+  >     while (j <= high) temp[k++] = a[j++];
+  >     for (i = low, k = 0; i <= high; i++, k++) a[i] = temp[k];
+  > }
+  > void mergeSort(int a[], int low, int high) {
+  >     if (low < high) {
+  >         int mid = (low + high) / 2;
+  >         mergeSort(a, low, mid);
+  >         mergeSort(a, mid + 1, high);
+  >         merge(a, low, mid, high);
+  >     }
+  > }
+  > ```

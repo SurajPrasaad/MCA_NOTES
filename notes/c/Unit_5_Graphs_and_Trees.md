@@ -411,7 +411,23 @@ int main() {
 
 ### 4 Marks Questions
 - **Q1. Write the BFS and DFS graph traversal algorithms (pseudocode).**
-  > **Ans:** *(Provide `Algorithm BFS` using Queue and `Algorithm DFS` using Recursion from Section 3.)*
+  > **Ans:**
+  > ```text
+  > Algorithm BFS(G, START)
+  > 1. Mark all vertices UNVISITED; Create empty Queue Q
+  > 2. Mark START VISITED and ENQUEUE(Q, START)
+  > 3. While Q is not empty:
+  >        U = DEQUEUE(Q); Print U
+  >        For each neighbor V of U:
+  >            If V is UNVISITED: Mark V VISITED; ENQUEUE(Q, V)
+  > 4. Exit
+  >
+  > Algorithm DFS(G, U)
+  > 1. Mark U VISITED; Print U
+  > 2. For each neighbor V of U:
+  >        If V is UNVISITED: Call DFS(G, V)
+  > 3. Exit
+  > ```
 
 ### 5 Marks Questions
 - **Q1. Explain AVL Tree rotations (LL, RR, LR, RL) and construct an AVL tree by inserting `10, 20, 30, 40, 50, 25`.**
@@ -422,4 +438,49 @@ int main() {
   >   2. Insert `40, 50` $\rightarrow$ RR imbalance at `30` $\rightarrow$ Left Rotate $\rightarrow$ `40` (`30`, `50`).
   >   3. Insert `25` $\rightarrow$ RL imbalance at `20` (`BF(20) = -2, BF(40) = +1`) $\rightarrow$ Right Rotate `40`, Left Rotate `20` $\rightarrow$ **`30` becomes Root**, left subtree `20` (`10`, `25`), right subtree `40` (`50`).
 - **Q2. Write C functions for Binary Tree Traversals (Inorder, Preorder, Postorder) and BST Insertion & Deletion.**
-  > **Ans:** *(Provide `insert()`, `deleteNode()`, `inorder()`, `preorder()`, `postorder()`, and `main()` from Sections 4 & 5.)*
+  > **Ans:**
+  > ```c
+  > #include <stdio.h>
+  > #include <stdlib.h>
+  >
+  > struct TNode { int data; struct TNode *left, *right; };
+  >
+  > struct TNode* newNode(int val) {
+  >     struct TNode *n = (struct TNode*)malloc(sizeof(struct TNode));
+  >     n->data = val; n->left = n->right = NULL; return n;
+  > }
+  > struct TNode* insert(struct TNode *root, int val) {
+  >     if (!root) return newNode(val);
+  >     if (val < root->data) root->left = insert(root->left, val);
+  >     else if (val > root->data) root->right = insert(root->right, val);
+  >     return root;
+  > }
+  > struct TNode* findMin(struct TNode *root) {
+  >     while (root && root->left) root = root->left; return root;
+  > }
+  > struct TNode* deleteNode(struct TNode *root, int key) {
+  >     if (!root) return NULL;
+  >     if (key < root->data) root->left = deleteNode(root->left, key);
+  >     else if (key > root->data) root->right = deleteNode(root->right, key);
+  >     else {
+  >         if (!root->left) { struct TNode *t = root->right; free(root); return t; }
+  >         if (!root->right) { struct TNode *t = root->left; free(root); return t; }
+  >         struct TNode *t = findMin(root->right);
+  >         root->data = t->data;
+  >         root->right = deleteNode(root->right, t->data);
+  >     }
+  >     return root;
+  > }
+  > void inorder(struct TNode *r)   { if (r) { inorder(r->left); printf("%d ", r->data); inorder(r->right); } }
+  > void preorder(struct TNode *r)  { if (r) { printf("%d ", r->data); preorder(r->left); preorder(r->right); } }
+  > void postorder(struct TNode *r) { if (r) { postorder(r->left); postorder(r->right); printf("%d ", r->data); } }
+  >
+  > int main() {
+  >     struct TNode *root = NULL;
+  >     root = insert(root, 50); root = insert(root, 30); root = insert(root, 70);
+  >     inorder(root);   // 30 50 70
+  >     root = deleteNode(root, 50);
+  >     inorder(root);   // 30 70
+  >     return 0;
+  > }
+  > ```

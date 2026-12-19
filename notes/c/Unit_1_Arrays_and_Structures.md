@@ -251,12 +251,70 @@ int main() {
 
 ### 3 Marks Questions
 - **Q1. Explain Self-Referential Structure with a C code example.**
-  > **Ans:** A self-referential structure contains a pointer to its own structure type (`struct Node *next;`), used to link nodes dynamically in Linked Lists and Trees. *(Include the `Node` example from Section 3.)*
+  > **Ans:** A self-referential structure contains a pointer to its own structure type (`struct Node *next;`), used to link nodes dynamically in Linked Lists and Trees.
+  > ```c
+  > #include <stdio.h>
+  > typedef struct Node {
+  >     int data;
+  >     struct Node *next;
+  > } Node;
+  >
+  > int main() {
+  >     Node n1 = {10, NULL}, n2 = {20, NULL};
+  >     n1.next = &n2;
+  >     printf("n1 = %d, n2 = %d\n", n1.data, n1.next->data);
+  >     return 0;
+  > }
+  > ```
 
 ### 4 Marks Questions
 - **Q1. Write an algorithm (pseudocode) to insert and delete an element at a given position `POS` in a linear array.**
-  > **Ans:** *(Write `Algorithm INSERT(A, N, POS, ITEM)` and `Algorithm DELETE(A, N, POS, ITEM)` from Section 2.)*
+  > **Ans:**
+  > ```text
+  > Algorithm INSERT(A, N, POS, ITEM)
+  > 1. Set I = N - 1
+  > 2. Repeat while I >= POS:
+  >        Set A[I + 1] = A[I]
+  >        Set I = I - 1
+  > 3. Set A[POS] = ITEM
+  > 4. Set N = N + 1
+  > 5. Exit
+  >
+  > Algorithm DELETE(A, N, POS, ITEM)
+  > 1. Set ITEM = A[POS]
+  > 2. Set I = POS
+  > 3. Repeat while I < N - 1:
+  >        Set A[I] = A[I + 1]
+  >        Set I = I + 1
+  > 4. Set N = N - 1
+  > 5. Exit
+  > ```
 
 ### 5 Marks Questions
 - **Q1. Write a C program and pseudocode to merge two sorted arrays `A` and `B` into a third sorted array `C`.**
-  > **Ans:** Include `Algorithm MERGE(A, M, B, N, C)` and a complete C program reading/initializing two sorted arrays, merging them in $O(M+N)$ time, and printing the merged array.
+  > **Ans:**
+  > ```text
+  > Algorithm MERGE(A, M, B, N, C)
+  > 1. Set I = 0, J = 0, K = 0
+  > 2. While I < M and J < N:
+  >        If A[I] < B[J], then C[K++] = A[I++]
+  >        Else C[K++] = B[J++]
+  > 3. While I < M: C[K++] = A[I++]
+  > 4. While J < N: C[K++] = B[J++]
+  > 5. Exit
+  > ```
+  > ```c
+  > #include <stdio.h>
+  > int main() {
+  >     int a[] = {10, 30, 50}, b[] = {20, 40, 60}, c[6];
+  >     int m = 3, n = 3, i = 0, j = 0, k = 0;
+  >     while (i < m && j < n) {
+  >         if (a[i] < b[j]) c[k++] = a[i++];
+  >         else c[k++] = b[j++];
+  >     }
+  >     while (i < m) c[k++] = a[i++];
+  >     while (j < n) c[k++] = b[j++];
+  >     for (i = 0; i < m + n; i++) printf("%d ", c[i]); // Output: 10 20 30 40 50 60
+  >     return 0;
+  > }
+  > ```

@@ -374,14 +374,57 @@ int main() {
 
 ### 3 Marks Questions
 - **Q1. Explain Recursion and the role of the Runtime Stack with a Factorial example.**
-  > **Ans:** Explain self-calling function + base condition + stack frames pushed/popped on the runtime stack, and give `fact(n)` C code.
+  > **Ans:** Recursion is a process where a function calls itself until a base condition is met. Each call pushes a stack frame (parameter, local variables, return address) onto the Runtime Stack, and pops it upon returning.
+  > ```c
+  > int fact(int n) {
+  >     if (n <= 1) return 1; // Base case
+  >     return n * fact(n - 1);
+  > }
+  > ```
 
 ### 4 Marks Questions
 - **Q1. Write the algorithm for Circular Queue Insertion (`C_ENQUEUE`) and Deletion (`C_DEQUEUE`).**
-  > **Ans:** *(Write `Algorithm C_ENQUEUE` and `Algorithm C_DEQUEUE` from Section 4.)*
+  > **Ans:**
+  > ```text
+  > Algorithm C_ENQUEUE(CQ, MAX, F, R, ITEM)
+  > 1. If (R + 1) % MAX == F, then Print "CIRCULAR QUEUE OVERFLOW" and Exit
+  > 2. If F == -1: Set F = 0, R = 0
+  >    Else: Set R = (R + 1) % MAX
+  > 3. Set CQ[R] = ITEM
+  > 4. Exit
+  >
+  > Algorithm C_DEQUEUE(CQ, MAX, F, R, ITEM)
+  > 1. If F == -1, then Print "CIRCULAR QUEUE UNDERFLOW" and Exit
+  > 2. Set ITEM = CQ[F]
+  > 3. If F == R: Set F = -1, R = -1
+  >    Else: Set F = (F + 1) % MAX
+  > 4. Return ITEM
+  > ```
 
 ### 5 Marks Questions
 - **Q1. Write the algorithm to convert an Infix expression to Postfix and trace it for `(A + B) * C - D / E`.**
-  > **Ans:** Write `Algorithm INFIX_TO_POSTFIX` from Section 2 and show the step-by-step table producing `A B + C * D E / -`.
+  > **Ans:**
+  > ```text
+  > Algorithm INFIX_TO_POSTFIX(Q, P)
+  > 1. Push '(' onto STACK and append ')' to Q.
+  > 2. Scan Q left to right for each symbol X:
+  >    a) If X is operand: add X to P.
+  >    b) If X is '(': push '(' onto STACK.
+  >    c) If X is operator: pop operators with precedence >= precedence(X) to P; push X.
+  >    d) If X is ')': pop to P until '('; discard '('.
+  > ```
+  > **Trace for `(A + B) * C - D / E`:**
+  > - `(` $\rightarrow$ Stack: `( (` | `A` $\rightarrow$ `A` | `+` $\rightarrow$ `( ( +` | `B` $\rightarrow$ `A B` | `)` $\rightarrow$ `A B +`
+  > - `*` $\rightarrow$ `( *` | `C` $\rightarrow$ `A B + C` | `-` $\rightarrow$ `( -` (`*` popped) $\rightarrow$ `A B + C *`
+  > - `D` $\rightarrow$ `A B + C * D` | `/` $\rightarrow$ `( - /` | `E` $\rightarrow$ `A B + C * D E` | `)` $\rightarrow$ **`A B + C * D E / -`**
 - **Q2. Explain Towers of Hanoi with recursive pseudocode and trace it for $N = 3$ disks.**
-  > **Ans:** Write `Algorithm TOH(N, SRC, AUX, DEST)` and list all $2^3 - 1 = 7$ moves from `A` to `C` via `B`.
+  > **Ans:**
+  > ```text
+  > Algorithm TOH(N, SRC, AUX, DEST)
+  > 1. If N == 1: Print "Move disk 1 from SRC to DEST" and Return
+  > 2. Call TOH(N - 1, SRC, DEST, AUX)
+  > 3. Print "Move disk N from SRC to DEST"
+  > 4. Call TOH(N - 1, AUX, SRC, DEST)
+  > ```
+  > **7 Moves ($2^3 - 1$) from `A` to `C` using `B`:**
+  > 1. `A -> C`, 2. `A -> B`, 3. `C -> B`, 4. `A -> C`, 5. `B -> A`, 6. `B -> C`, 7. `A -> C`.

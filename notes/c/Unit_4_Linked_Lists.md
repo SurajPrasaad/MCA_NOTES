@@ -849,16 +849,90 @@ Sum = 8x^3 + 4x^2 + 2x + 3
 
 ### 3 Marks Questions
 - **Q1. Compare Arrays and Linked Lists on any 4 parameters.**
-  > **Ans:** *(Present the comparison table from Section 1: Memory Allocation, Access Time, Insertion/Deletion, Memory Overhead.)*
+  > **Ans:**
+  > | Feature | Array | Linked List |
+  > |---|---|---|
+  > | **Memory Allocation** | Static (contiguous, fixed size) | Dynamic (non-contiguous via `malloc`) |
+  > | **Access Time** | $O(1)$ random access (`A[i]`) | $O(n)$ sequential access |
+  > | **Insertion / Deletion** | Slow $O(n)$ (requires shifting) | Fast $O(1)$ once position is known |
+  > | **Memory Overhead** | None | Extra memory for `next`/`prev` pointer(s) |
 
 ### 4 Marks Questions
 - **Q1. Write pseudocode to insert a node at the beginning and at the end of a Singly Linked List.**
-  > **Ans:** *(Provide `SLL_INSERT_BEG` and `SLL_INSERT_END` from Section 3.)*
+  > **Ans:**
+  > ```text
+  > Algorithm SLL_INSERT_BEG(HEAD, ITEM)
+  > 1. Allocate NN using malloc
+  > 2. If NN == NULL, Print "OVERFLOW" and Exit
+  > 3. Set NN->data = ITEM, NN->next = HEAD
+  > 4. Set HEAD = NN
+  > 5. Exit
+  >
+  > Algorithm SLL_INSERT_END(HEAD, ITEM)
+  > 1. Allocate NN; Set NN->data = ITEM, NN->next = NULL
+  > 2. If HEAD == NULL: Set HEAD = NN and Exit
+  > 3. Set PTR = HEAD
+  > 4. While PTR->next != NULL: Set PTR = PTR->next
+  > 5. Set PTR->next = NN
+  > 6. Exit
+  > ```
 
 ### 5 Marks Questions
 - **Q1. Write a C program to implement Singly Linked List insertion at beginning, deletion of a given key, and traversal.**
-  > **Ans:** *(Use `insertBeg`, `deleteVal`, `traverse`, and `main()` from Section 3.)*
+  > **Ans:**
+  > ```c
+  > #include <stdio.h>
+  > #include <stdlib.h>
+  >
+  > struct Node { int data; struct Node *next; };
+  >
+  > struct Node* insertBeg(struct Node *head, int val) {
+  >     struct Node *nn = (struct Node*)malloc(sizeof(struct Node));
+  >     nn->data = val; nn->next = head;
+  >     return nn;
+  > }
+  >
+  > struct Node* deleteKey(struct Node *head, int key) {
+  >     if (!head) return NULL;
+  >     if (head->data == key) {
+  >         struct Node *t = head; head = head->next; free(t); return head;
+  >     }
+  >     struct Node *p = head;
+  >     while (p->next && p->next->data != key) p = p->next;
+  >     if (p->next) { struct Node *t = p->next; p->next = t->next; free(t); }
+  >     return head;
+  > }
+  >
+  > void traverse(struct Node *head) {
+  >     while (head) { printf("%d -> ", head->data); head = head->next; }
+  >     printf("NULL\n");
+  > }
+  >
+  > int main() {
+  >     struct Node *head = NULL;
+  >     head = insertBeg(head, 30); head = insertBeg(head, 20); head = insertBeg(head, 10);
+  >     traverse(head);              // 10 -> 20 -> 30 -> NULL
+  >     head = deleteKey(head, 20);
+  >     traverse(head);              // 10 -> 30 -> NULL
+  >     return 0;
+  > }
+  > ```
 - **Q2. Explain how Polynomial Addition is performed using Linked Lists with node structure, algorithm, and an example.**
   > **Ans:**
   > **Node Structure:** `struct Poly { int coeff, exp; struct Poly *next; };`
-  > *(Provide `Algorithm ADD_POLY(P1, P2)` and the example $(5x^3 + 4x^2 + 2) + (3x^3 + 2x + 1) = \mathbf{8x^3 + 4x^2 + 2x + 3}$ from Section 7.)*
+  > ```text
+  > Algorithm ADD_POLY(P1, P2)
+  > 1. Create empty result list RES = NULL
+  > 2. While P1 != NULL and P2 != NULL:
+  >    a) If P1->exp == P2->exp:
+  >           SUM = P1->coeff + P2->coeff
+  >           If SUM != 0, append (SUM, P1->exp) to RES
+  >           Move P1 = P1->next, P2 = P2->next
+  >    b) Else if P1->exp > P2->exp:
+  >           Append (P1->coeff, P1->exp) to RES; Move P1 = P1->next
+  >    c) Else:
+  >           Append (P2->coeff, P2->exp) to RES; Move P2 = P2->next
+  > 3. Append remaining terms of P1 (if any) and P2 (if any) to RES
+  > 4. Return RES
+  > ```
+  > **Example:** $(5x^3 + 4x^2 + 2) + (3x^3 + 2x + 1) = \mathbf{8x^3 + 4x^2 + 2x + 3}$.
