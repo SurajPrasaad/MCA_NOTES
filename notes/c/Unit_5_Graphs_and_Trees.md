@@ -51,17 +51,106 @@ Consider a 4-vertex undirected graph with edges: `e0=(0,1)`, `e1=(0,2)`, `e2=(1,
   2 [ 1  1  0  1 ]
   3 [ 0  0  1  0 ]
   ```
+- **Code (Graph Implementation using Adjacency Matrix in C):**
+  ```c
+  #include <stdio.h>
+  #define V 4
+
+  void init(int arr[][V]) {
+      for (int i = 0; i < V; i++)
+          for (int j = 0; j < V; j++)
+              arr[i][j] = 0;
+  }
+
+  void addEdge(int arr[][V], int i, int j) {
+      arr[i][j] = 1;
+      arr[j][i] = 1; // Undirected graph
+  }
+
+  void printMatrix(int arr[][V]) {
+      for (int i = 0; i < V; i++) {
+          printf("%d: ", i);
+          for (int j = 0; j < V; j++)
+              printf("%d ", arr[i][j]);
+          printf("\n");
+      }
+  }
+
+  int main() {
+      int adjMatrix[V][V];
+      init(adjMatrix);
+      addEdge(adjMatrix, 0, 1);
+      addEdge(adjMatrix, 0, 2);
+      addEdge(adjMatrix, 1, 2);
+      addEdge(adjMatrix, 2, 3);
+      printMatrix(adjMatrix);
+      return 0;
+  }
+  ```
 - **Advantages & Disadvantages:** $O(1)$ fast edge lookup, easy to code, but wastes $O(V^2)$ space on sparse graphs.
 
 ### 2.2 Adjacency List
-- **Definition:** An array of $V$ linked lists where `list[i]` stores all direct neighbors of vertex `i`.
-- **Syntax:** `struct AdjNode { int dest; struct AdjNode *next; };`
+- **Definition:** An array of $V$ linked lists where `array[i]` stores all direct neighbors of vertex `i`.
+- **Syntax:** `struct Node { int dest; struct Node *next; };`
 - **Diagram:**
   ```text
   0 -> [1] -> [2] -> NULL
   1 -> [0] -> [2] -> NULL
   2 -> [0] -> [1] -> [3] -> NULL
   3 -> [2] -> NULL
+  ```
+- **Code (Graph Implementation using Adjacency List in C):**
+  ```c
+  #include <stdio.h>
+  #include <stdlib.h>
+
+  struct Node { int dest; struct Node* next; };
+  struct AdjList { struct Node* head; };
+  struct Graph { int numVertices; struct AdjList* array; };
+
+  struct Graph* createGraph(int V) {
+      struct Graph* graph = (struct Graph*)malloc(sizeof(struct Graph));
+      graph->numVertices = V;
+      graph->array = (struct AdjList*)malloc(V * sizeof(struct AdjList));
+      for (int i = 0; i < V; i++)
+          graph->array[i].head = NULL;
+      return graph;
+  }
+
+  void addEdge(struct Graph* graph, int src, int dest) {
+      struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+      newNode->dest = dest;
+      newNode->next = graph->array[src].head;
+      graph->array[src].head = newNode;
+
+      // Undirected graph: add edge from dest to src as well
+      newNode = (struct Node*)malloc(sizeof(struct Node));
+      newNode->dest = src;
+      newNode->next = graph->array[dest].head;
+      graph->array[dest].head = newNode;
+  }
+
+  void printGraph(struct Graph* graph) {
+      for (int v = 0; v < graph->numVertices; v++) {
+          struct Node* pCrawl = graph->array[v].head;
+          printf("Vertex %d: head", v);
+          while (pCrawl) {
+              printf(" -> %d", pCrawl->dest);
+              pCrawl = pCrawl->next;
+          }
+          printf("\n");
+      }
+  }
+
+  int main() {
+      struct Graph* graph = createGraph(4);
+      addEdge(graph, 0, 1);
+      addEdge(graph, 0, 2);
+      addEdge(graph, 1, 2);
+      addEdge(graph, 2, 3);
+      printGraph(graph);
+      return 0;
+  }
   ```
 - **Advantages & Disadvantages:** Saves huge memory ($O(V + E)$) for sparse graphs, ideal for BFS/DFS; checking a specific edge takes $O(\text{degree})$.
 
@@ -174,7 +263,7 @@ int main() {
 ## 4. Trees & Types of Binary Trees
 
 ### Definition
-A **Tree** is a connected hierarchical data structure with **no cycles**, starting from a top node called the **Root**. A **Binary Tree** is a tree where each node has **at most 2 children** (`left` and `right`).
+**Tree Data Structure** is a non-linear data structure in which a collection of elements known as **nodes** are connected to each other via **edges** such that there exists **exactly one path between any two nodes**. A **Binary Tree** is a tree where each node has **at most 2 children** (`left` and `right`).
 
 ### Key Tree Terminology
 - **Root:** Topmost node (no parent).
