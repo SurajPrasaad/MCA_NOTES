@@ -8,7 +8,7 @@
 ## 1. Stacks
 
 ### Definition
-A **Stack** is a linear data structure that follows the **LIFO (Last In, First Out)** principle—both insertions (`PUSH`) and deletions (`POP`) take place at only one end called **`TOP`**.
+A **Stack** is a linear data structure where all insertions (`PUSH`) and deletions (`POP`) happen at **one end only**, called **`TOP`**. It works on the **LIFO (Last In, First Out)** principle—just like a pile of plates where the last plate kept on top is picked up first.
 
 ### Syntax
 ```c
@@ -30,7 +30,7 @@ Algorithm POP(STACK, TOP, ITEM)
 3. Set TOP = TOP - 1
 4. Return ITEM
 
-Algorithm PEEP(STACK, TOP, I)      // I = 1 gives TOP element
+Algorithm PEEP(STACK, TOP, I)      // Read I-th element from TOP (I=1 gives TOP)
 1. If TOP - I + 1 < 0 or I <= 0, then Print "INVALID POSITION / UNDERFLOW" and Exit
 2. Return STACK[TOP - I + 1]
 
@@ -105,43 +105,43 @@ int main() {
 
 ### Important Points
 - `PUSH` and `POP` both run in **$O(1)$** time.
-- `TOP == -1` denotes **Underflow**; `TOP == MAX - 1` denotes **Overflow**.
+- `TOP == -1` denotes **Underflow** (empty stack); `TOP == MAX - 1` denotes **Overflow** (full stack).
 
 ### Advantages & Disadvantages
 | Advantages | Disadvantages |
 |---|---|
-| $O(1)$ insertion and deletion; ideal for function calls/undo | No random access; fixed size in array implementation |
+| Fast $O(1)$ push/pop; great for undo, recursion, expressions | No random access; fixed size in array form |
 
 ---
 
 ## 2. Applications of Stacks: Polish Notation & Expressions
 
 ### Definition
-Arithmetic expressions can be written in three notations:
-1. **Infix:** Operator between operands (`A + B`).
-2. **Prefix (Polish Notation):** Operator before operands (`+ A B`).
-3. **Postfix (Reverse Polish Notation):** Operator after operands (`A B +`).
+Writing operators before or after their operands is called **Polish Notation**. There are three ways to write an expression:
+1. **Infix:** Operator is **between** operands (`A + B`).
+2. **Prefix (Polish Notation):** Operator is **before** operands (`+ A B`).
+3. **Postfix (Reverse Polish Notation):** Operator is **after** operands (`A B +`).
 
 ### Algorithms (`INFIX_TO_POSTFIX` & `EVAL_POSTFIX`)
 ```text
 Algorithm INFIX_TO_POSTFIX(Q, P)
-1. Push '(' onto STACK and append ')' to the end of Infix expression Q.
+1. Push '(' onto opt_stack and append ')' to the end of Infix expression Q.
 2. Scan Q from left to right for each symbol X:
    a) If X is an operand, add X to Postfix P.
-   b) If X is '(', push '(' onto STACK.
+   b) If X is '(', push '(' onto opt_stack.
    c) If X is an operator:
-      - Repeatedly pop from STACK and add to P each operator with precedence >= precedence(X).
-      - Push X onto STACK.
+      - Repeatedly pop from opt_stack and add to P each operator with precedence >= precedence(X).
+      - Push X onto opt_stack.
    d) If X is ')':
-      - Repeatedly pop from STACK and add to P until '(' is encountered; discard '('.
+      - Repeatedly pop from opt_stack and add to P until '(' is reached; discard '('.
 3. Exit.
 
 Algorithm EVAL_POSTFIX(P)
 1. Scan Postfix expression P from left to right:
-   a) If X is an operand, push X onto STACK.
+   a) If X is an operand, push X onto opd_stack.
    b) If X is an operator:
       - Pop top two: OP2 = POP(), OP1 = POP()
-      - Compute RESULT = OP1 <op> OP2 and push RESULT onto STACK.
+      - Compute RESULT = OP1 <op> OP2 and push RESULT onto opd_stack.
 2. Return POP() as final answer.
 ```
 
@@ -155,11 +155,14 @@ Algorithm EVAL_POSTFIX(P)
 | `C` | `( + *` | `A B C` |
 | `)` | empty | `A B C * +` |
 
+- **College Practice Exercises:**
+  1. `a * (b + c) / d` $\rightarrow$ **`a b c + * d /`**
+  2. `(a + b) * (c + d)` $\rightarrow$ **`a b + c d + *`**
 - **Postfix Evaluation Trace (`5 6 2 + *`):** `5` $\rightarrow$ `6` $\rightarrow$ `2` $\rightarrow$ `+` (`6+2=8`) $\rightarrow$ `*` (`5*8=40`) $\rightarrow$ **Result = `40`**.
 
 ### Important Points
 - Precedence: `^` (highest, R$\rightarrow$L) $>$ `*`, `/` $>$ `+`, `-` (lowest, L$\rightarrow$R).
-- Postfix expressions need **no parentheses** and evaluate in a single left-to-right scan.
+- Postfix expressions need **no parentheses** and are easily evaluated by computers in one left-to-right scan.
 - `OP1` is always the **second popped** element and `OP2` is the **first popped** element (`OP1 - OP2`, `OP1 / OP2`).
 
 ---
@@ -167,7 +170,7 @@ Algorithm EVAL_POSTFIX(P)
 ## 3. Recursion
 
 ### Definition
-**Recursion** is a programming technique where a function calls itself directly or indirectly until a **base condition** is met. Each call pushes a **stack frame** (parameters, local variables, return address) onto the **Runtime Stack** and pops it on return.
+**Recursion** is a technique where a function calls itself directly or indirectly until a **base condition** stops it. Each recursive call pushes a **stack frame** (parameters, local variables, return address) onto the **Runtime Stack** and pops it when returning.
 
 ### Algorithms (Factorial, GCD, Fibonacci, Towers of Hanoi)
 ```text
@@ -212,23 +215,23 @@ int gcd(int a, int b) {
 
 ### Important Points
 - Towers of Hanoi moves for $N$ disks = $2^N - 1$ (for $N=3$, $7$ moves).
-- Missing a base case causes **infinite recursion** and **Stack Overflow**.
+- Forgetting a base condition causes **infinite recursion** and **Stack Overflow**.
 
 ### Advantages & Disadvantages
 | Advantages | Disadvantages |
 |---|---|
-| Clean, concise code for Trees, TOH, Divide & Conquer | Extra stack memory and function-call overhead |
+| Short, clean code for Trees, TOH, Divide & Conquer | Extra stack memory and function-call overhead |
 
 ---
 
 ## 4. Queues
 
 ### Definition
-A **Queue** is a linear data structure following **FIFO (First In, First Out)**—insertions happen at **`REAR`** (`Enqueue`) and deletions happen at **`FRONT`** (`Dequeue`).
+A **Queue** is a linear list where insertions happen at one end called **`REAR`** (`Enqueue`) and deletions happen at the other end called **`FRONT`** (`Dequeue`). It works on **FIFO (First In, First Out)**—just like a railway reservation counter line.
 1. **Simple (Linear) Queue:** Basic FIFO queue.
-2. **Circular Queue:** Wraps `REAR` back to `0` using `(REAR + 1) % MAX` to reuse freed front slots.
-3. **Double-Ended Queue (Deque):** Insertions and deletions allowed at **both** `FRONT` and `REAR`.
-4. **Priority Queue:** Elements are served based on priority rather than arrival order.
+2. **Circular Queue:** Connects the last cell back to the first (`(REAR + 1) % MAX`) so freed front slots are reused.
+3. **Double-Ended Queue (Deque):** Insertions and deletions can happen at **both** left (`FRONT`) and right (`REAR`) ends.
+4. **Priority Queue:** Each job/element has a priority (e.g., LAN printer jobs ranked `1, 2, 3, 4` by supervisor/user priority); highest-priority element is served first.
 
 ### Syntax
 ```c
@@ -238,44 +241,44 @@ int cq[MAX], front = -1, rear = -1;
 
 ### Algorithms (Simple, Circular & Deque)
 ```text
-Algorithm ENQUEUE(Q, MAX, FRONT, REAR, ITEM)
-1. If REAR == MAX - 1, then Print "QUEUE OVERFLOW" and Exit
-2. If FRONT == -1, then Set FRONT = 0
-3. Set REAR = REAR + 1, Q[REAR] = ITEM
+Algorithm ENQUEUE(Q, MAX, F, R, ITEM)
+1. If R == MAX - 1, then Print "QUEUE OVERFLOW" and Exit
+2. If F == -1, then Set F = 0
+3. Set R = R + 1, Q[R] = ITEM
 
-Algorithm DEQUEUE(Q, FRONT, REAR, ITEM)
-1. If FRONT == -1 or FRONT > REAR, then Print "QUEUE UNDERFLOW" and Exit
-2. Set ITEM = Q[FRONT]
-3. If FRONT == REAR: Set FRONT = -1, REAR = -1
-   Else: Set FRONT = FRONT + 1
+Algorithm DEQUEUE(Q, F, R, ITEM)
+1. If F == -1 or F > R, then Print "QUEUE UNDERFLOW" and Exit
+2. Set ITEM = Q[F]
+3. If F == R: Set F = -1, R = -1
+   Else: Set F = F + 1
 4. Return ITEM
 
-Algorithm C_ENQUEUE(CQ, MAX, FRONT, REAR, ITEM)
-1. If (REAR + 1) % MAX == FRONT, then Print "CIRCULAR QUEUE OVERFLOW" and Exit
-2. If FRONT == -1: Set FRONT = 0, REAR = 0
-   Else: Set REAR = (REAR + 1) % MAX
-3. Set CQ[REAR] = ITEM
+Algorithm C_ENQUEUE(CQ, MAX, F, R, ITEM)
+1. If (R + 1) % MAX == F, then Print "CIRCULAR QUEUE OVERFLOW" and Exit
+2. If F == -1: Set F = 0, R = 0
+   Else: Set R = (R + 1) % MAX
+3. Set CQ[R] = ITEM
 
-Algorithm C_DEQUEUE(CQ, MAX, FRONT, REAR, ITEM)
-1. If FRONT == -1, then Print "CIRCULAR QUEUE UNDERFLOW" and Exit
-2. Set ITEM = CQ[FRONT]
-3. If FRONT == REAR: Set FRONT = -1, REAR = -1
-   Else: Set FRONT = (FRONT + 1) % MAX
+Algorithm C_DEQUEUE(CQ, MAX, F, R, ITEM)
+1. If F == -1, then Print "CIRCULAR QUEUE UNDERFLOW" and Exit
+2. Set ITEM = CQ[F]
+3. If F == R: Set F = -1, R = -1
+   Else: Set F = (F + 1) % MAX
 4. Return ITEM
 
-Algorithm INSERT_FRONT(DQ, MAX, FRONT, REAR, ITEM)
-1. If (FRONT == 0 and REAR == MAX - 1) or (FRONT == REAR + 1), Print "OVERFLOW" and Exit
-2. If FRONT == -1: Set FRONT = 0, REAR = 0
-   Else if FRONT == 0: Set FRONT = MAX - 1
-   Else: Set FRONT = FRONT - 1
-3. Set DQ[FRONT] = ITEM
+Algorithm INSERT_LEFT_DEQUE(DQ, MAX, F, R, ITEM)
+1. If (F == 0 and R == MAX - 1) or (F == R + 1), Print "OVERFLOW" and Exit
+2. If F == -1: Set F = 0, R = 0
+   Else if F == 0: Set F = MAX - 1
+   Else: Set F = F - 1
+3. Set DQ[F] = ITEM
 
-Algorithm DELETE_REAR(DQ, MAX, FRONT, REAR, ITEM)
-1. If FRONT == -1, Print "UNDERFLOW" and Exit
-2. Set ITEM = DQ[REAR]
-3. If FRONT == REAR: Set FRONT = -1, REAR = -1
-   Else if REAR == 0: Set REAR = MAX - 1
-   Else: Set REAR = REAR - 1
+Algorithm DELETE_RIGHT_DEQUE(DQ, MAX, F, R, ITEM)
+1. If F == -1, Print "UNDERFLOW" and Exit
+2. Set ITEM = DQ[R]
+3. If F == R: Set F = -1, R = -1
+   Else if R == 0: Set R = MAX - 1
+   Else: Set R = R - 1
 4. Return ITEM
 ```
 
@@ -330,7 +333,7 @@ int main() {
 ```
 
 ### Important Points
-- **Applications:** CPU scheduling (Round Robin), Disk scheduling, Printer spooling, BFS traversal, Call center queues.
+- **Applications:** CPU scheduling (Round Robin), LAN Printer spooling, Disk scheduling, BFS graph traversal, Railway reservation counters.
 - Circular Queue solves the **false overflow** problem of Simple Queue.
 
 ### Advantages & Disadvantages

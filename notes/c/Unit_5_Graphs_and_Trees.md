@@ -8,68 +8,103 @@
 ## 1. Graphs: Definition, Types & Terminology
 
 ### Definition
-A **Graph** $G = (V, E)$ is a non-linear data structure consisting of a finite set of **Vertices ($V$)** (nodes) and a set of **Edges ($E$)** connecting pairs of vertices.
+A **Graph** $G = (V, E)$ is a non-linear data structure made of **Vertices ($V$)** (nodes/points) connected by **Edges ($E$)** (lines/links). Unlike a tree, a graph has no fixed root and can have cycles or multiple paths between nodes (e.g., road maps, social networks).
 
-### Types & Terminology
-- **Types:** Undirected, Directed (Digraph), Weighted, Unweighted, Cyclic, Acyclic (e.g., **DAG**), Connected/Disconnected, Complete ($\frac{V(V-1)}{2}$ edges for undirected).
-- **Terminology:**
-  - **Path & Length:** Sequence of vertices connected by edges; length = number of edges.
-  - **Cycle:** Closed path ($v_0 = v_k$) with length $\ge 1$.
-  - **Degree (Undirected)** / **In-degree & Out-degree (Directed):** Edges incident on / entering / leaving a vertex.
-  - **Spanning Tree:** Connected acyclic subgraph containing **all $V$ vertices** and **$V - 1$ edges**.
+### Types of Graphs (Simple Guide)
+1. **Undirected Graph:** Edges have no arrow; `(u, v)` means you can go both ways (`u <-> v`).
+2. **Directed Graph (Digraph):** Edges have arrows (`u -> v` means one-way from `u` to `v`).
+3. **Weighted Graph:** Each edge has a number/cost (like km distance or travel time).
+4. **Unweighted Graph:** Edges have no weights.
+5. **Cyclic vs. Acyclic Graph:** Contains at least one closed loop (**Cycle**) vs. no cycles (e.g., **DAG** — Directed Acyclic Graph).
+6. **Connected vs. Disconnected:** Every vertex has a path to every other vertex vs. at least one vertex is isolated.
+7. **Complete Graph:** Every pair of distinct vertices is directly connected ($\frac{V(V-1)}{2}$ edges in an undirected graph).
 
 ### Diagram
 ```text
-(0) ---- (1)
- |      /
- |    /       Undirected Graph: V = {0, 1, 2}, E = {(0,1), (0,2), (1,2)}
-(2)
+Undirected Graph:           Directed Graph (Digraph):        Weighted Graph:
+   (0) ---- (1)                (0) ---> (1)                    (0) --5-- (1)
+    |      /                    |      /                        |       /
+    |    /                      v     v                         2      3
+   (2)                         (2) <---                        (2) ----
 ```
+
+### Important Points (Key Terminology)
+- **Path & Length:** A route of vertices connected by edges; **length** = number of edges in the path.
+- **Cycle:** A closed path that starts and ends at the same vertex.
+- **Degree (Undirected):** Number of edges attached to a vertex.
+- **In-degree / Out-degree (Directed):** Number of arrows coming **into** / going **out of** a vertex.
+- **Spanning Tree:** A connected subgraph with **no cycles** that includes **all $V$ vertices** and **$V - 1$ edges**.
 
 ---
 
-## 2. Storage Representation of Graphs
+## 2. Storage Representation of Graphs (All 4 Types)
+
+Consider a 4-vertex undirected graph with edges: `e0=(0,1)`, `e1=(0,2)`, `e2=(1,2)`, `e3=(2,3)`.
 
 ### 2.1 Adjacency Matrix
 - **Definition:** A $V \times V$ 2D array `adj[V][V]` where `adj[i][j] = 1` (or `weight`) if edge `(i, j)` exists, else `0`.
 - **Diagram:**
   ```text
-      0  1  2
-  0 [ 0  1  1 ]
-  1 [ 1  0  1 ]
-  2 [ 1  1  0 ]
+      0  1  2  3
+  0 [ 0  1  1  0 ]
+  1 [ 1  0  1  0 ]
+  2 [ 1  1  0  1 ]
+  3 [ 0  0  1  0 ]
   ```
-- **Important Points:** Space $O(V^2)$, Edge lookup $O(1)$, best for **dense** graphs.
+- **Advantages & Disadvantages:** $O(1)$ fast edge lookup, easy to code, but wastes $O(V^2)$ space on sparse graphs.
 
 ### 2.2 Adjacency List
-- **Definition:** An array of $V$ linked lists where `list[i]` stores all neighbors of vertex `i`.
+- **Definition:** An array of $V$ linked lists where `list[i]` stores all direct neighbors of vertex `i`.
 - **Syntax:** `struct AdjNode { int dest; struct AdjNode *next; };`
-- **Diagram:** `0 -> 1 -> 2`, `1 -> 0 -> 2`, `2 -> 0 -> 1`
-- **Important Points:** Space $O(V + E)$, best for **sparse** graphs.
+- **Diagram:**
+  ```text
+  0 -> [1] -> [2] -> NULL
+  1 -> [0] -> [2] -> NULL
+  2 -> [0] -> [1] -> [3] -> NULL
+  3 -> [2] -> NULL
+  ```
+- **Advantages & Disadvantages:** Saves huge memory ($O(V + E)$) for sparse graphs, ideal for BFS/DFS; checking a specific edge takes $O(\text{degree})$.
+
+### 2.3 Incidence Matrix
+- **Definition:** A $V \times E$ 2D matrix where rows = vertices and columns = edges. `M[v][e] = 1` if vertex `v` touches edge `e`, else `0` (`+1` out / `-1` in for directed graphs).
+- **Diagram:**
+  ```text
+      e0 e1 e2 e3
+  0 [  1  1  0  0 ]
+  1 [  1  0  1  0 ]
+  2 [  0  1  1  1 ]
+  3 [  0  0  0  1 ]
+  ```
+- **Important Points:** Space $O(V \cdot E)$; naturally handles parallel edges and self-loops.
+
+### 2.4 Edge List
+- **Definition:** A simple list/array storing every edge as a pair `(u, v)` or triple `(u, v, weight)`.
+- **Diagram:** `Edges: [ (0, 1), (0, 2), (1, 2), (2, 3) ]`
+- **Important Points:** Uses only $O(E)$ space; best for sorting edges by weight (Kruskal's MST).
 
 ---
 
 ## 3. Graph Algorithms: BFS, DFS, MST & Shortest Path
 
 ### Definition
-- **BFS (Breadth-First Search):** Explores a graph **level by level** using a **Queue**.
-- **DFS (Depth-First Search):** Explores as deep as possible along each branch before backtracking using a **Stack / Recursion**.
-- **Prim's MST:** Finds a spanning tree of a connected weighted graph with minimum total edge weight.
-- **Dijkstra's Algorithm:** Finds shortest paths from a single source `SRC` to all vertices (non-negative weights).
+- **BFS (Breadth-First Search):** Visits a graph **level by level** (nearest neighbors first) using a **Queue**.
+- **DFS (Depth-First Search):** Goes **as deep as possible** down one path before backtracking, using a **Stack / Recursion**.
+- **Prim's MST:** Builds a **Minimum Spanning Tree** by always picking the cheapest edge connecting the visited tree to a new vertex.
+- **Dijkstra's Algorithm:** Finds the **shortest path** from one source vertex `SRC` to all other vertices (non-negative weights).
 
 ### Algorithms
 ```text
 Algorithm BFS(G, START)
-1. Mark all vertices as UNVISITED; Create empty Queue Q
-2. Mark START as VISITED and ENQUEUE(Q, START)
+1. Mark all vertices UNVISITED; Create empty Queue Q
+2. Mark START VISITED and ENQUEUE(Q, START)
 3. While Q is not empty:
        U = DEQUEUE(Q); Print U
        For each neighbor V of U:
-           If V is UNVISITED: Mark V as VISITED; ENQUEUE(Q, V)
+           If V is UNVISITED: Mark V VISITED; ENQUEUE(Q, V)
 4. Exit
 
 Algorithm DFS(G, U)
-1. Mark U as VISITED; Print U
+1. Mark U VISITED; Print U
 2. For each neighbor V of U:
        If V is UNVISITED: Call DFS(G, V)
 3. Exit
@@ -85,7 +120,7 @@ Algorithm PRIMS_MST(G, START)
 Algorithm DIJKSTRA(G, SRC)
 1. Set DIST[v] = INFINITY for all v; DIST[SRC] = 0
 2. Repeat V times:
-       Pick unvisited U with minimum DIST[U]; Mark U as VISITED
+       Pick unvisited U with minimum DIST[U]; Mark U VISITED
        For each neighbor V of U:
            If DIST[U] + WEIGHT(U, V) < DIST[V]:
                DIST[V] = DIST[U] + WEIGHT(U, V)
@@ -132,19 +167,42 @@ int main() {
 
 ### Important Points
 - BFS finds shortest paths in **unweighted** graphs; Dijkstra finds them in **weighted** graphs.
-- Complexity: $O(V + E)$ with Adjacency List, $O(V^2)$ with Adjacency Matrix.
+- Complexity of BFS and DFS: **$O(V + E)$** with Adjacency List, **$O(V^2)$** with Adjacency Matrix.
 
 ---
 
 ## 4. Trees & Types of Binary Trees
 
 ### Definition
-A **Tree** is a connected, acyclic hierarchical data structure with a **Root** node. A **Binary Tree** is a tree where each node has **at most 2 children** (`left` and `right`).
-- **Types:** **Full (Strict)** (0 or 2 children), **Complete** (filled left to right), **Perfect** ($2^{h+1} - 1$ nodes), **Skewed** (height $O(n)$), **Height-Balanced** ($|\text{BF}| \le 1$).
+A **Tree** is a connected hierarchical data structure with **no cycles**, starting from a top node called the **Root**. A **Binary Tree** is a tree where each node has **at most 2 children** (`left` and `right`).
+
+### Key Tree Terminology
+- **Root:** Topmost node (no parent).
+- **Leaf (External Node):** Node with 0 children.
+- **Internal Node:** Node with at least 1 child.
+- **Siblings:** Nodes that share the same parent.
+- **Depth / Level:** Number of edges from Root to the node (`Root` = depth 0).
+- **Height of Tree:** Maximum depth among all nodes.
+
+### Types of Binary Trees (with Diagrams)
+1. **Full (Strict) Binary Tree:** Every node has either **0 or 2** children.
+2. **Complete Binary Tree:** All levels are full except possibly the last, which is filled **left to right**.
+3. **Perfect Binary Tree:** All internal nodes have 2 children and **all leaves are at the same level** (nodes $= 2^{h+1} - 1$).
+4. **Skewed Binary Tree:** Every node has only 1 child (looks like a Linked List, height $O(n)$).
+5. **Height-Balanced Binary Tree:** Left and right subtree heights differ by at most 1 (e.g., AVL Tree).
+
+```text
+   Full Binary Tree        Complete Binary Tree        Skewed Binary Tree
+         (A)                       (A)                       (A)
+        /   \                     /   \                     /
+      (B)   (C)                 (B)   (C)                 (B)
+     /   \                     /                         /
+   (D)   (E)                 (D)                       (C)
+```
 
 ### Algorithms (Binary Tree Traversals)
 ```text
-Algorithm INORDER(ROOT)    // Left -> Root -> Right (sorted in BST)
+Algorithm INORDER(ROOT)    // Left -> Root -> Right (gives sorted order in BST)
 1. If ROOT != NULL: INORDER(ROOT->left); Print ROOT->data; INORDER(ROOT->right)
 
 Algorithm PREORDER(ROOT)   // Root -> Left -> Right
@@ -154,13 +212,17 @@ Algorithm POSTORDER(ROOT)  // Left -> Right -> Root
 1. If ROOT != NULL: POSTORDER(ROOT->left); POSTORDER(ROOT->right); Print ROOT->data
 ```
 
-### Diagram
-```text
-        [50]             Root (Depth 0)
-       /    \
-     [30]   [70]         Internal / Leaf Nodes
-     /
-   [20]                  Leaf (0 children)
+### Code (Tree Traversals)
+```c
+void inorder(struct TNode *root) {
+    if (root) { inorder(root->left); printf("%d ", root->data); inorder(root->right); }
+}
+void preorder(struct TNode *root) {
+    if (root) { printf("%d ", root->data); preorder(root->left); preorder(root->right); }
+}
+void postorder(struct TNode *root) {
+    if (root) { postorder(root->left); postorder(root->right); printf("%d ", root->data); }
+}
 ```
 
 ---
@@ -168,7 +230,7 @@ Algorithm POSTORDER(ROOT)  // Left -> Right -> Root
 ## 5. Binary Search Tree (BST)
 
 ### Definition
-A **Binary Search Tree (BST)** is a binary tree where for every node `N`, all keys in `N->left` are **less than** `N->data`, and all keys in `N->right` are **greater than** `N->data`.
+A **Binary Search Tree (BST)** is a binary tree that keeps keys ordered: for every node `N`, all values in `N->left` are **smaller** than `N->data`, and all values in `N->right` are **larger** than `N->data`.
 
 ### Syntax
 ```c
@@ -193,10 +255,20 @@ Algorithm BST_DELETE(ROOT, KEY)
 2. If KEY < ROOT->data: ROOT->left = BST_DELETE(ROOT->left, KEY)
 3. Else if KEY > ROOT->data: ROOT->right = BST_DELETE(ROOT->right, KEY)
 4. Else:
-   a) 0 or 1 child: Replace node with its non-NULL child (or NULL) and free(ROOT)
-   b) 2 children: TEMP = FIND_MIN(ROOT->right); ROOT->data = TEMP->data;
-      ROOT->right = BST_DELETE(ROOT->right, TEMP->data)
+   a) 0 children (Leaf): free(ROOT); Return NULL
+   b) 1 child: Replace node with its non-NULL child and free(ROOT)
+   c) 2 children: Find Inorder Successor TEMP = FIND_MIN(ROOT->right);
+      Copy TEMP->data into ROOT->data; Delete TEMP from ROOT->right
 5. Return ROOT
+```
+
+### Diagram
+```text
+        [50]
+       /    \
+     [30]   [70]       Inorder:   20 30 50 70  (Always Sorted!)
+     /                 Preorder:  50 30 20 70
+   [20]                Postorder: 20 30 70 50
 ```
 
 ### Code
@@ -245,15 +317,15 @@ void inorder(struct TNode *root) {
 int main() {
     struct TNode *root = NULL;
     root = insert(root, 50); insert(root, 30); insert(root, 70); insert(root, 20);
-    printf("Inorder: "); inorder(root);             // 20 30 50 70
+    printf("Inorder: "); inorder(root);              // 20 30 50 70
     root = deleteNode(root, 50);
-    printf("\nAfter delete 50: "); inorder(root); // 20 30 70
+    printf("\nAfter delete 50: "); inorder(root);  // 20 30 70
     return 0;
 }
 ```
 
 ### Important Points
-- Average Search/Insert/Delete is **$O(\log n)$**, degrading to **$O(n)$** on a skewed tree.
+- Average Search/Insert/Delete takes **$O(\log n)$**, but degrades to **$O(n)$** if the tree becomes skewed.
 
 ### Advantages & Disadvantages
 | Advantages | Disadvantages |
@@ -280,14 +352,28 @@ int main() {
          NODE->right = RIGHT_ROTATE(NODE->right); Return LEFT_ROTATE(NODE)
   7. Return NODE
   ```
-- **Important Points:** Guarantees $O(\log n)$ worst-case search, insert, and delete.
+- **Diagram (Single Rotations: LL & RR):**
+  ```text
+  LL Imbalance (Right Rotate):      RR Imbalance (Left Rotate):
+      30 (BF=+2)                        10 (BF=-2)
+     /                                    \
+    20          --->     20                20          --->     20
+   /                    /  \                 \                 /  \
+  10                   10  30                 30              10  30
+  ```
+- **Important Points:** Guarantees **$O(\log n)$** worst-case search, insert, and delete. For **AVL Deletion**, delete as in BST and apply LL/RR/LR/RL rotations if $|\text{BF}| > 1$.
 
 ### 6.2 2-3 Trees
-- **Definition:** A balanced multi-way search tree where every internal node is either a **2-node** (1 key, 2 children) or a **3-node** (2 keys $k_1 < k_2$, 3 children), and **all leaves are at the same depth**.
-- **Working:** On overflow (3 keys), the node **splits** into two 2-nodes and pushes the **middle key** up to the parent.
+- **Definition:** A balanced multi-way search tree where every internal node is either a **2-node** (1 key, 2 children) or a **3-node** (2 keys $k_1 < k_2$, 3 children), and **all leaves are at the exact same depth**.
+- **Diagram (Overflow Split & Promote):**
+  ```text
+  Insert 30 into [10 | 20]:   Temp [10|20|30]  --->     [20]
+                                                      /    \
+                                                   [10]    [30]
+  ```
 
 ### 6.3 Weight-Balanced Tree (BB[$\alpha$] Tree)
-- **Definition:** A BST balanced by **subtree node count (weight)** rather than height, keeping left/right subtree weight ratios within $[\alpha, 1 - \alpha]$ via rotations.
+- **Definition:** A BST balanced by **subtree node count (weight)** instead of height, keeping left/right subtree node ratios within $[\alpha, 1 - \alpha]$ using rotations.
 
 ---
 
