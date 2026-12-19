@@ -471,20 +471,73 @@ int main() {
 > ```
 
 **Q2. What is Ambiguity in Multiple Inheritance and how is it resolved? Give an example.**
-> **Ans:** When a derived class inherits from two base classes that both define a function with the same name (`show()`), calling `obj.show()` causes a compiler ambiguity error. It is resolved using the scope resolution operator (`Father::show();` and `Mother::show();`) as shown in Section 2.3.
+> **Ans:** When a derived class inherits from two base classes that both define a function with the same name (`show()`), calling `obj.show()` causes a compiler ambiguity error. It is resolved using the scope resolution operator (`Father::show();` and `Mother::show();`):
+> ```cpp
+> class Father { public: void show() { cout << "Father\n"; } };
+> class Mother { public: void show() { cout << "Mother\n"; } };
+> class Child : public Father, public Mother {
+> public:
+>     void display() { Father::show(); Mother::show(); }
+> };
+> ```
 
 ---
 
 ### 5 Marks Questions
 
 **Q1. Explain all five types of Inheritance in C++ with diagrams and a working program.**
-> **Ans:** Explain all 5 types:
+> **Ans:**
 > 1. **Single** (`A -> B`)
 > 2. **Multilevel** (`A -> B -> C`)
 > 3. **Multiple** (`B1, B2 -> D`)
 > 4. **Hierarchical** (`A -> B, C, D`)
 > 5. **Hybrid** (Combination, e.g., diamond)
-> Include the complete Multilevel Inheritance C++ program (`Student -> Marks -> Result`) from Section 2.2 demonstrating `setRoll()`, `setMarks()`, and `display()`.
+>
+> **Complete Multilevel Inheritance Program:**
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> class Student {
+> protected: int rollNo;
+> public: void setRoll(int r) { rollNo = r; }
+> };
+> class Marks : public Student {
+> protected: int m1, m2;
+> public: void setMarks(int a, int b) { m1 = a; m2 = b; }
+> };
+> class Result : public Marks {
+> public: void display() { cout << "Roll: " << rollNo << ", Total: " << m1 + m2 << endl; }
+> };
+> int main() {
+>     Result res; res.setRoll(101); res.setMarks(45, 48);
+>     res.display(); // Output: Roll: 101, Total: 93
+>     return 0;
+> }
+> ```
 
 **Q2. What is the Diamond Problem? Write a complete C++ program demonstrating a Virtual Base Class (`Student`, `Test`, `Sports`, `Result`).**
-> **Ans:** Explain how `Result` inheriting from `Test` and `Sports` (both inheriting `Student`) receives duplicate copies of `Student`'s members. Marking `Student` as `virtual public` in `Test` and `Sports` ensures only one shared copy exists. Include the complete `Student -> Test, Sports -> Result` C++ program and output from Section 3.
+> **Ans:** When `Result` inherits from `Test` and `Sports` (both inheriting `Student`), `Result` receives duplicate copies of `Student`'s members. Marking `Student` as `virtual public` in `Test` and `Sports` ensures only one shared copy exists.
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> class Student {
+> protected: int rollNo;
+> public: void setRoll(int r) { rollNo = r; }
+> };
+> class Test : virtual public Student {
+> protected: int marks;
+> public: void setMarks(int m) { marks = m; }
+> };
+> class Sports : public virtual Student {
+> protected: int score;
+> public: void setScore(int s) { score = s; }
+> };
+> class Result : public Test, public Sports {
+> public: void display() { cout << "Roll: " << rollNo << ", Total: " << marks + score << endl; }
+> };
+> int main() {
+>     Result r; r.setRoll(105); r.setMarks(80); r.setScore(15);
+>     r.display(); // Output: Roll: 105, Total: 95
+>     return 0;
+> }
+> ```

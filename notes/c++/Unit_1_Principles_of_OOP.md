@@ -269,7 +269,15 @@ int main() {
 ### 4 Marks Questions
 
 **Q1. Compare Procedural Programming (POP) and Object-Oriented Programming (OOP) on at least 6 parameters.**
-> **Ans:** *(Present the structured comparison table from Section 4 covering: Definition, Design Approach [Top-down vs Bottom-up], Importance [Functions vs Data], Data Security/Hiding, Access Modifiers, Inheritance & Reusability, and Examples.)*
+> **Ans:**
+> | Basis | Procedural Programming (POP) | Object-Oriented Programming (OOP) |
+> |---|---|---|
+> | **Approach** | Top-down approach | Bottom-up approach |
+> | **Importance** | Focuses on functions/procedures | Focuses on data and objects |
+> | **Data Security** | Less secure; global data exposed | High security via `private` data hiding |
+> | **Access Modifiers** | None | `private`, `public`, `protected` |
+> | **Inheritance** | Not supported | Supported (enables code reuse) |
+> | **Examples** | C, FORTRAN, Pascal | C++, Java, Python, C# |
 
 **Q2. Explain the characteristics of Procedural Programming (POP) along with its limitations.**
 > **Ans:**

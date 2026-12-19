@@ -411,10 +411,40 @@ int main() {
 ### 4 Marks Questions
 
 **Q1. Explain Reference Variables and Return by Reference with a complete C++ program.**
-> **Ans:** Explain reference variables as aliases (`int &b = a`), pass-by-reference (`void update(int &n)`), and return-by-reference (`int& getX() { return x; }`), showing how `getX() = 50;` directly modifies `x` in memory. Include the complete working program from Section 4.
+> **Ans:** A reference variable is an alias for an existing variable (`int &b = a;`). Passing by reference modifies the original argument directly, and returning by reference lets a function call appear on the left side of `=`.
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> int x = 10;
+> void update(int &n) { n += 5; }
+> int& getX() { return x; }
+> int main() {
+>     int a = 15; int &b = a; b = 30; // a becomes 30
+>     update(x);   // x becomes 15
+>     getX() = 50; // x becomes 50
+>     cout << "a = " << a << ", x = " << x << endl;
+>     return 0;
+> }
+> ```
 
 **Q2. Explain Friend Function with its syntax and a C++ example.**
-> **Ans:** A friend function is a non-member function declared inside a class using the `friend` keyword so it can access `private` and `protected` members. Explain that it is defined outside without `::`, cannot be called using an object (`obj.func()` is invalid), and takes objects as arguments. Include the `Box` and `printLength(Box b)` program from Section 8.
+> **Ans:** A friend function is a non-member function declared inside a class using `friend` so it can access `private` and `protected` members. It is defined outside without `::`, cannot be called using an object, and takes objects as arguments.
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> class Box {
+>     int length;
+> public:
+>     Box(int l) : length(l) {}
+>     friend void printLength(Box b);
+> };
+> void printLength(Box b) { cout << "Length: " << b.length << endl; }
+> int main() {
+>     Box b(15);
+>     printLength(b); // Output: Length: 15
+>     return 0;
+> }
+> ```
 
 **Q3. Explain Implicit Type Conversion (Waterfall Model) and Explicit Typecasting in C++.**
 > **Ans:** Show the promotion hierarchy (`char/short -> int -> unsigned -> long -> float -> double -> long double`) and explain C-style `(int)q` vs C++-style `int(q)` explicit casting with examples.
@@ -432,9 +462,38 @@ int main() {
 > 2. **Implicit Built-in Conversion:** Promotes `char/short -> int`, `float -> double`, etc. (multiple equal matches produce an ambiguity error).
 > 3. **User-Defined Conversions:** Applied if no built-in match succeeds.
 >
-> **Complete Program:** *(Include the `add()` overloaded functions from Section 7.)*
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> int add(int a, int b) { return a + b; }
+> int add(int a, int b, int c) { return a + b + c; }
+> double add(double a, double b) { return a + b; }
+> int main() {
+>     cout << add(10, 20) << endl;      // 30
+>     cout << add(10, 20, 30) << endl;  // 60
+>     cout << add(2.5, 3.7) << endl;    // 6.2
+>     return 0;
+> }
+> ```
 
 **Q2. What is a Virtual Function? Explain how it enables runtime polymorphism with a C++ program.**
 > **Ans:**
 > A **virtual function** is a member function declared with `virtual` in a base class that can be overridden in a derived class. Instead of static (compile-time) binding based on pointer type, C++ performs **dynamic (late) binding** at runtime based on the actual object the base pointer points to.
-> *(Include the `Base`/`Derived` `virtual void show()` program from Section 8.)*
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> class Base {
+> public:
+>     virtual void show() { cout << "Base class" << endl; }
+> };
+> class Derived : public Base {
+> public:
+>     void show() { cout << "Derived class" << endl; }
+> };
+> int main() {
+>     Base *ptr; Derived d;
+>     ptr = &d;
+>     ptr->show(); // Output: Derived class
+>     return 0;
+> }
+> ```

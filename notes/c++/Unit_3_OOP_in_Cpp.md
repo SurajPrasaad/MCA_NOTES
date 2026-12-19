@@ -590,11 +590,52 @@ int main() {
 
 **Q1. Explain Copy Constructor and Dynamic Constructor with C++ code examples.**
 > **Ans:**
-> - **Copy Constructor:** `Point(const Point &p) { x = p.x; y = p.y; }` initializes a new object from an existing object (`Point p3(p2);`).
-> - **Dynamic Constructor:** Allocates memory at runtime using `new` inside the constructor (`arr = new int[n];`) and releases it in the destructor (`delete[] arr;`). *(See Section 8 for full runnable programs.)*
+> - **Copy Constructor:** Initializes a new object from an existing object (`Point p3(p2);`).
+> - **Dynamic Constructor:** Allocates memory at runtime using `new` inside the constructor and frees it in the destructor.
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> class Point {
+>     int x, y;
+> public:
+>     Point(int a = 0, int b = 0) : x(a), y(b) {}
+>     Point(const Point &p) { x = p.x; y = p.y; } // Copy constructor
+>     void show() { cout << "(" << x << ", " << y << ")" << endl; }
+> };
+> class DynArr {
+>     int *arr, n;
+> public:
+>     DynArr(int size) { n = size; arr = new int[n]; for (int i=0; i<n; i++) arr[i]=i*10; }
+>     ~DynArr() { delete[] arr; }
+>     void show() { for (int i=0; i<n; i++) cout << arr[i] << " "; cout << endl; }
+> };
+> int main() {
+>     Point p1(10, 20), p2(p1); p2.show();
+>     DynArr d(3); d.show();
+>     return 0;
+> }
+> ```
 
 **Q2. Explain `static` data members and `static` member functions with a complete C++ program.**
-> **Ans:** Static data members maintain class-wide shared state (`int Item::count = 0;`), while static member functions (`static void showCount()`) can only access static members and are invoked via `Item::showCount();`. *(Include the complete `Item` program from Section 3.)*
+> **Ans:** Static data members maintain a single shared copy across all objects (`int Item::count = 0;`), while static member functions (`static void showCount()`) can access only static members and are called via `Item::showCount();`.
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> class Item {
+>     int number;
+>     static int count;
+> public:
+>     void getData(int a) { number = a; count++; }
+>     static void showCount() { cout << "Total Objects: " << count << endl; }
+> };
+> int Item::count = 0;
+> int main() {
+>     Item i1, i2;
+>     i1.getData(100); i2.getData(200);
+>     Item::showCount(); // Output: Total Objects: 2
+>     return 0;
+> }
+> ```
 
 **Q3. Explain the rules for Operator Overloading in C++.**
 > **Ans:** Only existing operators can be overloaded; at least one operand must be user-defined; precedence/associativity/arity cannot change; `.`, `.*`, `::`, `?:`, `sizeof` cannot be overloaded; `=`, `()`, `[]`, `->` must be member functions; unary member takes 0 args (friend takes 1), binary member takes 1 arg (friend takes 2).
@@ -607,8 +648,55 @@ int main() {
 > **Ans:**
 > 1. **Basic $\rightarrow$ Class:** Single-argument constructor in destination class (`Distance(int m)`).
 > 2. **Class $\rightarrow$ Basic:** Casting operator in source class (`operator int()`).
-> 3. **Class $\rightarrow$ Class:** Constructor in destination class (`Paise(Rupees r)`) or casting operator in source class.
-> Include the complete runnable programs and outputs from Section 10.
+> 3. **Class $\rightarrow$ Class:** Constructor in destination class (`Paise(Rupees r)`).
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> class Distance {
+>     int meters;
+> public:
+>     Distance(int m) : meters(m) {}    // Basic -> Class
+>     operator int() { return meters; } // Class -> Basic
+> };
+> class Rupees {
+>     float rs;
+> public:
+>     Rupees(float r) : rs(r) {}
+>     float getRs() { return rs; }
+> };
+> class Paise {
+>     float p;
+> public:
+>     Paise(Rupees r) { p = r.getRs() * 100; } // Class -> Class
+>     void show() { cout << p << " paise" << endl; }
+> };
+> int main() {
+>     Distance d = 50; int m = d;
+>     Rupees r(5.5); Paise p = r;
+>     cout << m << " meters\n"; p.show(); // 50 meters \n 550 paise
+>     return 0;
+> }
+> ```
 
 **Q2. Write a complete C++ program to overload binary `+` (using member function) and unary `-` (using friend function) for a `Vector` class.**
-> **Ans:** Explain member vs. friend argument counts (binary member = 1 arg; unary friend = 1 arg) and provide the complete `Vector` program from Section 9 with `v3 = v1 + v2;` and `v4 = -v1;` producing `(4, 6)` and `(-3, -4)`.
+> **Ans:** Binary member operator takes 1 argument (left operand is `this`); unary friend operator takes 1 argument.
+> ```cpp
+> #include <iostream>
+> using namespace std;
+> class Vector {
+>     int x, y;
+> public:
+>     Vector(int a = 0, int b = 0) : x(a), y(b) {}
+>     Vector operator+(Vector v) { return Vector(x + v.x, y + v.y); }
+>     friend Vector operator-(Vector v);
+>     void display() { cout << "(" << x << ", " << y << ")" << endl; }
+> };
+> Vector operator-(Vector v) { return Vector(-v.x, -v.y); }
+> int main() {
+>     Vector v1(3, 4), v2(1, 2), v3, v4;
+>     v3 = v1 + v2; v4 = -v1;
+>     v3.display(); // (4, 6)
+>     v4.display(); // (-3, -4)
+>     return 0;
+> }
+> ```
