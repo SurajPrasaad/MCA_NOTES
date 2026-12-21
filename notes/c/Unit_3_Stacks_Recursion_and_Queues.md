@@ -227,60 +227,7 @@ int gcd(int a, int b) {
 ## 4. Queues
 
 ### Definition
-A **Queue** is a linear data structure where insertions happen at **`REAR`** (`Enqueue`) and deletions happen at **`FRONT`** (`Dequeue`), following the **FIFO (First In, First Out)** principle.
-1. **Simple (Linear) Queue:** Basic FIFO queue.
-2. **Circular Queue:** Connects the last cell back to the first (`(REAR + 1) % MAX`) so freed front slots are reused.
-3. **Double-Ended Queue (Deque):** Insertions and deletions can happen at **both** left (`FRONT`) and right (`REAR`) ends.
-4. **Priority Queue:** Each job/element has a priority (e.g., LAN printer jobs ranked `1, 2, 3, 4` by supervisor/user priority); highest-priority element is served first.
-
-### Syntax
-```c
-#define MAX 5
-int cq[MAX], front = -1, rear = -1;
-```
-
-### Algorithms (Simple, Circular & Deque)
-```text
-Algorithm ENQUEUE(Q, MAX, F, R, ITEM)
-1. If R == MAX - 1, then Print "QUEUE OVERFLOW" and Exit
-2. If F == -1, then Set F = 0
-3. Set R = R + 1, Q[R] = ITEM
-
-Algorithm DEQUEUE(Q, F, R, ITEM)
-1. If F == -1 or F > R, then Print "QUEUE UNDERFLOW" and Exit
-2. Set ITEM = Q[F]
-3. If F == R: Set F = -1, R = -1
-   Else: Set F = F + 1
-4. Return ITEM
-
-Algorithm C_ENQUEUE(CQ, MAX, F, R, ITEM)
-1. If (R + 1) % MAX == F, then Print "CIRCULAR QUEUE OVERFLOW" and Exit
-2. If F == -1: Set F = 0, R = 0
-   Else: Set R = (R + 1) % MAX
-3. Set CQ[R] = ITEM
-
-Algorithm C_DEQUEUE(CQ, MAX, F, R, ITEM)
-1. If F == -1, then Print "CIRCULAR QUEUE UNDERFLOW" and Exit
-2. Set ITEM = CQ[F]
-3. If F == R: Set F = -1, R = -1
-   Else: Set F = (F + 1) % MAX
-4. Return ITEM
-
-Algorithm INSERT_LEFT_DEQUE(DQ, MAX, F, R, ITEM)
-1. If (F == 0 and R == MAX - 1) or (F == R + 1), Print "OVERFLOW" and Exit
-2. If F == -1: Set F = 0, R = 0
-   Else if F == 0: Set F = MAX - 1
-   Else: Set F = F - 1
-3. Set DQ[F] = ITEM
-
-Algorithm DELETE_RIGHT_DEQUE(DQ, MAX, F, R, ITEM)
-1. If F == -1, Print "UNDERFLOW" and Exit
-2. Set ITEM = DQ[R]
-3. If F == R: Set F = -1, R = -1
-   Else if R == 0: Set R = MAX - 1
-   Else: Set R = R - 1
-4. Return ITEM
-```
+A **Queue** is a linear data structure where insertions happen at **`REAR`** (`Enqueue`) and deletions happen at **`FRONT`** (`Dequeue`), following the **FIFO (First In, First Out)** principle—just like a railway reservation counter line.
 
 ### Diagram
 ```text
@@ -288,52 +235,243 @@ DEQUEUE <--- [ 10 | 20 | 30 | __ | __ ] <--- ENQUEUE
             FRONT=0     REAR=2
 ```
 
-### Code (Circular Queue)
-```c
-#include <stdio.h>
-#define MAX 5
+### Types of Queues (Complete Algorithms & C Code)
 
-int cq[MAX], front = -1, rear = -1;
+#### 4.1 Simple (Linear) Queue
+- **Definition:** Basic FIFO queue where `FRONT` moves forward on every deletion (`F = F + 1`).
+- **Algorithms (`ENQUEUE`, `DEQUEUE`, `PEEK`, `DISPLAY`):**
+  ```text
+  Algorithm ENQUEUE(Q, MAX, F, R, ITEM)
+  1. If R == MAX - 1, then Print "QUEUE OVERFLOW" and Exit
+  2. If F == -1, then Set F = 0
+  3. Set R = R + 1, Q[R] = ITEM
+  4. Exit
 
-void cEnqueue(int x) {
-    if ((rear + 1) % MAX == front) { printf("Overflow\n"); return; }
-    if (front == -1) front = 0;
-    rear = (rear + 1) % MAX;
-    cq[rear] = x;
-}
+  Algorithm DEQUEUE(Q, F, R, ITEM)
+  1. If F == -1 or F > R, then Print "QUEUE UNDERFLOW" and Exit
+  2. Set ITEM = Q[F]
+  3. If F == R: Set F = -1, R = -1
+     Else: Set F = F + 1
+  4. Return ITEM
 
-int cDequeue() {
-    if (front == -1) { printf("Underflow\n"); return -1; }
-    int item = cq[front];
-    if (front == rear) front = rear = -1;
-    else front = (front + 1) % MAX;
-    return item;
-}
+  Algorithm PEEK_QUEUE(Q, F, R)
+  1. If F == -1 or F > R, then Print "QUEUE IS EMPTY" and Exit
+  2. Return Q[F]
 
-void cDisplay() {
-    if (front == -1) { printf("Empty\n"); return; }
-    int i = front;
-    printf("Circular Queue: ");
-    while (1) {
-        printf("%d ", cq[i]);
-        if (i == rear) break;
-        i = (i + 1) % MAX;
-    }
-    printf("\n");
-}
+  Algorithm DISPLAY_QUEUE(Q, F, R)
+  1. If F == -1 or F > R, then Print "QUEUE IS EMPTY" and Exit
+  2. For I = F to R: Print Q[I]
+  3. Exit
+  ```
+- **Code (Simple Queue):**
+  ```c
+  #include <stdio.h>
+  #define MAX 5
+  int q[MAX], f = -1, r = -1;
 
-int main() {
-    cEnqueue(10); cEnqueue(20); cEnqueue(30);
-    cDisplay();                              // 10 20 30
-    printf("Dequeued: %d\n", cDequeue());    // 10
-    cEnqueue(40); cEnqueue(50); cEnqueue(60);
-    cDisplay();                              // 20 30 40 50 60
-    return 0;
-}
-```
+  void enqueue(int x) {
+      if (r == MAX - 1) { printf("Overflow\n"); return; }
+      if (f == -1) f = 0;
+      q[++r] = x;
+  }
+  int dequeue() {
+      if (f == -1 || f > r) { printf("Underflow\n"); return -1; }
+      int item = q[f];
+      if (f == r) f = r = -1;
+      else f++;
+      return item;
+  }
+  void displayQueue() {
+      if (f == -1 || f > r) { printf("Empty\n"); return; }
+      for (int i = f; i <= r; i++) printf("%d ", q[i]);
+      printf("\n");
+  }
+  ```
+
+#### 4.2 Circular Queue
+- **Definition:** Connects the last cell back to the first (`(R + 1) % MAX`) so freed front slots are reused without false overflow.
+- **Algorithms (`C_ENQUEUE`, `C_DEQUEUE`, `C_PEEK`, `C_DISPLAY`):**
+  ```text
+  Algorithm C_ENQUEUE(CQ, MAX, F, R, ITEM)
+  1. If (R + 1) % MAX == F, then Print "CIRCULAR QUEUE OVERFLOW" and Exit
+  2. If F == -1: Set F = 0, R = 0
+     Else: Set R = (R + 1) % MAX
+  3. Set CQ[R] = ITEM
+  4. Exit
+
+  Algorithm C_DEQUEUE(CQ, MAX, F, R, ITEM)
+  1. If F == -1, then Print "CIRCULAR QUEUE UNDERFLOW" and Exit
+  2. Set ITEM = CQ[F]
+  3. If F == R: Set F = -1, R = -1
+     Else: Set F = (F + 1) % MAX
+  4. Return ITEM
+
+  Algorithm C_PEEK(CQ, F)
+  1. If F == -1, then Print "CIRCULAR QUEUE IS EMPTY" and Exit
+  2. Return CQ[F]
+
+  Algorithm C_DISPLAY(CQ, MAX, F, R)
+  1. If F == -1, then Print "CIRCULAR QUEUE IS EMPTY" and Exit
+  2. Set I = F
+  3. Repeat:
+         Print CQ[I]
+         If I == R: Break
+         Set I = (I + 1) % MAX
+  4. Exit
+  ```
+- **Code (Circular Queue):**
+  ```c
+  #include <stdio.h>
+  #define MAX 5
+  int cq[MAX], front = -1, rear = -1;
+
+  void cEnqueue(int x) {
+      if ((rear + 1) % MAX == front) { printf("Overflow\n"); return; }
+      if (front == -1) front = 0;
+      rear = (rear + 1) % MAX;
+      cq[rear] = x;
+  }
+  int cDequeue() {
+      if (front == -1) { printf("Underflow\n"); return -1; }
+      int item = cq[front];
+      if (front == rear) front = rear = -1;
+      else front = (front + 1) % MAX;
+      return item;
+  }
+  void cDisplay() {
+      if (front == -1) { printf("Empty\n"); return; }
+      int i = front;
+      while (1) {
+          printf("%d ", cq[i]);
+          if (i == rear) break;
+          i = (i + 1) % MAX;
+      }
+      printf("\n");
+  }
+  ```
+
+#### 4.3 Double-Ended Queue (Deque)
+- **Definition:** A generalized queue where insertions and deletions are allowed at **both** `FRONT` (left) and `REAR` (right) ends. (Variants: *Input-Restricted* and *Output-Restricted* Deque.)
+- **Algorithms (All 5 Operations: `INSERT_FRONT`, `INSERT_REAR`, `DELETE_FRONT`, `DELETE_REAR`, `DISPLAY`):**
+  ```text
+  Algorithm INSERT_FRONT(DQ, MAX, F, R, ITEM)
+  1. If (F == 0 and R == MAX - 1) or (F == R + 1), Print "DEQUE OVERFLOW" and Exit
+  2. If F == -1: Set F = 0, R = 0
+     Else if F == 0: Set F = MAX - 1
+     Else: Set F = F - 1
+  3. Set DQ[F] = ITEM
+
+  Algorithm INSERT_REAR(DQ, MAX, F, R, ITEM)
+  1. If (F == 0 and R == MAX - 1) or (F == R + 1), Print "DEQUE OVERFLOW" and Exit
+  2. If F == -1: Set F = 0, R = 0
+     Else if R == MAX - 1: Set R = 0
+     Else: Set R = R + 1
+  3. Set DQ[R] = ITEM
+
+  Algorithm DELETE_FRONT(DQ, MAX, F, R, ITEM)
+  1. If F == -1, Print "DEQUE UNDERFLOW" and Exit
+  2. Set ITEM = DQ[F]
+  3. If F == R: Set F = -1, R = -1
+     Else if F == MAX - 1: Set F = 0
+     Else: Set F = F + 1
+  4. Return ITEM
+
+  Algorithm DELETE_REAR(DQ, MAX, F, R, ITEM)
+  1. If F == -1, Print "DEQUE UNDERFLOW" and Exit
+  2. Set ITEM = DQ[R]
+  3. If F == R: Set F = -1, R = -1
+     Else if R == 0: Set R = MAX - 1
+     Else: Set R = R - 1
+  4. Return ITEM
+
+  Algorithm DISPLAY_DEQUE(DQ, MAX, F, R)
+  1. If F == -1, Print "DEQUE IS EMPTY" and Exit
+  2. Set I = F; Repeat: Print DQ[I]; If I == R Break; I = (I + 1) % MAX
+  ```
+- **Code (Deque):**
+  ```c
+  #include <stdio.h>
+  #define MAX 5
+  int dq[MAX], df = -1, dr = -1;
+
+  void insertFront(int x) {
+      if ((df == 0 && dr == MAX - 1) || (df == dr + 1)) { printf("Overflow\n"); return; }
+      if (df == -1) df = dr = 0;
+      else if (df == 0) df = MAX - 1;
+      else df--;
+      dq[df] = x;
+  }
+  void insertRear(int x) {
+      if ((df == 0 && dr == MAX - 1) || (df == dr + 1)) { printf("Overflow\n"); return; }
+      if (df == -1) df = dr = 0;
+      else dr = (dr + 1) % MAX;
+      dq[dr] = x;
+  }
+  int deleteFront() {
+      if (df == -1) { printf("Underflow\n"); return -1; }
+      int item = dq[df];
+      if (df == dr) df = dr = -1;
+      else df = (df + 1) % MAX;
+      return item;
+  }
+  int deleteRear() {
+      if (df == -1) { printf("Underflow\n"); return -1; }
+      int item = dq[dr];
+      if (df == dr) df = dr = -1;
+      else if (dr == 0) dr = MAX - 1;
+      else dr--;
+      return item;
+  }
+  ```
+
+#### 4.4 Priority Queue
+- **Definition:** A queue where every element has a **priority** (e.g., LAN printer jobs ranked `1, 2, 3, 4`); the highest-priority element is always served first regardless of arrival order.
+- **Algorithms (`PQ_INSERT`, `PQ_DELETE_MAX`, `PQ_PEEK`, `PQ_DISPLAY`):**
+  ```text
+  Algorithm PQ_INSERT(PQ, MAX, N, DATA, PRIO)   // Sorted by priority (highest at end)
+  1. If N == MAX, Print "PRIORITY QUEUE OVERFLOW" and Exit
+  2. Set I = N - 1
+  3. While I >= 0 and PQ[I].prio > PRIO:
+         Set PQ[I + 1] = PQ[I]
+         Set I = I - 1
+  4. Set PQ[I + 1].data = DATA, PQ[I + 1].prio = PRIO
+  5. Set N = N + 1
+
+  Algorithm PQ_DELETE_MAX(PQ, N)
+  1. If N == 0, Print "PRIORITY QUEUE UNDERFLOW" and Exit
+  2. Set ITEM = PQ[N - 1].data
+  3. Set N = N - 1
+  4. Return ITEM
+
+  Algorithm PQ_DISPLAY(PQ, N)
+  1. If N == 0, Print "EMPTY" and Exit
+  2. For I = N - 1 down to 0: Print PQ[I].data, PQ[I].prio
+  ```
+- **Code (Priority Queue):**
+  ```c
+  #include <stdio.h>
+  #define MAX 5
+  struct PQItem { int data, prio; } pq[MAX];
+  int pqSize = 0;
+
+  void pqInsert(int d, int p) {
+      if (pqSize == MAX) { printf("Overflow\n"); return; }
+      int i = pqSize - 1;
+      while (i >= 0 && pq[i].prio > p) {
+          pq[i + 1] = pq[i];
+          i--;
+      }
+      pq[i + 1].data = d; pq[i + 1].prio = p;
+      pqSize++;
+  }
+  int pqDeleteMax() {
+      if (pqSize == 0) { printf("Underflow\n"); return -1; }
+      return pq[--pqSize].data;
+  }
+  ```
 
 ### Important Points
-- **Applications:** CPU scheduling (Round Robin), LAN Printer spooling, Disk scheduling, BFS graph traversal, Railway reservation counters.
+- **Applications:** CPU scheduling (Round Robin uses Circular Queue), LAN Printer spooling (Priority Queue), Disk scheduling, BFS graph traversal, Railway reservation counters.
 - Circular Queue solves the **false overflow** problem of Simple Queue.
 
 ### Advantages & Disadvantages
@@ -341,6 +479,8 @@ int main() {
 |---|---|---|
 | **Linear Queue** | Simple logic | False overflow when `REAR == MAX - 1` |
 | **Circular Queue** | Reuses empty front slots; no false overflow | Fixed capacity in array form |
+| **Deque** | Supports both FIFO & LIFO at both ends | Slightly more boundary conditions |
+| **Priority Queue** | Urgent/high-priority tasks served first | $O(n)$ insertion shift in sorted array |
 
 ---
 
