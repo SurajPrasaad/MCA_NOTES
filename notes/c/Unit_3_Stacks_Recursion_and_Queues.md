@@ -47,13 +47,13 @@ Algorithm DISPLAY_STACK(STACK, TOP)
 
 ### Diagram
 ```text
-  PUSH(30)  |  |  POP() -> 30
-      v     |  |    ^
-    +----+  |  |
-    | 30 | <-- TOP = 2
-    | 20 |
-    | 10 |
-    +----+
+1. Empty Stack       2. After PUSH(10, 20, 30)     3. After POP() -> 30
+  +----+               +----+                        +----+
+  |    |               | 30 | <-- TOP = 2            |    |
+  |    |               | 20 |     [2]                | 20 | <-- TOP = 1
+  |    |               | 10 |     [1]                | 10 |     [1]
+  +----+               +----+     [0]                +----+     [0]
+  TOP = -1 (Underflow)                              (LIFO: Last In, First Out)
 ```
 
 ### Code
@@ -239,6 +239,11 @@ DEQUEUE <--- [ 10 | 20 | 30 | __ | __ ] <--- ENQUEUE
 
 #### 4.1 Simple (Linear) Queue
 - **Definition:** Basic FIFO queue where `FRONT` moves forward on every deletion (`F = F + 1`).
+- **Diagram:**
+  ```text
+  DEQUEUE (Delete) <--- [ __ | 20 | 30 | 40 | __ ] <--- ENQUEUE (Insert)
+                         F=1            R=3   (MAX = 5)
+  ```
 - **Algorithms (`ENQUEUE`, `DEQUEUE`, `PEEK`, `DISPLAY`):**
   ```text
   Algorithm ENQUEUE(Q, MAX, F, R, ITEM)
@@ -290,6 +295,14 @@ DEQUEUE <--- [ 10 | 20 | 30 | __ | __ ] <--- ENQUEUE
 
 #### 4.2 Circular Queue
 - **Definition:** Connects the last cell back to the first (`(R + 1) % MAX`) so freed front slots are reused without false overflow.
+- **Diagram:**
+  ```text
+        +---> [ 60 ] ---> [ __ ] ---> [ 20 ] --->+
+        |       [0]         [1]        [2] (F)    |
+        |                                         |
+        +<--- [ 50 ] <--- [ 40 ] <--- [ 30 ] <----+
+                [4] (R)     [3]        (Wrap-Around: (R+1)%5 == F -> Full)
+  ```
 - **Algorithms (`C_ENQUEUE`, `C_DEQUEUE`, `C_PEEK`, `C_DISPLAY`):**
   ```text
   Algorithm C_ENQUEUE(CQ, MAX, F, R, ITEM)
@@ -352,6 +365,12 @@ DEQUEUE <--- [ 10 | 20 | 30 | __ | __ ] <--- ENQUEUE
 
 #### 4.3 Double-Ended Queue (Deque)
 - **Definition:** A generalized queue where insertions and deletions are allowed at **both** `FRONT` (left) and `REAR` (right) ends. (Variants: *Input-Restricted* and *Output-Restricted* Deque.)
+- **Diagram:**
+  ```text
+  insertFront --->                            ---> insertRear
+                  [ 10 | 20 | 30 | 40 | __ ]
+  deleteFront <--- FRONT=0        REAR=3      <--- deleteRear
+  ```
 - **Algorithms (All 5 Operations: `INSERT_FRONT`, `INSERT_REAR`, `DELETE_FRONT`, `DELETE_REAR`, `DISPLAY`):**
   ```text
   Algorithm INSERT_FRONT(DQ, MAX, F, R, ITEM)
@@ -426,6 +445,10 @@ DEQUEUE <--- [ 10 | 20 | 30 | __ | __ ] <--- ENQUEUE
 
 #### 4.4 Priority Queue
 - **Definition:** A queue where every element has a **priority** (e.g., LAN printer jobs ranked `1, 2, 3, 4`); the highest-priority element is always served first regardless of arrival order.
+- **Diagram:**
+  ```text
+  Sorted by Priority:  [ Low: P=1 | Med: P=2 | High: P=3 | Urgent: P=4 ] ---> Serve Highest (P=4) First!
+  ```
 - **Algorithms (`PQ_INSERT`, `PQ_DELETE_MAX`, `PQ_PEEK`, `PQ_DISPLAY`):**
   ```text
   Algorithm PQ_INSERT(PQ, MAX, N, DATA, PRIO)   // Sorted by priority (highest at end)
