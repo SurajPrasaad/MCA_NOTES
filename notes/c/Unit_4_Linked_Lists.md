@@ -8,7 +8,7 @@
 ## 1. Linked Lists: Definition & Comparison with Arrays
 
 ### Definition
-A **Linked List** is a dynamic, linear data structure made of **nodes** connected by pointers. Each node stores **data** and the **memory address (`next` / `prev`)** of the next (or previous) node. The entry point is **`HEAD`**, and the last node points to **`NULL`** (in linear lists) or back to **`HEAD`** (in circular lists).
+A **Linked List** is a linear data structure made of **nodes** connected by pointers, where each node stores **data** and the **address of the next node**. The first node is pointed to by **`HEAD`**, and the last node points to **`NULL`**.
 
 ### Diagram
 ```text
@@ -44,7 +44,7 @@ HEAD -> [ 10 | * ] -> [ 20 | * ] -> [ 30 | NULL ]
 ## 3. Singly Linked List (SLL)
 
 ### Definition
-A **Singly Linked List (SLL)** is a one-way linked list where each node contains `data` and a `next` pointer to the next node, and the last node's `next` is `NULL`.
+A **Singly Linked List (SLL)** is a one-way linked list where each node has **one pointer (`next`)** pointing to the next node, and the last node points to **`NULL`**.
 
 ### Syntax
 ```c
@@ -212,7 +212,7 @@ int main() {
 ## 4. Doubly Linked List (DLL)
 
 ### Definition
-A **Doubly Linked List (DLL)** is a two-way linked list where each node stores `prev` (address of previous node), `data`, and `next` (address of next node), allowing both forward and backward traversal.
+A **Doubly Linked List (DLL)** is a two-way linked list where each node has **two pointers (`prev` and `next`)**, allowing traversal in both forward and backward directions.
 
 ### Syntax
 ```c
@@ -394,7 +394,7 @@ int main() {
 ## 5. Circular Linked List (CLL)
 
 ### Definition
-A **Circular Linked List (CLL)** is a singly linked list in which the `next` pointer of the last node points back to **`HEAD`** instead of `NULL`, forming a continuous circle.
+A **Circular Linked List (CLL)** is a linked list in which the last node points back to **`HEAD`** instead of `NULL`, forming a closed circle.
 
 ### Syntax
 ```c
@@ -585,7 +585,7 @@ int main() {
 ## 6. Circular Doubly Linked List (CDLL)
 
 ### Definition
-A **Circular Doubly Linked List (CDLL)** combines DLL and CLL: each node has `prev` and `next`, with `LAST->next = HEAD` and `HEAD->prev = LAST` (no `NULL` pointers anywhere).
+A **Circular Doubly Linked List (CDLL)** is a two-way circular list where `LAST->next = HEAD` and `HEAD->prev = LAST`, so there are no `NULL` pointers.
 
 ### Syntax
 ```c
@@ -786,7 +786,7 @@ int main() {
 ## 7. Application: Addition of Polynomials Using Linked Lists
 
 ### Definition
-A sparse polynomial like $5x^3 + 4x^2 + 2x^0$ can be stored as a linked list where each node holds `coeff`, `exp`, and `next`.
+**Polynomial Addition using Linked Lists** represents each non-zero term of a polynomial as a node containing its **coefficient (`coeff`)**, **exponent (`exp`)**, and **`next` pointer**, allowing two polynomials to be added by matching exponents.
 
 ### Syntax
 ```c

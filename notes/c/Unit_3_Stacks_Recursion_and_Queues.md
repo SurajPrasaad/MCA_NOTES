@@ -8,7 +8,7 @@
 ## 1. Stacks
 
 ### Definition
-A **Stack** is a linear data structure where all insertions (`PUSH`) and deletions (`POP`) happen at **one end only**, called **`TOP`**. It works on the **LIFO (Last In, First Out)** principle—just like a pile of plates where the last plate kept on top is picked up first.
+A **Stack** is a linear data structure where insertions (`PUSH`) and deletions (`POP`) happen at **one end only (`TOP`)**, following the **LIFO (Last In, First Out)** principle.
 
 ### Syntax
 ```c
@@ -170,7 +170,7 @@ Algorithm EVAL_POSTFIX(P)
 ## 3. Recursion
 
 ### Definition
-**Recursion** is a technique where a function calls itself directly or indirectly until a **base condition** stops it. Each recursive call pushes a **stack frame** (parameters, local variables, return address) onto the **Runtime Stack** and pops it when returning.
+**Recursion** is a technique where a function calls itself until a **base condition** is met. Each call is tracked using the **Runtime Stack**.
 
 ### Algorithms (Factorial, GCD, Fibonacci, Towers of Hanoi)
 ```text
@@ -227,7 +227,7 @@ int gcd(int a, int b) {
 ## 4. Queues
 
 ### Definition
-A **Queue** is a linear list where insertions happen at one end called **`REAR`** (`Enqueue`) and deletions happen at the other end called **`FRONT`** (`Dequeue`). It works on **FIFO (First In, First Out)**—just like a railway reservation counter line.
+A **Queue** is a linear data structure where insertions happen at **`REAR`** (`Enqueue`) and deletions happen at **`FRONT`** (`Dequeue`), following the **FIFO (First In, First Out)** principle.
 1. **Simple (Linear) Queue:** Basic FIFO queue.
 2. **Circular Queue:** Connects the last cell back to the first (`(REAR + 1) % MAX`) so freed front slots are reused.
 3. **Double-Ended Queue (Deque):** Insertions and deletions can happen at **both** left (`FRONT`) and right (`REAR`) ends.

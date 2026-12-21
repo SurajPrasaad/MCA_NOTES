@@ -8,7 +8,7 @@
 ## 1. Introduction to Data Structures
 
 ### Definition
-A **Data Structure** is a simple, organized way to store and arrange data in computer memory (RAM) or on disk so that we can read, update, and search it quickly and efficiently.
+A **Data Structure** is an organized way of storing and managing data in computer memory so it can be accessed and modified efficiently.
 
 ### Types of Data Structures
 1. **Primitive Data Structure:** Basic built-in data types that machine-level instructions work on directly (e.g., `int`, `float`, `char`, `pointer`). Each type has fixed operations like `+`, `-`, `*`, `/`.
@@ -46,7 +46,7 @@ A **Data Structure** is a simple, organized way to store and arrange data in com
 ## 2. Arrays & Storage Structure in Memory
 
 ### Definition
-An **Array** is a fixed-size, ordered collection of elements of the **same data type** stored in **continuous (side-by-side) memory locations**. A 1D array is also called a **Vector**.
+An **Array** is a fixed-size collection of elements of the **same data type** stored in **contiguous (side-by-side) memory locations**. A 1D array is also called a **Vector**.
 
 ### Syntax & Address Formulas
 ```c
@@ -154,7 +154,7 @@ int main() {
 ## 3. Structures in C *(Let Us C — Yashavant Kanetkar)*
 
 ### Definition
-A regular variable stores one value, and an array stores multiple values of the **same** type. A **Structure (`struct`)** is a user-defined data type in C that groups **related variables of different data types** (like `id`, `name`, `marks`) under one single name.
+A **Structure (`struct`)** is a user-defined data type in C that groups **related variables of different data types** (like `id`, `name`, `marks`) under one name.
 
 ### Syntax
 ```c

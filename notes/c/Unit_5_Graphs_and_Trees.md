@@ -8,7 +8,7 @@
 ## 1. Graphs: Definition, Types & Terminology
 
 ### Definition
-A **Graph** $G = (V, E)$ is a non-linear data structure made of **Vertices ($V$)** (nodes/points) connected by **Edges ($E$)** (lines/links). Unlike a tree, a graph has no fixed root and can have cycles or multiple paths between nodes (e.g., road maps, social networks).
+A **Graph** $G = (V, E)$ is a non-linear data structure made of **Vertices ($V$)** (nodes) connected by **Edges ($E$)** (links). Unlike a tree, a graph has no root and can contain cycles or multiple paths between nodes.
 
 ### Types of Graphs (Simple Guide)
 1. **Undirected Graph:** Edges have no arrow; `(u, v)` means you can go both ways (`u <-> v`).
@@ -319,7 +319,7 @@ void postorder(struct TNode *root) {
 ## 5. Binary Search Tree (BST)
 
 ### Definition
-A **Binary Search Tree (BST)** is a binary tree that keeps keys ordered: for every node `N`, all values in `N->left` are **smaller** than `N->data`, and all values in `N->right` are **larger** than `N->data`.
+A **Binary Search Tree (BST)** is a binary tree where every node's **left subtree** has smaller values and **right subtree** has larger values.
 
 ### Syntax
 ```c
