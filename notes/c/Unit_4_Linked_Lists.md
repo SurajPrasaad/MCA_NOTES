@@ -61,50 +61,109 @@ HEAD -> [10 | *] -> [20 | *] -> [30 | NULL]
 
 ### Algorithms (All 8 Operations)
 ```text
-1. Insert at Beginning — SLL_INSERT_BEG(HEAD, ITEM)
-   a) Allocate NN; Set NN->data = ITEM, NN->next = HEAD
-   b) Set HEAD = NN
+* INSERTION AT FIRST POSITION (Beginning):
+if (head == NULL) {
+    head = (node *)malloc(sizeof(node));
+    head->data = d;
+    head->next = NULL;
+} else {
+    newnode = (node *)malloc(sizeof(node));
+    newnode->data = d;
+    newnode->next = head;
+    head = newnode;
+}
 
-2. Insert at End — SLL_INSERT_END(HEAD, ITEM)
-   a) Allocate NN; Set NN->data = ITEM, NN->next = NULL
-   b) If HEAD == NULL: Set HEAD = NN and Exit
-   c) Set PTR = HEAD; While PTR->next != NULL: PTR = PTR->next
-   d) Set PTR->next = NN
+* INSERTION AT LAST POSITION (End):
+if (head == NULL) {
+    head = (node *)malloc(sizeof(node));
+    head->data = d;
+    head->next = NULL;
+} else {
+    newnode = (node *)malloc(sizeof(node));
+    newnode->data = d;
+    newnode->next = NULL;
+    temp = head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newnode;
+}
 
-3. Insert at Position — SLL_INSERT_POS(HEAD, ITEM, POS)   // 1-based
-   a) If POS == 1: Call SLL_INSERT_BEG(HEAD, ITEM) and Exit
-   b) Set PTR = HEAD; For I = 1 to POS - 2:
-          If PTR == NULL: Print "Invalid Position" and Exit
-          PTR = PTR->next
-   c) If PTR == NULL: Print "Invalid Position" and Exit
-   d) Allocate NN; Set NN->data = ITEM, NN->next = PTR->next, PTR->next = NN
+* INSERTION AT MIDDLE POSITION (pos):
+if (head == NULL) {
+    head = (node *)malloc(sizeof(node));
+    head->data = d;
+    head->next = NULL;
+} else {
+    newnode = (node *)malloc(sizeof(node));
+    newnode->data = d;
+    newnode->next = NULL;
+    temp = head;
+    // take pos from user
+    for (i = 1; i < pos - 1; i++) {
+        temp = temp->next;
+    }
+    newnode->next = temp->next;
+    temp->next = newnode;
+}
 
-4. Delete from Beginning — SLL_DELETE_BEG(HEAD)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) Set TEMP = HEAD, HEAD = HEAD->next; free(TEMP)
+* DELETION ON FIRST POSITION (Beginning):
+if (head == NULL) {
+    Print "No node to delete";
+} else {
+    temp = head;
+    head = head->next;
+    free(temp);
+}
 
-5. Delete from End — SLL_DELETE_END(HEAD)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) If HEAD->next == NULL: free(HEAD); HEAD = NULL and Exit
-   c) Set PTR = HEAD; While PTR->next->next != NULL: PTR = PTR->next
-   d) free(PTR->next); Set PTR->next = NULL
+* DELETION FROM LAST POSITION (End):
+if (head == NULL) {
+    Print "No node to delete";
+} else {
+    temp = head;
+    while (temp->next->next != NULL) {
+        temp = temp->next;
+    }
+    free(temp->next);
+    temp->next = NULL;
+}
 
-6. Delete by Value — SLL_DELETE_VAL(HEAD, KEY)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) If HEAD->data == KEY: TEMP = HEAD; HEAD = HEAD->next; free(TEMP) and Exit
-   c) Set PTR = HEAD; While PTR->next != NULL and PTR->next->data != KEY: PTR = PTR->next
-   d) If PTR->next != NULL: TEMP = PTR->next; PTR->next = TEMP->next; free(TEMP)
-      Else: Print "Value Not Found"
+* DELETION BY VALUE / MIDDLE POSITION (key / pos):
+if (head == NULL) {
+    Print "No node to delete";
+} else if (head->data == key) {
+    temp = head;
+    head = head->next;
+    free(temp);
+} else {
+    temp = head;
+    while (temp->next != NULL && temp->next->data != key) {
+        temp = temp->next;
+    }
+    if (temp->next != NULL) {
+        del = temp->next;
+        temp->next = temp->next->next;
+        free(del);
+    }
+}
 
-7. Traversal — SLL_TRAVERSE(HEAD)
-   a) Set PTR = HEAD; While PTR != NULL: Print PTR->data; PTR = PTR->next
+* TRAVERSAL OF LINKED LIST:
+node *temp = head;
+while (temp != NULL) {
+    printf("%d -> ", temp->data);
+    temp = temp->next;
+}
 
-8. Searching — SLL_SEARCH(HEAD, KEY)
-   a) Set PTR = HEAD, POS = 1
-   b) While PTR != NULL:
-          If PTR->data == KEY: Return POS
-          PTR = PTR->next; POS = POS + 1
-   c) Return -1
+* SEARCHING IN LINKED LIST:
+node *temp = head;
+pos = 1;
+while (temp != NULL) {
+    if (temp->data == key) {
+        Print "Found at pos"; break;
+    }
+    temp = temp->next;
+    pos++;
+}
 ```
 
 ### Code (All 8 Operations in C)
@@ -229,54 +288,115 @@ NULL <- [prev | 10 | next] <==> [prev | 20 | next] <==> [prev | 30 | next] -> NU
 
 ### Algorithms (All 8 Operations)
 ```text
-1. Insert at Beginning — DLL_INSERT_BEG(HEAD, ITEM)
-   a) Allocate NN; Set NN->data = ITEM, NN->prev = NULL, NN->next = HEAD
-   b) If HEAD != NULL: Set HEAD->prev = NN
-   c) Set HEAD = NN
+* INSERTION AT FIRST POSITION (Beginning):
+if (head == NULL) {
+    head = (dnode *)malloc(sizeof(dnode));
+    head->data = d;
+    head->prev = NULL;
+    head->next = NULL;
+} else {
+    newnode = (dnode *)malloc(sizeof(dnode));
+    newnode->data = d;
+    newnode->prev = NULL;
+    newnode->next = head;
+    head->prev = newnode;
+    head = newnode;
+}
 
-2. Insert at End — DLL_INSERT_END(HEAD, ITEM)
-   a) Allocate NN; Set NN->data = ITEM, NN->next = NULL
-   b) If HEAD == NULL: Set NN->prev = NULL, HEAD = NN and Exit
-   c) Set PTR = HEAD; While PTR->next != NULL: PTR = PTR->next
-   d) Set PTR->next = NN, NN->prev = PTR
+* INSERTION AT LAST POSITION (End):
+if (head == NULL) {
+    head = (dnode *)malloc(sizeof(dnode));
+    head->data = d;
+    head->prev = NULL;
+    head->next = NULL;
+} else {
+    newnode = (dnode *)malloc(sizeof(dnode));
+    newnode->data = d;
+    newnode->next = NULL;
+    temp = head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newnode;
+    newnode->prev = temp;
+}
 
-3. Insert at Position — DLL_INSERT_POS(HEAD, ITEM, POS)
-   a) If POS == 1: Call DLL_INSERT_BEG(HEAD, ITEM) and Exit
-   b) Set PTR = HEAD; For I = 1 to POS - 2:
-          If PTR == NULL: Print "Invalid Position" and Exit
-          PTR = PTR->next
-   c) If PTR == NULL: Print "Invalid Position" and Exit
-   d) Allocate NN; Set NN->data = ITEM, NN->next = PTR->next, NN->prev = PTR
-   e) If PTR->next != NULL: Set PTR->next->prev = NN
-   f) Set PTR->next = NN
+* INSERTION AT MIDDLE POSITION (pos):
+if (head == NULL) {
+    head = (dnode *)malloc(sizeof(dnode));
+    head->data = d;
+    head->prev = NULL;
+    head->next = NULL;
+} else {
+    newnode = (dnode *)malloc(sizeof(dnode));
+    newnode->data = d;
+    temp = head;
+    for (i = 1; i < pos - 1; i++) {
+        temp = temp->next;
+    }
+    newnode->next = temp->next;
+    newnode->prev = temp;
+    if (temp->next != NULL) temp->next->prev = newnode;
+    temp->next = newnode;
+}
 
-4. Delete from Beginning — DLL_DELETE_BEG(HEAD)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) Set TEMP = HEAD, HEAD = HEAD->next
-   c) If HEAD != NULL: Set HEAD->prev = NULL
-   d) free(TEMP)
+* DELETION ON FIRST POSITION (Beginning):
+if (head == NULL) {
+    Print "No node to delete";
+} else {
+    temp = head;
+    head = head->next;
+    if (head != NULL) head->prev = NULL;
+    free(temp);
+}
 
-5. Delete from End — DLL_DELETE_END(HEAD)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) If HEAD->next == NULL: free(HEAD); HEAD = NULL and Exit
-   c) Set PTR = HEAD; While PTR->next != NULL: PTR = PTR->next
-   d) Set PTR->prev->next = NULL; free(PTR)
+* DELETION FROM LAST POSITION (End):
+if (head == NULL) {
+    Print "No node to delete";
+} else {
+    temp = head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->prev->next = NULL;
+    free(temp);
+}
 
-6. Delete by Value — DLL_DELETE_VAL(HEAD, KEY)
-   a) Set PTR = HEAD; While PTR != NULL and PTR->data != KEY: PTR = PTR->next
-   b) If PTR == NULL: Print "Not Found" and Exit
-   c) If PTR == HEAD: Call DLL_DELETE_BEG(HEAD) and Exit
-   d) Set PTR->prev->next = PTR->next
-   e) If PTR->next != NULL: Set PTR->next->prev = PTR->prev
-   f) free(PTR)
+* DELETION BY VALUE (key):
+if (head == NULL) {
+    Print "No node to delete";
+} else {
+    temp = head;
+    while (temp != NULL && temp->data != key) {
+        temp = temp->next;
+    }
+    if (temp == head) {
+        head = head->next;
+        if (head != NULL) head->prev = NULL;
+    } else if (temp != NULL) {
+        temp->prev->next = temp->next;
+        if (temp->next != NULL) temp->next->prev = temp->prev;
+    }
+    free(temp);
+}
 
-7. Traversal — DLL_TRAVERSE(HEAD)
-   a) Set PTR = HEAD; While PTR != NULL: Print PTR->data; PTR = PTR->next
+* TRAVERSAL OF DOUBLY LINKED LIST:
+dnode *temp = head;
+while (temp != NULL) {
+    printf("%d <-> ", temp->data);
+    temp = temp->next;
+}
 
-8. Searching — DLL_SEARCH(HEAD, KEY)
-   a) Set PTR = HEAD, POS = 1
-   b) While PTR != NULL: If PTR->data == KEY Return POS; PTR = PTR->next; POS++
-   c) Return -1
+* SEARCHING IN DOUBLY LINKED LIST:
+dnode *temp = head;
+pos = 1;
+while (temp != NULL) {
+    if (temp->data == key) {
+        Print "Found at pos"; break;
+    }
+    temp = temp->next;
+    pos++;
+}
 ```
 
 ### Code (All 8 Operations in C)
@@ -413,52 +533,123 @@ HEAD -> [10 | *] -> [20 | *] -> [30 | *] --+
 
 ### Algorithms (All 8 Operations)
 ```text
-1. Insert at Beginning — CLL_INSERT_BEG(HEAD, ITEM)
-   a) Allocate NN; Set NN->data = ITEM
-   b) If HEAD == NULL: Set NN->next = NN, HEAD = NN and Exit
-   c) Set PTR = HEAD; While PTR->next != HEAD: PTR = PTR->next
-   d) Set NN->next = HEAD, PTR->next = NN, HEAD = NN
+* INSERTION AT FIRST POSITION (Beginning):
+if (head == NULL) {
+    head = (node *)malloc(sizeof(node));
+    head->data = d;
+    head->next = head;
+} else {
+    newnode = (node *)malloc(sizeof(node));
+    newnode->data = d;
+    temp = head;
+    while (temp->next != head) {
+        temp = temp->next;
+    }
+    newnode->next = head;
+    temp->next = newnode;
+    head = newnode;
+}
 
-2. Insert at End — CLL_INSERT_END(HEAD, ITEM)
-   a) Allocate NN; Set NN->data = ITEM
-   b) If HEAD == NULL: Set NN->next = NN, HEAD = NN and Exit
-   c) Set PTR = HEAD; While PTR->next != HEAD: PTR = PTR->next
-   d) Set PTR->next = NN, NN->next = HEAD
+* INSERTION AT LAST POSITION (End):
+if (head == NULL) {
+    head = (node *)malloc(sizeof(node));
+    head->data = d;
+    head->next = head;
+} else {
+    newnode = (node *)malloc(sizeof(node));
+    newnode->data = d;
+    temp = head;
+    while (temp->next != head) {
+        temp = temp->next;
+    }
+    temp->next = newnode;
+    newnode->next = head;
+}
 
-3. Insert at Position — CLL_INSERT_POS(HEAD, ITEM, POS)
-   a) If POS == 1: Call CLL_INSERT_BEG(HEAD, ITEM) and Exit
-   b) Set PTR = HEAD; For I = 1 to POS - 2:
-          PTR = PTR->next
-          If PTR == HEAD: Print "Invalid Position" and Exit
-   c) Allocate NN; Set NN->data = ITEM, NN->next = PTR->next, PTR->next = NN
+* INSERTION AT MIDDLE POSITION (pos):
+if (head == NULL) {
+    head = (node *)malloc(sizeof(node));
+    head->data = d;
+    head->next = head;
+} else {
+    newnode = (node *)malloc(sizeof(node));
+    newnode->data = d;
+    temp = head;
+    for (i = 1; i < pos - 1; i++) {
+        temp = temp->next;
+    }
+    newnode->next = temp->next;
+    temp->next = newnode;
+}
 
-4. Delete from Beginning — CLL_DELETE_BEG(HEAD)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) If HEAD->next == HEAD: free(HEAD); HEAD = NULL and Exit
-   c) Set PTR = HEAD; While PTR->next != HEAD: PTR = PTR->next
-   d) Set TEMP = HEAD, HEAD = HEAD->next, PTR->next = HEAD; free(TEMP)
+* DELETION ON FIRST POSITION (Beginning):
+if (head == NULL) {
+    Print "No node to delete";
+} else if (head->next == head) {
+    free(head);
+    head = NULL;
+} else {
+    temp = head;
+    while (temp->next != head) {
+        temp = temp->next;
+    }
+    del = head;
+    head = head->next;
+    temp->next = head;
+    free(del);
+}
 
-5. Delete from End — CLL_DELETE_END(HEAD)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) If HEAD->next == HEAD: free(HEAD); HEAD = NULL and Exit
-   c) Set PTR = HEAD; While PTR->next->next != HEAD: PTR = PTR->next
-   d) Set TEMP = PTR->next, PTR->next = HEAD; free(TEMP)
+* DELETION FROM LAST POSITION (End):
+if (head == NULL) {
+    Print "No node to delete";
+} else if (head->next == head) {
+    free(head);
+    head = NULL;
+} else {
+    temp = head;
+    while (temp->next->next != head) {
+        temp = temp->next;
+    }
+    free(temp->next);
+    temp->next = head;
+}
 
-6. Delete by Value — CLL_DELETE_VAL(HEAD, KEY)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) If HEAD->data == KEY: Call CLL_DELETE_BEG(HEAD) and Exit
-   c) Set PTR = HEAD; While PTR->next != HEAD and PTR->next->data != KEY: PTR = PTR->next
-   d) If PTR->next->data == KEY: TEMP = PTR->next; PTR->next = TEMP->next; free(TEMP)
+* DELETION BY VALUE (key):
+if (head == NULL) {
+    Print "No node to delete";
+} else if (head->data == key) {
+    // Call Deletion on First Position
+} else {
+    temp = head;
+    while (temp->next != head && temp->next->data != key) {
+        temp = temp->next;
+    }
+    if (temp->next->data == key) {
+        del = temp->next;
+        temp->next = del->next;
+        free(del);
+    }
+}
 
-7. Traversal — CLL_TRAVERSE(HEAD)
-   a) If HEAD == NULL: Return
-   b) Set PTR = HEAD; Do { Print PTR->data; PTR = PTR->next; } While PTR != HEAD
+* TRAVERSAL OF CIRCULAR LINKED LIST:
+if (head != NULL) {
+    node *temp = head;
+    do {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    } while (temp != head);
+}
 
-8. Searching — CLL_SEARCH(HEAD, KEY)
-   a) If HEAD == NULL: Return -1
-   b) Set PTR = HEAD, POS = 1
-   c) Do { If PTR->data == KEY Return POS; PTR = PTR->next; POS++; } While PTR != HEAD
-   d) Return -1
+* SEARCHING IN CIRCULAR LINKED LIST:
+if (head != NULL) {
+    node *temp = head;
+    pos = 1;
+    do {
+        if (temp->data == key) { Print "Found at pos"; break; }
+        temp = temp->next;
+        pos++;
+    } while (temp != head);
+}
 ```
 
 ### Code (All 8 Operations in C)
@@ -605,55 +796,125 @@ struct DNode {
 ```
 
 ### Algorithms (All 8 Operations)
-*(Here `LAST = HEAD->prev` is always accessible in $O(1)$ without looping!)*
+*(Here `last = head->prev` is always directly available in $O(1)$!)*
 ```text
-1. Insert at Beginning — CDLL_INSERT_BEG(HEAD, ITEM)
-   a) Allocate NN; Set NN->data = ITEM
-   b) If HEAD == NULL: Set NN->next = NN, NN->prev = NN, HEAD = NN and Exit
-   c) Set LAST = HEAD->prev
-   d) Set NN->next = HEAD, NN->prev = LAST, LAST->next = NN, HEAD->prev = NN, HEAD = NN
+* INSERTION AT FIRST POSITION (Beginning):
+if (head == NULL) {
+    head = (dnode *)malloc(sizeof(dnode));
+    head->data = d;
+    head->next = head;
+    head->prev = head;
+} else {
+    newnode = (dnode *)malloc(sizeof(dnode));
+    newnode->data = d;
+    last = head->prev;
+    newnode->next = head;
+    newnode->prev = last;
+    last->next = newnode;
+    head->prev = newnode;
+    head = newnode;
+}
 
-2. Insert at End — CDLL_INSERT_END(HEAD, ITEM)
-   a) Allocate NN; Set NN->data = ITEM
-   b) If HEAD == NULL: Set NN->next = NN, NN->prev = NN, HEAD = NN and Exit
-   c) Set LAST = HEAD->prev
-   d) Set NN->next = HEAD, NN->prev = LAST, LAST->next = NN, HEAD->prev = NN
+* INSERTION AT LAST POSITION (End):
+if (head == NULL) {
+    head = (dnode *)malloc(sizeof(dnode));
+    head->data = d;
+    head->next = head;
+    head->prev = head;
+} else {
+    newnode = (dnode *)malloc(sizeof(dnode));
+    newnode->data = d;
+    last = head->prev;
+    newnode->next = head;
+    newnode->prev = last;
+    last->next = newnode;
+    head->prev = newnode;
+}
 
-3. Insert at Position — CDLL_INSERT_POS(HEAD, ITEM, POS)
-   a) If POS == 1: Call CDLL_INSERT_BEG(HEAD, ITEM) and Exit
-   b) Set PTR = HEAD; For I = 1 to POS - 2:
-          PTR = PTR->next; If PTR == HEAD: Print "Invalid Position" and Exit
-   c) Allocate NN; Set NN->data = ITEM, NN->next = PTR->next, NN->prev = PTR
-   d) Set PTR->next->prev = NN, PTR->next = NN
+* INSERTION AT MIDDLE POSITION (pos):
+if (head == NULL) {
+    head = (dnode *)malloc(sizeof(dnode));
+    head->data = d;
+    head->next = head;
+    head->prev = head;
+} else {
+    newnode = (dnode *)malloc(sizeof(dnode));
+    newnode->data = d;
+    temp = head;
+    for (i = 1; i < pos - 1; i++) {
+        temp = temp->next;
+    }
+    newnode->next = temp->next;
+    newnode->prev = temp;
+    temp->next->prev = newnode;
+    temp->next = newnode;
+}
 
-4. Delete from Beginning — CDLL_DELETE_BEG(HEAD)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) If HEAD->next == HEAD: free(HEAD); HEAD = NULL and Exit
-   c) Set LAST = HEAD->prev, TEMP = HEAD, HEAD = HEAD->next
-   d) Set HEAD->prev = LAST, LAST->next = HEAD; free(TEMP)
+* DELETION ON FIRST POSITION (Beginning):
+if (head == NULL) {
+    Print "No node to delete";
+} else if (head->next == head) {
+    free(head);
+    head = NULL;
+} else {
+    last = head->prev;
+    temp = head;
+    head = head->next;
+    head->prev = last;
+    last->next = head;
+    free(temp);
+}
 
-5. Delete from End — CDLL_DELETE_END(HEAD)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) If HEAD->next == HEAD: free(HEAD); HEAD = NULL and Exit
-   c) Set LAST = HEAD->prev
-   d) Set LAST->prev->next = HEAD, HEAD->prev = LAST->prev; free(LAST)
+* DELETION FROM LAST POSITION (End):
+if (head == NULL) {
+    Print "No node to delete";
+} else if (head->next == head) {
+    free(head);
+    head = NULL;
+} else {
+    last = head->prev;
+    last->prev->next = head;
+    head->prev = last->prev;
+    free(last);
+}
 
-6. Delete by Value — CDLL_DELETE_VAL(HEAD, KEY)
-   a) If HEAD == NULL: Print "UNDERFLOW" and Exit
-   b) Set PTR = HEAD; Do { If PTR->data == KEY Break; PTR = PTR->next; } While PTR != HEAD
-   c) If PTR->data != KEY: Print "Not Found" and Exit
-   d) If PTR == HEAD: Call CDLL_DELETE_BEG(HEAD) and Exit
-   e) Set PTR->prev->next = PTR->next, PTR->next->prev = PTR->prev; free(PTR)
+* DELETION BY VALUE (key):
+if (head == NULL) {
+    Print "No node to delete";
+} else {
+    temp = head;
+    do {
+        if (temp->data == key) break;
+        temp = temp->next;
+    } while (temp != head);
+    if (temp == head && temp->data == key) {
+        // Call Deletion on First Position
+    } else if (temp->data == key) {
+        temp->prev->next = temp->next;
+        temp->next->prev = temp->prev;
+        free(temp);
+    }
+}
 
-7. Traversal — CDLL_TRAVERSE(HEAD)
-   a) If HEAD == NULL: Return
-   b) Set PTR = HEAD; Do { Print PTR->data; PTR = PTR->next; } While PTR != HEAD
+* TRAVERSAL OF CIRCULAR DOUBLY LINKED LIST:
+if (head != NULL) {
+    dnode *temp = head;
+    do {
+        printf("%d <-> ", temp->data);
+        temp = temp->next;
+    } while (temp != head);
+}
 
-8. Searching — CDLL_SEARCH(HEAD, KEY)
-   a) If HEAD == NULL: Return -1
-   b) Set PTR = HEAD, POS = 1
-   c) Do { If PTR->data == KEY Return POS; PTR = PTR->next; POS++; } While PTR != HEAD
-   d) Return -1
+* SEARCHING IN CIRCULAR DOUBLY LINKED LIST:
+if (head != NULL) {
+    dnode *temp = head;
+    pos = 1;
+    do {
+        if (temp->data == key) { Print "Found at pos"; break; }
+        temp = temp->next;
+        pos++;
+    } while (temp != head);
+}
 ```
 
 ### Code (All 8 Operations in C)
