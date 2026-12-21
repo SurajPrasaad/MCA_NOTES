@@ -11,12 +11,25 @@
 - **Definition:** Checks every element of the array sequentially from index `0` to `N-1` until the target `KEY` is found or the array ends.
 - **Algorithm:**
   ```text
-  Algorithm LINEAR_SEARCH(A, N, KEY)
-  1. Set I = 0
-  2. Repeat while I < N:
-         If A[I] == KEY, then Return I
-         Set I = I + 1
-  3. Return -1
+  * ALGORITHM OF LINEAR SEARCH:
+  Input: Key is the element to be searched.
+  Output: Index of key in array or message on failure.
+
+  Step 01: i = lowerBound, found = 0, location = -1
+  Step 02: while (i <= upperBound) and (found == 0) do
+               if compare(Array[i], key) == True then
+                   found = 1
+                   location = i
+               else
+                   i = i + 1
+               End if
+  Step 03: End while
+  Step 04: If (found == 0) then
+               print "Key not found"
+           else
+               print "Key is found at %d", location
+           End if
+           return location
   ```
 - **Diagram:**
   ```text
@@ -25,17 +38,31 @@
 - **Code:**
   ```c
   #include <stdio.h>
-  int linearSearch(int a[], int n, int key) {
-      int i = 0;
-      while (i < n) {
-          if (a[i] == key) return i;
-          i++;
+
+  int linearSearch(int array[], int n, int key) {
+      int lowerBound = 0, upperBound = n - 1;
+      int i = lowerBound, found = 0, location = -1;
+
+      while (i <= upperBound && found == 0) {
+          if (array[i] == key) {
+              found = 1;
+              location = i;
+          } else {
+              i = i + 1;
+          }
       }
-      return -1;
+
+      if (found == 0) {
+          printf("Key not found\n");
+      } else {
+          printf("Key is found at %d\n", location);
+      }
+      return location;
   }
+
   int main() {
       int a[] = {25, 10, 40, 15, 30};
-      printf("Found at index: %d\n", linearSearch(a, 5, 15)); // Output: 3
+      linearSearch(a, 5, 15); // Output: Key is found at 3
       return 0;
   }
   ```
@@ -48,33 +75,49 @@
 - **Definition:** A **divide-and-conquer** search algorithm for **sorted** arrays that repeatedly compares `KEY` with the middle element `MID` and halves the search space.
 - **Algorithm:**
   ```text
-  Algorithm BINARY_SEARCH(A, N, KEY)
-  1. Set LOW = 0, HIGH = N - 1
-  2. Repeat while LOW <= HIGH:
-         Set MID = (LOW + HIGH) / 2
-         If A[MID] == KEY, then Return MID
-         Else if KEY < A[MID], then Set HIGH = MID - 1
-         Else Set LOW = MID + 1
-  3. Return -1
+  * ALGORITHM OF BINARY SEARCH:
+  BinarySearch(Array, n, key)
+  LB = 0, UB = n - 1
+  while (LB <= UB) do
+      mid = (LB + UB) / 2
+      If (key == array[mid]) then
+          return mid
+      end if
+      If (key < array[mid]) then
+          UB = mid - 1
+      end if
+      If (key > array[mid]) then
+          LB = mid + 1
+      end if
+  End while
+  return -1
   ```
 - **Diagram:**
   ```text
   A: [10, 15, 25, 30, 40]   KEY = 30
-      LOW    MID     HIGH  -> 30 > 25 -> search right [30, 40] -> MID=3 -> FOUND!
+      LB      mid     UB   -> 30 > 25 -> LB = mid + 1 -> mid = 3 -> FOUND!
   ```
 - **Code:**
   ```c
   #include <stdio.h>
-  int binarySearch(int a[], int n, int key) {
-      int low = 0, high = n - 1, mid;
-      while (low <= high) {
-          mid = (low + high) / 2;
-          if (a[mid] == key) return mid;
-          else if (key < a[mid]) high = mid - 1;
-          else low = mid + 1;
+
+  int binarySearch(int array[], int n, int key) {
+      int LB = 0, UB = n - 1, mid;
+      while (LB <= UB) {
+          mid = (LB + UB) / 2;
+          if (key == array[mid]) {
+              return mid;
+          }
+          if (key < array[mid]) {
+              UB = mid - 1;
+          }
+          if (key > array[mid]) {
+              LB = mid + 1;
+          }
       }
       return -1;
   }
+
   int main() {
       int a[] = {10, 15, 25, 30, 40};
       printf("Found at index: %d\n", binarySearch(a, 5, 30)); // Output: 3
