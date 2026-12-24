@@ -17,7 +17,10 @@
 ## Unit 1: Introduction to Software Engineering (10%)
 
 ### 1.1 Introduction to Software Engineering
-**Simple Definition:**  
+**Definition (Software):**  
+Software is a collection of programs, instructions, and related data that tells a computer how to perform specific tasks.
+
+**Definition (Software Engineering):**  
 Software Engineering is the systematic, disciplined, and quantifiable application of engineering principles to design, develop, test, and maintain high-quality software.
 
 **Key Points:**
